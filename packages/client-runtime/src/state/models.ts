@@ -20,6 +20,7 @@ import type {
   RunId,
   ThreadId,
 } from "@t3tools/contracts";
+import { effectiveParentThreadId, isListedThreadLineage } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
@@ -250,6 +251,7 @@ export interface EnvironmentThreadShell {
   readonly activeOrderKey: string | null;
   readonly activeOrderAt?: string | null;
   readonly group?: OrchestrationV2ThreadShell["group"];
+  /** The listed thread this one nests under: its arrangement, else its fork source. */
   readonly arrangedParentThreadId: ThreadId | null;
   readonly arrangedOrderKey: string | null;
   readonly pullRequests: ReadonlyArray<import("@t3tools/contracts").ThreadPullRequestLink>;
@@ -442,7 +444,9 @@ export function presentThreadShell(
       ? {}
       : { activeOrderAt: nullableIso(thread.activeOrderAt) }),
     ...(thread.group ? { group: thread.group } : {}),
-    arrangedParentThreadId: thread.arrangedParentThreadId ?? null,
+    arrangedParentThreadId: isListedThreadLineage(thread.lineage)
+      ? effectiveParentThreadId(thread)
+      : null,
     arrangedOrderKey: thread.arrangedOrderKey ?? null,
     ...(thread.lastVisitedAt === undefined
       ? {}
