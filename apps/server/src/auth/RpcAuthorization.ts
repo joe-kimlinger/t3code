@@ -150,6 +150,11 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.workflowsGet]: AuthOrchestrationReadScope,
   [WS_METHODS.workflowsAbout]: AuthOrchestrationReadScope,
   [WS_METHODS.workflowsGetDefinition]: AuthFilesystemReadScope,
+  [WS_METHODS.attentionSubscribe]: AuthOrchestrationReadScope,
+  [WS_METHODS.attentionThreadAsk]: AuthOrchestrationReadScope,
+  [WS_METHODS.attentionReadPreferences]: AuthOrchestrationReadScope,
+  // Re-ranking spends the text generation model; clients read it as a query.
+  [WS_METHODS.attentionRerank]: AuthOrchestrationOperateScope,
   [WS_METHODS.secretsAnswerRequest]: AuthOrchestrationOperateScope,
   [WS_METHODS.secretsStorePasted]: AuthOrchestrationOperateScope,
   [WS_METHODS.agentFeedbackAnswerRequest]: AuthOrchestrationOperateScope,
