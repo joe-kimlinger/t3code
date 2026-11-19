@@ -75,6 +75,21 @@ While the setting is off for a machine, its threads list as normal threads on ev
 
 Mobile cannot start a thread in a group, drag threads, add several selected threads to a group, or pin, settle, or snooze a whole group; use web or desktop for those. Threads on a machine with an older server cannot join a group until you update it. Rename and ungroup do not reach archived threads, or older settled threads this device has not loaded.
 
+### Nest threads
+
+Put a thread under another to group related work. On web and desktop, drag a thread to just below
+the thread you want as its parent and move the pointer right until it indents; move it left to
+take it back out. You can also pick **Move under…** or **Move to top level** from a thread's menu.
+On mobile, choose **Move under…** from the thread's menu; the picker also offers **Move to top
+level**. A nested thread stays with its parent, in the parent's section, whatever its own state.
+Use the arrow beside a parent to fold its nested threads; a folded parent shows a dot when one of
+them needs you.
+
+A thread an agent starts with `t3_thread_launch` or `create_threads` nests under the thread that
+started it. When you archive or delete a parent, its nested threads move up a level. Agents read
+this arrangement when you ask them to talk to their parent, so after you move a thread its agent
+reaches the new parent. You can also ask an agent to nest or unnest a thread.
+
 ### Group threads by project (beta)
 
 Enable **Settings → Labs → Boring sidebar (group by project)** on web, desktop, or mobile (per device) to group active threads into collapsible project folders. Pinned threads stay above; Snoozed and Settled stay below. In this mode, the Working section and active thread reordering are disabled (dragging a thread onto the composer on web/desktop still works). On web and desktop, drop a thread on another project's folder to open **Move to project…** with that project chosen.
