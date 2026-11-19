@@ -31,6 +31,7 @@ export interface PersistedUiState {
   sidebarProjectScopeKeys?: string[];
   sidebarExcludedEnvironmentIds?: string[];
   pullRequestMergeMethod?: string;
+  threadChildrenCollapsedByKey?: Record<string, boolean>;
 }
 
 export interface UiProjectState {
@@ -42,6 +43,8 @@ export interface UiProjectState {
 
 export interface UiThreadState {
   threadLastVisitedAtById: Record<string, string>;
+  /** Sidebar threads whose nested threads are hidden, by scoped thread key. */
+  threadChildrenCollapsedByKey: Record<string, boolean>;
 }
 
 export interface UiEndpointState {
@@ -61,6 +64,7 @@ const initialState: UiState = {
   sidebarProjectScopeKeys: [],
   sidebarExcludedEnvironmentIds: [],
   threadLastVisitedAtById: {},
+  threadChildrenCollapsedByKey: {},
   defaultAdvertisedEndpointKey: null,
   pullRequestMergeMethod: "merge",
 };
@@ -144,6 +148,7 @@ export function parsePersistedState(parsed: PersistedUiState): UiState {
     projectExpandedById,
     projectOrder,
     threadLastVisitedAtById: sanitizeTimestampRecord(parsed.threadLastVisitedAtById),
+    threadChildrenCollapsedByKey: sanitizeBooleanRecord(parsed.threadChildrenCollapsedByKey),
     defaultAdvertisedEndpointKey: sanitizeOptionalKey(parsed.defaultAdvertisedEndpointKey),
     sidebarExcludedEnvironmentIds: sanitizeStringArray(parsed.sidebarExcludedEnvironmentIds).filter(
       isEnvironmentId,
@@ -198,6 +203,7 @@ export function persistState(state: UiState): boolean {
         projectExpandedById: state.projectExpandedById,
         projectOrder: state.projectOrder,
         threadLastVisitedAtById: state.threadLastVisitedAtById,
+        threadChildrenCollapsedByKey: state.threadChildrenCollapsedByKey,
         defaultAdvertisedEndpointKey: state.defaultAdvertisedEndpointKey,
         sidebarProjectScopeKeys: state.sidebarProjectScopeKeys,
         sidebarExcludedEnvironmentIds: state.sidebarExcludedEnvironmentIds,
@@ -372,6 +378,7 @@ interface UiStateStore extends UiState {
   setSidebarProjectScopeKeys: (projectKeys: readonly string[]) => void;
   setPullRequestMergeMethod: (method: PullRequestMergeMethod) => void;
   setProjectExpanded: (projectIds: string | readonly string[], expanded: boolean) => void;
+  setThreadChildrenCollapsed: (threadKey: string, collapsed: boolean) => void;
   reorderProjects: (groups: readonly ProjectOrderGroup[], from: number, to: number) => void;
 }
 
@@ -429,6 +436,14 @@ export const useUiStateStore = create<UiStateStore>((set) => ({
   setPullRequestMergeMethod: (method) => set((state) => setPullRequestMergeMethod(state, method)),
   setProjectExpanded: (projectIds, expanded) =>
     set((state) => setProjectExpanded(state, projectIds, expanded)),
+  setThreadChildrenCollapsed: (threadKey, collapsed) =>
+    set((state) => {
+      if ((state.threadChildrenCollapsedByKey[threadKey] ?? false) === collapsed) return state;
+      const threadChildrenCollapsedByKey = { ...state.threadChildrenCollapsedByKey };
+      if (collapsed) threadChildrenCollapsedByKey[threadKey] = true;
+      else delete threadChildrenCollapsedByKey[threadKey];
+      return { ...state, threadChildrenCollapsedByKey };
+    }),
   reorderProjects: (groups, from, to) => set((state) => reorderProjects(state, groups, from, to)),
 }));
 

@@ -2,6 +2,7 @@ import { closestCenter, type CollisionDetection, type Modifier } from "@dnd-kit/
 import type { SortingStrategy } from "@dnd-kit/sortable";
 import {
   resolveSidebarDropTarget,
+  resolveSidebarNestTarget,
   sidebarListItemId,
   sidebarMarkerId,
   type SidebarListItem,
@@ -187,6 +188,8 @@ export function createSidebarSortingStrategy(input: {
   snoozedThreadCount?: number;
   cardHeight?: number;
   slimHeight?: number;
+  /** Nesting levels the pointer has moved sideways; a nested landing shifts rows in place. */
+  depthOffset?: number;
 }): SortingStrategy {
   if (input.enabled === false) return () => stationary;
   const { items } = input;
@@ -198,6 +201,15 @@ export function createSidebarSortingStrategy(input: {
     const active = items[activeIndex];
     const over = items[overIndex] ?? active;
     if (!active || active.kind === "marker" || !over || !rects[0]) return [];
+    if (active.kind === "thread") {
+      const nest = resolveSidebarNestTarget(
+        items,
+        active.key,
+        sidebarListItemId(over),
+        input.depthOffset ?? 0,
+      );
+      if (nest !== null && nest.depth > 0) return null;
+    }
     const target = resolveSidebarDropTarget(items, active.key, sidebarListItemId(over));
     if (!target) return [];
     // A heading drags its members with it.
@@ -218,8 +230,12 @@ export function createSidebarSortingStrategy(input: {
     let cardHeight = input.cardHeight;
     let slimHeight = input.slimHeight;
     let headerScale: number | undefined;
+    // Top-level rows sort; nested rows travel with the top-level row above them.
+    const nested = new Map<string, Row[]>();
+    let currentRoot: Row[] | null = null;
     for (const [index, item] of items.entries()) {
       if (item.kind === "marker") {
+        currentRoot = null;
         if (isShelfHeader(item)) {
           const height = rects[index]?.height;
           if (height) headerScale ??= height / 32;
@@ -247,8 +263,17 @@ export function createSidebarSortingStrategy(input: {
             other.group === item.group &&
             other.section === item.section,
         );
-      if (!block.includes(item) && !emptied) groups[item.section].push(item);
+      if (block.includes(item) || emptied) continue;
+      if (item.kind === "thread" && (item.depth ?? 0) > 0 && currentRoot !== null) {
+        currentRoot.push(item);
+        continue;
+      }
+      currentRoot = [];
+      nested.set(item.key, currentRoot);
+      groups[item.section].push(item);
     }
+    const withNested = (list: readonly Row[]) =>
+      list.flatMap((item) => [item, ...(nested.get(item.key) ?? [])]);
     const scale =
       slimHeight !== undefined ? slimHeight / 36 : (headerScale ?? (cardHeight ?? 82) / 82);
     cardHeight ??= 82 * scale;
@@ -269,7 +294,9 @@ export function createSidebarSortingStrategy(input: {
       index < 0 ? group.length : index,
       0,
       ...block.flatMap((item) =>
-        item.kind === "thread" && item.hidden ? [] : [{ ...item, section: target.section }],
+        item.kind === "thread" && item.hidden
+          ? []
+          : [{ ...item, section: target.section, ...(item.kind === "thread" ? { depth: 0 } : {}) }],
       ),
     );
     const settledOrder = (
@@ -284,21 +311,21 @@ export function createSidebarSortingStrategy(input: {
     }
     // The settled order names threads only, so a shelf with group headings keeps its rows as listed.
     if (!groups.settled.some((item) => item.kind === "group")) {
-      groups.settled = visible.map((key) => ({ kind: "thread", key, section: "settled" }));
+      groups.settled = visible.map((key) => ({ kind: "thread", key, section: "settled", depth: 0 }));
     }
     const projected: SidebarListItem[] = [];
     const marker = (name: SidebarListMarker) => projected.push({ kind: "marker", marker: name });
     const section = (name: "active" | "settled") => {
-      if (groups[name].length > 0) projected.push(...groups[name]);
+      if (groups[name].length > 0) projected.push(...withNested(groups[name]));
       else marker(`${name}-placeholder`);
     };
     marker("pinned-header");
-    projected.push(...groups.pinned);
+    projected.push(...withNested(groups.pinned));
     marker("pinned-divider");
     section("active");
     if (items.some((item) => item.kind === "marker" && item.marker === "working-header")) {
       marker("working-header");
-      projected.push(...groups.working);
+      projected.push(...withNested(groups.working));
     }
     if (
       groups.snoozed.length > 0 ||
@@ -306,7 +333,7 @@ export function createSidebarSortingStrategy(input: {
         items.some((item) => item.kind === "marker" && item.marker === "snoozed-header"))
     ) {
       marker("snoozed-header");
-      projected.push(...groups.snoozed);
+      projected.push(...withNested(groups.snoozed));
     }
     marker("settled-header");
     section("settled");

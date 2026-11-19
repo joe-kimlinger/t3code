@@ -299,10 +299,21 @@ export function sortPinnedThreadsByOrderKey<
     readonly environmentId?: string | undefined;
   } & GroupedOrderRow,
 >(threads: readonly T[]): T[] {
+  return sortKeyedThenNewest(threads, (thread) => thread.pinOrderKey);
+}
+
+/** Keyed threads in key order, then keyless ones newest first; `planPinnedReorder` assumes this. */
+export function sortKeyedThenNewest<
+  T extends {
+    readonly id: string;
+    readonly createdAt: string;
+    readonly environmentId?: string | undefined;
+  } & GroupedOrderRow,
+>(threads: readonly T[], orderKeyOf: (thread: T) => string | null | undefined): T[] {
   if (threads.length < 2) return [...threads];
-  const memberKeys = groupMemberKeys(threads, threads, (thread) => thread.pinOrderKey ?? null);
+  const memberKeys = groupMemberKeys(threads, threads, (thread) => orderKeyOf(thread) ?? null);
   const keyOf = (thread: T) =>
-    memberKeys.has(thread) ? memberKeys.get(thread)! : (thread.pinOrderKey ?? null);
+    memberKeys.has(thread) ? memberKeys.get(thread)! : (orderKeyOf(thread) ?? null);
   const keyed: T[] = [];
   const keyless: T[] = [];
   const keys = new Map<T, string>();

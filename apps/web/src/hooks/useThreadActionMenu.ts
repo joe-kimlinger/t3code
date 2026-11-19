@@ -17,6 +17,7 @@ import {
 import { canSnooze, effectiveSnoozed } from "@t3tools/client-runtime/state/thread-settled";
 import {
   AuthOrchestrationOperateScope,
+  isListedThreadLineage,
   type ScopedThreadRef,
   type ThreadId,
   type ContextMenuSource,
@@ -30,9 +31,14 @@ import {
   canMarkLatestRunUnread,
   isThreadTriageAction,
   threadActionRequiresOperate,
+  threadArrangementMenuState,
   type ThreadActionMenuId,
   type ThreadActionMenuState,
 } from "../components/threadActionMenu.logic";
+import {
+  arrangeThreads,
+  arrangedThreadKey,
+} from "@t3tools/client-runtime/state/thread-arrangement";
 import { titleRegenerationToast } from "../components/threadTitleRegenerationToast";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { copyThreadReference } from "../lib/copyThreadReference";
@@ -51,6 +57,7 @@ import {
   readEnvironmentSupportsAutoSettleOptOut,
   readProjects,
   readThreadShell,
+  readThreadShells,
 } from "../state/entities";
 import { usePrimaryEnvironmentId } from "../state/environments";
 import { readLocalApi } from "../localApi";
@@ -105,6 +112,7 @@ export function useThreadActionMenu(input: {
     deleteThread,
     markThreadUnread,
     turnThreadIntoProject,
+    arrangeThread,
   } = useThreadActions();
   const setThreadGroups = useSetThreadGroups();
   const regenerateThreadTitle = useOrchestrationCommand(threadEnvironment.regenerateTitle, {
@@ -147,6 +155,15 @@ export function useThreadActionMenu(input: {
     const isRegeneratingTitle = thread.titleRegeneration != null;
     const snoozePresets = resolveSnoozePresets(now, timestampFormat, threadRef.environmentId, m);
     const groups = joinableGroups([thread]);
+    const listedThreads = configLoaded
+      ? readThreadShells().filter(
+          (candidate) =>
+            candidate.environmentId === threadRef.environmentId &&
+            candidate.archivedAt === null &&
+            isListedThreadLineage(candidate.lineage),
+        )
+      : [];
+    const arrangement = arrangeThreads(listedThreads);
     // The menu item the user reads decides the action, also when the pop-out closes meanwhile.
     const wasPoppedOut = isThreadPoppedOut(threadRef);
     const items = buildThreadActionMenuItems(
@@ -176,6 +193,10 @@ export function useThreadActionMenu(input: {
           threadCanStartHandoff(thread.handoff) && readCanMoveThreads(threadRef.environmentId),
         canTurnIntoProject: canTurnThreadIntoProject(threadRef),
         ...(shortcutLabel ? { shortcutLabel } : {}),
+        arrangement:
+          configLoaded && isListedThreadLineage(thread.lineage)
+            ? threadArrangementMenuState(thread, listedThreads, arrangement)
+            : null,
       },
       m,
     );
@@ -193,6 +214,20 @@ export function useThreadActionMenu(input: {
           new Error(m(msg("This connection cannot change threads."))),
           m,
         );
+        return;
+      }
+      if (action.startsWith("move-under:") || action === "move-to-top-level") {
+        const parentKey =
+          action === "move-to-top-level" ? null : action.slice("move-under:".length);
+        const parent =
+          parentKey === null
+            ? null
+            : listedThreads.find((candidate) => arrangedThreadKey(candidate) === parentKey);
+        if (parent === undefined) return;
+        const result = await arrangeThread(threadRef, parent?.id ?? null);
+        if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
+          failureToast(m(msg("Failed to move thread")), squashAtomCommandFailure(result));
+        }
         return;
       }
       if (action.startsWith("snooze:")) {

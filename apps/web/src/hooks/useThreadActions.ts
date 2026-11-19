@@ -383,6 +383,11 @@ export function useThreadActions() {
   const reorderActiveThreadMutation = useOrchestrationCommand(threadEnvironment.reorderActive, {
     reportFailure: false,
   });
+  const arrangeThreadMutation = useOrchestrationCommand(
+    threadEnvironment.arrange,
+    { reportFailure: false },
+    threadTriagePermitted,
+  );
   const snoozeThreadMutation = useOrchestrationCommand(
     threadEnvironment.snooze,
     { reportFailure: false },
@@ -1124,6 +1129,21 @@ export function useThreadActions() {
     });
   };
 
+  /** Nests `target` under `parentThreadId` in thread lists, or moves it to the top level with null. */
+  const arrangeThread = (
+    target: ScopedThreadRef,
+    parentThreadId: ThreadId | null,
+    orderKey?: string,
+  ) =>
+    arrangeThreadMutation({
+      environmentId: target.environmentId,
+      input: {
+        threadId: target.threadId,
+        parentThreadId,
+        ...(orderKey === undefined ? {} : { orderKey }),
+      },
+    });
+
   const unsnoozeThread = async (target: ScopedThreadRef) => {
     if (!readEnvironmentServerConfigLoaded(target.environmentId)) {
       return AsyncResult.failure(
@@ -1263,6 +1283,7 @@ export function useThreadActions() {
     requestThreadGroupUnpinConfirmation,
     reorderPinnedThread,
     reorderActiveThread,
+    arrangeThread,
     markThreadUnread,
     setThreadAutoSettle,
     turnThreadIntoProject: (target: ScopedThreadRef) =>
