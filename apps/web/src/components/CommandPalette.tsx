@@ -61,10 +61,12 @@ import {
 } from "@t3tools/contracts";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
+import { useUiStateStore } from "../uiStateStore";
 import {
   AppWindowIcon,
   ArrowLeftIcon,
   BotIcon,
+  BellIcon,
   BugIcon,
   ChartNoAxesColumnIcon,
   CheckIcon,
@@ -2116,6 +2118,19 @@ function OpenCommandPaletteDialog(props: {
       },
     });
   }
+
+  actionItems.push({
+    kind: "action",
+    value: "action:attention",
+    searchTerms: ["attention", "inbox", "needs me", "notifications", "triage", "panel"],
+    title: gt("Toggle attention panel"),
+    icon: <BellIcon className={ITEM_ICON_CLASS} />,
+    shortcutCommand: "attention.toggle",
+    run: async () => {
+      const { attentionPanelCollapsed, setAttentionPanelCollapsed } = useUiStateStore.getState();
+      setAttentionPanelCollapsed(!attentionPanelCollapsed);
+    },
+  });
 
   actionItems.push({
     kind: "action",

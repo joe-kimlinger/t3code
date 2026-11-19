@@ -22,6 +22,8 @@ function makeUiState(overrides: Partial<UiState> = {}): UiState {
     threadChildrenCollapsedByKey: {},
     defaultAdvertisedEndpointKey: null,
     pullRequestMergeMethod: "merge",
+    attentionPanelHeight: 300,
+    attentionPanelCollapsed: false,
     ...overrides,
   };
 }
@@ -84,6 +86,9 @@ describe("parsePersistedState", () => {
         invalid: "yes" as unknown as boolean,
       },
       defaultAdvertisedEndpointKey: "desktop-core:lan:http",
+      // A height below the minimum would hide the panel's rows.
+      attentionPanelHeight: 40,
+      attentionPanelCollapsed: true,
     });
 
     expect(parsed).toEqual({
@@ -99,6 +104,8 @@ describe("parsePersistedState", () => {
       sidebarProjectScopeKeys: [],
       sidebarExcludedEnvironmentIds: ["studio", "offline-host"],
       pullRequestMergeMethod: "merge",
+      attentionPanelHeight: 120,
+      attentionPanelCollapsed: true,
     });
   });
 });
@@ -182,6 +189,8 @@ describe("uiStateStore persistence", () => {
       },
       threadChildrenCollapsedByKey: { "environment:thread-1": true },
       defaultAdvertisedEndpointKey: "desktop-core:lan:http",
+      attentionPanelHeight: 420,
+      attentionPanelCollapsed: true,
     });
 
     persistState(state);
@@ -203,6 +212,8 @@ describe("uiStateStore persistence", () => {
       sidebarProjectScopeKey: null,
       sidebarExcludedEnvironmentIds: ["studio"],
       pullRequestMergeMethod: "merge",
+      attentionPanelHeight: 420,
+      attentionPanelCollapsed: true,
     });
     expect(parsePersistedState(persisted)).toEqual({
       ...state,
