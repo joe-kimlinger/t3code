@@ -664,6 +664,7 @@ const launchesThread = McpToolAccess.startsThreads(
                 ...(input.outputSchema === undefined ? {} : { outputSchema: input.outputSchema }),
               },
             }),
+        ...(caller === undefined ? {} : { arrangedParentThreadId: caller.id }),
         createdBy: "agent",
         creationSource: "mcp",
         ...(linkOrigin === undefined ? {} : { linkOrigin }),

@@ -74,6 +74,7 @@ import {
   resolveProjectProviderInstanceEnabled,
   liveQuestionRequestIds,
   SECRET_REQUEST_UNSAVED_NOTE,
+  effectiveParentThreadId,
 } from "@t3tools/contracts";
 import { expandAssistantCitationsForProvider } from "@t3tools/shared/assistantCitations";
 import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@t3tools/shared/model";
@@ -1141,7 +1142,8 @@ function listItemFromShell(
     ...(scope.threadGroups === true && shell.group ? { group: shell.group } : {}),
     ...threadBackgroundWork(shell),
     waitingForInput: shell.pendingRuntimeRequest !== null,
-    parentThreadId: shell.lineage.parentThreadId,
+    parentThreadId: effectiveParentThreadId(shell),
+    executionParentThreadId: shell.lineage.parentThreadId,
     relationshipToParent: shell.lineage.relationshipToParent,
     ...orchestratorMcpThreadReadOnly(shell),
     ...(shell.delegatedFrom == null ? {} : { delegatedFrom: shell.delegatedFrom }),
@@ -1226,7 +1228,8 @@ function threadDetail(
         }),
     branch: projection.thread.branch,
     worktreePath: projection.thread.worktreePath,
-    parentThreadId: projection.thread.lineage.parentThreadId,
+    parentThreadId: effectiveParentThreadId(projection.thread),
+    executionParentThreadId: projection.thread.lineage.parentThreadId,
     relationshipToParent: projection.thread.lineage.relationshipToParent,
     ...orchestratorMcpThreadReadOnly(projection.thread),
     ...(projection.thread.delegatedFrom == null
@@ -3875,6 +3878,7 @@ const make = Effect.gen(function* () {
                   ...(parent.thread.linkOrigin === undefined
                     ? {}
                     : { linkOrigin: parent.thread.linkOrigin }),
+                  arrangedParentThreadId: scope.thread.threadId,
                   ...(initialMessage === undefined ? {} : { initialMessage }),
                 })
                 .pipe(
@@ -4098,6 +4102,9 @@ const make = Effect.gen(function* () {
       return {
         projectId,
         currentThreadId,
+        ...(parent === undefined
+          ? {}
+          : { currentParentThreadId: effectiveParentThreadId(parent.thread) }),
         threads: rows.slice(0, kept),
         nextCursor: resumeAt < total ? resumeAt : null,
         total,

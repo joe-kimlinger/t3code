@@ -267,6 +267,18 @@ export const isListedThreadLineage = (lineage: OrchestrationV2AppThreadLineage):
   lineage.sideChat !== true &&
   lineage.workflowStep !== true;
 
+/**
+ * The thread an agent should treat as its parent. Listed threads follow the user's arrangement,
+ * which can change at any time; subagents and side chats keep their execution parent.
+ */
+export const effectiveParentThreadId = (thread: {
+  readonly lineage: OrchestrationV2AppThreadLineage;
+  readonly arrangedParentThreadId?: ThreadId | null | undefined;
+}): ThreadId | null =>
+  isListedThreadLineage(thread.lineage)
+    ? (thread.arrangedParentThreadId ?? null)
+    : thread.lineage.parentThreadId;
+
 export const OrchestrationV2ContextTransferType = Schema.Literals([
   "fork",
   "provider_handoff",
@@ -655,6 +667,10 @@ export const OrchestrationV2AppThread = Schema.Struct({
   pinOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   activeOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   activeOrderAt: Schema.optional(Schema.NullOr(Schema.DateTimeUtc)),
+  /** Where the user arranged this thread in thread lists; independent of execution `lineage`. */
+  arrangedParentThreadId: Schema.optional(Schema.NullOr(ThreadId)),
+  /** Order among siblings under `arrangedParentThreadId`. */
+  arrangedOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   /** Absent on threads written before tags existed; read as empty. */
   tags: Schema.optional(StoredThreadTags),
   group: Schema.optional(Schema.NullOr(ThreadGroup)),
@@ -2516,6 +2532,7 @@ export const OrchestrationV2DomainEvent = Schema.Union([
       "thread.unpinned",
       "thread.pin-reordered",
       "thread.active-reordered",
+      "thread.arranged",
       "thread.tags-updated",
       "thread.tool-overrides-updated",
       "thread.visited",
@@ -2796,6 +2813,10 @@ export const OrchestrationV2ThreadShell = Schema.Struct({
   pinOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   activeOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   activeOrderAt: Schema.optional(Schema.NullOr(Schema.DateTimeUtc)),
+  /** Where the user arranged this thread in thread lists; independent of execution `lineage`. */
+  arrangedParentThreadId: Schema.optional(Schema.NullOr(ThreadId)),
+  /** Order among siblings under `arrangedParentThreadId`. */
+  arrangedOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   /** Absent on threads written before tags existed; read as empty. */
   tags: Schema.optional(StoredThreadTags),
   group: Schema.optional(Schema.NullOr(ThreadGroup)),
@@ -3400,6 +3421,7 @@ export const OrchestrationV2DomainEventJson = Schema.Union([
       "thread.unpinned",
       "thread.pin-reordered",
       "thread.active-reordered",
+      "thread.arranged",
       "thread.tags-updated",
       "thread.tool-overrides-updated",
       "thread.visited",
@@ -3578,6 +3600,8 @@ export const OrchestrationV2Command = Schema.Union([
     delegatedFrom: Schema.optional(OrchestrationV2DelegatedFrom),
     /** Only the server sets this, for a thread that is a workflow run's agent step. */
     workflowRun: Schema.optional(OrchestrationV2WorkflowOrigin),
+    /** Nests the new thread under this one in thread lists; ignored when it cannot be nested there. */
+    arrangedParentThreadId: Schema.optional(ThreadId),
     importedNativeThread: Schema.optional(
       Schema.Struct({
         ref: Schema.Struct({
@@ -3720,6 +3744,14 @@ export const OrchestrationV2Command = Schema.Union([
     commandId: CommandId,
     threadId: ThreadId,
     orderKey: TrimmedNonEmptyString,
+  }),
+  Schema.Struct({
+    type: Schema.Literal("thread.arrange"),
+    commandId: CommandId,
+    threadId: ThreadId,
+    /** null moves the thread to the top level. */
+    parentThreadId: Schema.NullOr(ThreadId),
+    orderKey: Schema.optional(TrimmedNonEmptyString),
   }),
   Schema.Struct({
     type: Schema.Literal("thread.visit"),

@@ -144,6 +144,8 @@ export interface ThreadLaunchInput {
   readonly delegatedFrom?: OrchestrationV2DelegatedFrom;
   /** The workflow run this thread is an agent step of. */
   readonly workflowRun?: OrchestrationV2WorkflowOrigin;
+  /** Nests the new thread under this one in thread lists, when it can be. */
+  readonly arrangedParentThreadId?: ThreadId;
 }
 
 type PreparationInput = Pick<
@@ -1700,6 +1702,9 @@ const make = Effect.gen(function* () {
               ...(input.linkOrigin === undefined ? {} : { linkOrigin: input.linkOrigin }),
               ...(input.delegatedFrom === undefined ? {} : { delegatedFrom: input.delegatedFrom }),
               ...(input.workflowRun === undefined ? {} : { workflowRun: input.workflowRun }),
+              ...(input.arrangedParentThreadId === undefined
+                ? {}
+                : { arrangedParentThreadId: input.arrangedParentThreadId }),
               createdBy: input.createdBy,
               creationSource: input.creationSource,
               ...(initialMessage === undefined

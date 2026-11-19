@@ -484,7 +484,10 @@ export const OrchestratorMcpThreadListItem = Schema.Struct({
   pendingBackgroundTasks: Schema.optional(Schema.Array(OrchestratorMcpThreadBackgroundTask)),
   /** A question or approval waits on an answer. Absent from linked environments that predate it. */
   waitingForInput: Schema.optional(Schema.Boolean),
+  /** The user's current arrangement for listed threads; the execution parent for subagents. */
   parentThreadId: Schema.NullOr(ThreadId),
+  /** The thread that spawned or forked this one, which drives task results. Absent from older servers. */
+  executionParentThreadId: Schema.optional(Schema.NullOr(ThreadId)),
   relationshipToParent: Schema.NullOr(Schema.Literals(["fork", "subagent"])),
   readOnly: OrchestratorMcpThreadReadOnly,
   /** The linked environment's thread that delegated this one; absent otherwise. */
@@ -499,6 +502,8 @@ export const OrchestratorMcpThreadListResult = Schema.Struct({
   /** null with `allProjects`. */
   projectId: Schema.NullOr(ProjectId),
   currentThreadId: Schema.NullOr(ThreadId),
+  /** The calling thread's `parentThreadId`, read now; absent outside a thread or from older servers. */
+  currentParentThreadId: Schema.optional(Schema.NullOr(ThreadId)),
   threads: Schema.Array(OrchestratorMcpThreadListItem),
   nextCursor: Schema.NullOr(NonNegativeInt),
   total: NonNegativeInt,
@@ -546,7 +551,10 @@ export const OrchestratorMcpThreadDetail = Schema.Struct({
   lastTitleRegeneration: Schema.optional(Schema.NullOr(LastThreadTitleRegeneration)),
   branch: Schema.NullOr(Schema.String),
   worktreePath: Schema.NullOr(Schema.String),
+  /** The user's current arrangement for listed threads; the execution parent for subagents. */
   parentThreadId: Schema.NullOr(ThreadId),
+  /** The thread that spawned or forked this one, which drives task results. Absent from older servers. */
+  executionParentThreadId: Schema.optional(Schema.NullOr(ThreadId)),
   relationshipToParent: Schema.NullOr(Schema.Literals(["fork", "subagent"])),
   readOnly: OrchestratorMcpThreadReadOnly,
   /** The linked environment's thread that delegated this one; absent otherwise. */
