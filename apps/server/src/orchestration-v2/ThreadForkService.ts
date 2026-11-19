@@ -12,6 +12,7 @@ import {
   sideChatContextThreadId,
   ThreadGroup,
   ThreadId,
+  isListedThreadLineage,
 } from "@t3tools/contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -111,6 +112,9 @@ export const layer: Layer.Layer<ThreadForkServiceV2> = Layer.succeed(
         handoff: _handoff,
         // A side chat or a hidden fork joins no group, and no fork does while Thread groups is off.
         group: _group,
+        // A fork nests under its source; its sibling position and a side chat's arrangement do not carry over.
+        arrangedParentThreadId: _arrangedParentThreadId,
+        arrangedOrderKey: _arrangedOrderKey,
         ...inherited
       } = input.sourceProjection.thread;
       const contextThreadId = input.sideChat ? null : sideChatContextThreadId(sourceLineage);
@@ -121,6 +125,9 @@ export const layer: Layer.Layer<ThreadForkServiceV2> = Layer.succeed(
         pullRequests: input.sourceProjection.thread.pullRequests?.map(
           ({ watch: _watch, reviewTarget: _reviewTarget, ...link }) => link,
         ),
+        ...(input.sideChat || !isListedThreadLineage(sourceLineage)
+          ? {}
+          : { arrangedParentThreadId: input.sourceProjection.thread.id }),
         createdBy: input.createdBy,
         creationSource: input.creationSource,
         id: input.targetThreadId,

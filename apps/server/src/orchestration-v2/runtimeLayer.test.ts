@@ -4054,6 +4054,60 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
     }),
   );
 
+  it.effect(
+    "an arrangement waits for the project's other arrangements, so moves cannot race into a cycle",
+    () =>
+      Effect.gen(function* () {
+        const orchestrator = yield* Orchestrator.OrchestratorV2;
+        const executor = yield* ThreadCommandExecutor.ThreadCommandExecutor;
+        const projectId = ProjectId.make("arrange-lock-project");
+        const [a, b] = ["a", "b"].map((id) => ThreadId.make(`arrange-lock-${id}`));
+        for (const threadId of [a!, b!]) {
+          yield* orchestrator.dispatch({
+            type: "thread.create",
+            createdBy: "user",
+            creationSource: "web",
+            commandId: CommandId.make(`${threadId}-create`),
+            threadId,
+            projectId,
+            title: threadId,
+            modelSelection,
+            runtimeMode: "full-access",
+            interactionMode: "default",
+            branch: null,
+            worktreePath: null,
+          });
+        }
+        // Another move in this project is mid-validation.
+        const held = yield* Deferred.make<void>();
+        const release = yield* Deferred.make<void>();
+        const holder = yield* executor
+          .withArrangementLock(
+            projectId,
+            Deferred.succeed(held, undefined).pipe(Effect.andThen(Deferred.await(release))),
+          )
+          .pipe(Effect.forkScoped({ startImmediately: true }));
+        yield* Deferred.await(held);
+        const move = yield* orchestrator
+          .dispatch({
+            type: "thread.arrange",
+            commandId: CommandId.make("arrange-lock-a-under-b"),
+            threadId: a!,
+            parentThreadId: b!,
+          })
+          .pipe(Effect.forkScoped({ startImmediately: true }));
+        const arrangedParent = Effect.map(
+          orchestrator.getThreadProjection(a!),
+          (projection) => projection.thread.arrangedParentThreadId,
+        );
+        assert.isUndefined(yield* arrangedParent);
+        yield* Deferred.succeed(release, undefined);
+        yield* Fiber.join(holder);
+        yield* Fiber.join(move);
+        assert.equal(yield* arrangedParent, b);
+      }),
+  );
+
   // An unsettle on an already active thread keeps its unsettledAt, so only its event shows it.
   it.effect("archive keeps preparing and queued runs cancelled through disposal and replay", () =>
     Effect.gen(function* () {
