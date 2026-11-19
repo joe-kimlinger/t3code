@@ -17,7 +17,7 @@ import {
 import { RowPressable } from "../../components/ui/RowPressable";
 import { CustomSnoozeSheet } from "./CustomSnoozeSheet";
 import { appAtomRegistry } from "../../state/atom-registry";
-import { threadArrangementOpenAtom } from "../../state/thread-order";
+import { threadArrangementOpenAtom, threadMoveUnderKeyAtom } from "../../state/thread-order";
 import { staleThreadRowEnvironmentIdsAtom, threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useVisibleSecondClock } from "./use-visible-second-clock";
@@ -1656,6 +1656,11 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
               image: "arrow.down",
               attributes: { disabled: props.canMoveDown !== true },
             } satisfies MenuAction,
+            {
+              id: "move-under",
+              title: gt("Move under…", { $context: "nest this thread under another" }),
+              image: "list.bullet.indent",
+            },
           ]
         : props.pinningSupported
           ? [{ id: "arrange", title: gt`Arrange threads…`, image: "line.3.horizontal" }]
@@ -1945,6 +1950,9 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
       if (nativeEvent.event === "auto-settle:enabled") handleSetAutoSettle(true);
       if (nativeEvent.event === "auto-settle:disabled") handleSetAutoSettle(false);
       if (nativeEvent.event === "arrange") appAtomRegistry.set(threadArrangementOpenAtom, true);
+      if (nativeEvent.event === "move-under") {
+        appAtomRegistry.set(threadMoveUnderKeyAtom, `${thread.environmentId}:${thread.id}`);
+      }
       if (nativeEvent.event === "move-up") handleMoveUp();
       if (nativeEvent.event === "move-down") handleMoveDown();
       if (nativeEvent.event === "archive") handleArchive();
@@ -2663,7 +2671,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     </Menu>
   );
   return (
-    <View collapsable={false}>
+    <View collapsable={false} style={nestIndent}>
       {customSnoozeOpen && (
         <CustomSnoozeSheet onClose={() => setCustomSnoozeOpen(false)} onSnooze={handleSnooze} />
       )}

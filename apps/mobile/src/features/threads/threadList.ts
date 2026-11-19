@@ -330,6 +330,8 @@ export function getThreadListOrderedSection(input: {
 }
 
 export interface ThreadListItem {
+  /** 0 for a top-level row; nested rows follow their parent in its section. */
+  readonly depth?: number;
   readonly outline?: ThreadGroupRow | undefined;
   /** The last row its group's heading lists. */
   readonly groupEnd?: boolean;
@@ -573,7 +575,7 @@ export function buildThreadListRowItems(input: {
         ? input.snoozeLabelNow
         : undefined;
     const move =
-      item.variant === "card"
+      item.variant === "card" && (item.depth ?? 0) === 0
         ? input.moveAvailability?.get(`${item.thread.environmentId}:${item.thread.id}`)
         : undefined;
     const reorderSupported =

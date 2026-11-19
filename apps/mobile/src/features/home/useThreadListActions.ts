@@ -4,7 +4,7 @@ import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell
 import * as ThreadUndo from "@t3tools/client-runtime/state/thread-undo";
 import { showThreadUndoNotice } from "./thread-undo-notice";
 import { canSnooze } from "@t3tools/client-runtime/state/thread-settled";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope, type ThreadId } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import * as Haptics from "expo-haptics";
 import { type M, useMessages, msg, part, plural } from "gt-react-native";
@@ -283,6 +283,11 @@ export function useThreadListActions(): {
   readonly setThreadAutoSettle: (
     thread: EnvironmentThreadShell,
     enabled: boolean,
+  ) => Promise<boolean>;
+  /** Nests `thread` under `parentThreadId` in thread lists, or moves it to the top level with null. */
+  readonly arrangeThread: (
+    thread: EnvironmentThreadShell,
+    parentThreadId: ThreadId | null,
   ) => Promise<boolean>;
   readonly moveThread: (
     thread: EnvironmentThreadShell,
@@ -983,6 +988,27 @@ export function useThreadListActions(): {
     if (!moved) pending?.cancel();
     appAtomRegistry.set(threadDropBusyAtom, false);
     return moved;
+  };
+
+  const arrangeMutation = useAtomCommand(threadEnvironment.arrange, { reportFailure: false });
+  const arrangeThread = async (thread: EnvironmentThreadShell, parentThreadId: ThreadId | null) => {
+    if (!checkThreadOperationPermission(thread, m(msg("Could not move thread")))) return false;
+    selectionHaptic();
+    const result = await arrangeMutation({
+      environmentId: thread.environmentId,
+      input: { threadId: thread.id, parentThreadId },
+    });
+    if (result._tag === "Failure") {
+      const error = Cause.squash(result.cause);
+      Dialog.alert(
+        m(msg("Could not move thread")),
+        error instanceof Error && errorDisplayMessage(error, m) !== null
+          ? (errorDisplayMessage(error, m) ?? error.message)
+          : m(msg("The thread could not be moved.")),
+      );
+      return false;
+    }
+    return true;
   };
 
   const confirmDeleteThread = (thread: EnvironmentThreadShell) =>
@@ -1771,6 +1797,10 @@ export function useThreadListActions(): {
       setThreadAutoSettle(liveThread(thread), enabled),
     ),
     moveThread: useStableCallback(moveThread),
+    arrangeThread: useStableCallback(
+      (thread: EnvironmentThreadShell, parentThreadId: ThreadId | null) =>
+        arrangeThread(liveThread(thread), parentThreadId),
+    ),
     renameThread: useStableCallback((thread: EnvironmentThreadShell) =>
       renameThread(liveThread(thread)),
     ),
