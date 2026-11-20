@@ -559,12 +559,27 @@ const manifestNames = new Map<number, string>(migrationManifest);
 export const BUILD_MIGRATION_HEAD = Math.max(...migrationManifest.map(([id]) => id));
 type MigrationRow = { readonly id: number; readonly name: string };
 
+// This fork once recorded its own migrations at ids upstream later took. Forgetting those rows
+// lets upstream's run there; the fork's moved migrations are idempotent and run again later.
+const FORK_RENUMBERED_MIGRATIONS = [
+  [101, "ProjectionProjectsAdditionalRoots"],
+  [102, "Attention"],
+  [103, "Attention"],
+  [104, "ProjectionProjectsAdditionalRoots"],
+  [130, "Attention"],
+] as const;
+
 // A track switch is safe only when this build knows the recorded V2 history. Older
 // databases can have site-local migrations before V2, so those remain warnings.
 export function checkMigrationHistory(
-  recorded: ReadonlyArray<MigrationRow>,
+  recordedRows: ReadonlyArray<MigrationRow>,
   throughId = BUILD_MIGRATION_HEAD,
 ) {
+  // runMigrations forgets these rows before it migrates, so checks read past them.
+  const recorded = recordedRows.filter(
+    ({ id, name }) =>
+      !FORK_RENUMBERED_MIGRATIONS.some(([forkId, forkName]) => forkId === id && forkName === name),
+  );
   const unknown = recorded.findLast(
     ({ id }) => id >= FIRST_V2_MIGRATION_ID && !manifestNames.has(id),
   );
@@ -645,6 +660,22 @@ export const checkDatabaseFile = Effect.fn("checkDatabaseFile")(function* (
   );
 });
 
+const forgetRenumberedForkMigrations = Effect.fn("forgetRenumberedForkMigrations")(function* () {
+  const sql = yield* SqlClient.SqlClient;
+  const tables = yield* sql`
+    SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'effect_sql_migrations'
+  `;
+  if (tables.length === 0) return;
+  for (const [id, name] of FORK_RENUMBERED_MIGRATIONS) {
+    // Read first: a DELETE takes the write lock even when it matches nothing.
+    const rows = yield* sql`
+      SELECT 1 FROM effect_sql_migrations WHERE migration_id = ${id} AND name = ${name}
+    `;
+    if (rows.length === 0) continue;
+    yield* sql`DELETE FROM effect_sql_migrations WHERE migration_id = ${id} AND name = ${name}`;
+  }
+});
+
 const run = Migrator.make({});
 
 export interface RunMigrationsOptions {
@@ -655,6 +686,7 @@ export const runMigrations = Effect.fn("runMigrations")(function* ({
   toMigrationInclusive,
 }: RunMigrationsOptions = {}) {
   const progress = yield* Effect.serviceOption(DatabaseMigrationProgress.DatabaseMigrationProgress);
+  yield* forgetRenumberedForkMigrations();
   const { latest: latestRecordedId, preview } = yield* checkMigrations(toMigrationInclusive);
   // The desktop waits past its readiness budget until the finished line follows this one.
   if (preview || latestRecordedId < (toMigrationInclusive ?? BUILD_MIGRATION_HEAD)) {
