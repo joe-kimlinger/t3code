@@ -65,7 +65,7 @@ const pickPort = Command.make("pick-port", {
 export const probe = (port: number, probeTimeoutMs: number, host = "127.0.0.1") =>
   new Promise<"ready" | "refused" | "not-ready">((resolve) => {
     const request = NodeHttp.get(
-      { hostname: host, port, path: "/", timeout: probeTimeoutMs },
+      { hostname: host, port, path: "/.well-known/t3/environment", timeout: probeTimeoutMs },
       (response) => {
         response.resume();
         response.once("end", () => {
