@@ -81,6 +81,7 @@ import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@t3too
 import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
 import { runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+import { defaultThreadEnvMode } from "../project/defaultThreadEnvMode.ts";
 import { resolveModelFavoriteSlug } from "@t3tools/shared/serverSettings";
 import { formatThreadLink } from "@t3tools/shared/threadLinks";
 import { threadPullRequestUpdatedAtMs } from "@t3tools/shared/threadPullRequests";
@@ -96,6 +97,7 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -1608,6 +1610,7 @@ const make = Effect.gen(function* () {
   const threadLaunch = yield* ThreadLaunchService.ThreadLaunchService;
   const gitDriver = yield* GitVcsDriver.GitVcsDriver;
   const serverSettings = yield* ServerSettings.ServerSettingsService;
+  const fileSystem = yield* FileSystem.FileSystem;
   const remoteDelegation = yield* RemoteDelegation.RemoteDelegation;
 
   const requireProject = (projectId: ProjectId) =>
@@ -1623,6 +1626,19 @@ const make = Effect.gen(function* () {
         }),
       ),
     );
+
+  const projectDefaultThreadEnvMode = Effect.fn(
+    "OrchestratorMcpService.projectDefaultThreadEnvMode",
+  )(function* (projectId: ProjectId) {
+    const project = yield* requireProject(projectId).pipe(Effect.option);
+    const settings = yield* serverSettings.getSettings.pipe(Effect.option);
+    if (Option.isNone(project) || Option.isNone(settings)) return "local" as const;
+    return yield* defaultThreadEnvMode(
+      resolveProjectSettings(settings.value, project.value.id, project.value).settings
+        .defaultThreadEnvMode,
+      project.value.workspaceRoot,
+    ).pipe(Effect.provideService(FileSystem.FileSystem, fileSystem));
+  });
 
   const projectDefaultModelSelection = Effect.fn(
     "OrchestratorMcpService.projectDefaultModelSelection",
@@ -3397,6 +3413,15 @@ const make = Effect.gen(function* () {
         parent.thread.interactionMode,
         input.interactionMode,
       );
+      // An omitted isolation follows the new-threads-in-a-worktree default, and stays shared
+      // wherever that default cannot apply, so delegation never fails on a default alone.
+      const defaulted = input.isolation === undefined;
+      const isolation =
+        input.isolation ??
+        (!isRetryOfAcceptedDelegation &&
+        (yield* projectDefaultThreadEnvMode(parent.thread.projectId)) === "worktree"
+          ? "worktree"
+          : "shared");
       let workspaceStrategy: OrchestrationV2ThreadLaunchWorkspaceStrategy | undefined;
       const childRepositories = Effect.fn("OrchestratorMcpService.childRepositories")(function* () {
         const repositories = yield* threadLaunch
@@ -3419,20 +3444,17 @@ const make = Effect.gen(function* () {
           ? { repositories, discoveredOptional: true }
           : { repositories };
       });
-      if (
-        input.isolation === "worktree" &&
-        !isRetryOfAcceptedDelegation &&
-        (yield* threadLaunch.isNonGitProject(parent.thread.projectId))
-      ) {
-        const repositories = yield* childRepositories();
-        // A plain project folder has no commit of its own: each repository starts from the
-        // parent's branch where it has it, and `HEAD` leaves it on its default branch.
-        workspaceStrategy = {
-          type: "worktree",
-          baseRef: parent.thread.branch ?? "HEAD",
-          ...repositories,
-        };
-      } else if (input.isolation === "worktree" && !isRetryOfAcceptedDelegation) {
+      const worktreeStrategy = Effect.gen(function* () {
+        if (yield* threadLaunch.isNonGitProject(parent.thread.projectId)) {
+          const repositories = yield* childRepositories();
+          // A plain project folder has no commit of its own: each repository starts from the
+          // parent's branch where it has it, and `HEAD` leaves it on its default branch.
+          return {
+            type: "worktree" as const,
+            baseRef: parent.thread.branch ?? "HEAD",
+            ...repositories,
+          };
+        }
         const project = yield* requireProject(parent.thread.projectId);
         const base = yield* gitDriver
           .resolveCommit({
@@ -3470,14 +3492,19 @@ const make = Effect.gen(function* () {
               Effect.map((resolved) => resolved.commitSha === base.commitSha),
               Effect.orElseSucceed(() => false),
             ));
-        workspaceStrategy = {
-          type: "worktree",
+        return {
+          type: "worktree" as const,
           baseRef: branchAtBase ? branch : base.commitSha,
           startFromOrigin: false,
           // Past its cap the launch's default selection takes no nested repository. A parent in a
           // worktree keeps the launch default: its saved selection may name untracked folders.
           ...(parent.thread.worktreePath === null ? yield* childRepositories() : {}),
         };
+      });
+      if (isolation === "worktree" && !isRetryOfAcceptedDelegation) {
+        workspaceStrategy = yield* defaulted
+          ? worktreeStrategy.pipe(Effect.orElseSucceed(() => undefined))
+          : worktreeStrategy;
       }
       const parentNodeId = parentRun.rootNodeId;
       // The command commits the child's preparing run, which only this call
@@ -4536,4 +4563,5 @@ export const layer: Layer.Layer<
   | SecretRequests.SecretRequests
   | ServerSettings.ServerSettingsService
   | RemoteDelegation.RemoteDelegation
+  | FileSystem.FileSystem
 > = Layer.effect(OrchestratorMcpService, make);
