@@ -1456,6 +1456,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         number={pr?.number ?? currentLinkedPr?.number}
         url={pr?.url ?? currentLinkedPr?.url}
         status={prStatus}
+        iconOnly
         onOpenList={openLinkedItems}
         onOpenPullRequest={handlePrClick}
         side="right"

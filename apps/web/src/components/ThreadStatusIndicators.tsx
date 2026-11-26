@@ -547,6 +547,7 @@ export function ThreadPullRequestBadgeControl({
   number,
   url,
   status,
+  iconOnly = false,
   onOpenList,
   onOpenPullRequest,
   side,
@@ -559,6 +560,8 @@ export function ThreadPullRequestBadgeControl({
   number?: number | undefined;
   url?: string | undefined;
   status: PrStatusIndicator | null;
+  /** Hides the number of a single PR; stack and "+N" counts still show. */
+  iconOnly?: boolean;
   onOpenList: () => void;
   onOpenPullRequest: (event: MouseEvent<HTMLElement>, url?: string) => void;
   side?: ThreadLinkBadgeSide | undefined;
@@ -566,11 +569,13 @@ export function ThreadPullRequestBadgeControl({
   const m = useMessages();
   const presentation = resolveThreadPullRequestBadgePresentation({ badge, number, url, status }, m);
   if (presentation === null) return null;
+  const opensList = badge !== null && (badge.kind === "stack" || badge.others > 0);
   return (
     <PullRequestBadge
       render={render}
       presentation={presentation}
-      opensList={badge !== null && (badge.kind === "stack" || badge.others > 0)}
+      showText={opensList || !iconOnly}
+      opensList={opensList}
       url={url}
       number={number}
       status={status}
@@ -587,6 +592,7 @@ export function ThreadPullRequestBadgeControl({
 function PullRequestBadge({
   render,
   presentation,
+  showText,
   opensList,
   url,
   number,
@@ -600,6 +606,7 @@ function PullRequestBadge({
 }: {
   render: ReactElement<{ render?: useRender.RenderProp }>;
   presentation: NonNullable<ReturnType<typeof resolveThreadPullRequestBadgePresentation>>;
+  showText: boolean;
   opensList: boolean;
   url: string | undefined;
   number: number | undefined;
@@ -641,7 +648,7 @@ function PullRequestBadge({
       control={control}
       Icon={presentation.Icon}
       toneClassName={presentation.toneClassName}
-      text={presentation.text}
+      text={showText ? presentation.text : null}
       side={side}
     >
       {pullRequests.some((link) => link.source !== "stack-dismissed") ? (
@@ -681,7 +688,8 @@ function ThreadLinkBadge({
   control: ReactElement;
   Icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
   toneClassName: string;
-  text: string | number;
+  /** Null shows the icon alone. */
+  text: string | number | null;
   /** Issue keys show in full; they are what tells neighbouring issues apart. */
   capText?: boolean | undefined;
   side?: ThreadLinkBadgeSide | undefined;
@@ -705,7 +713,9 @@ function ThreadLinkBadge({
     >
       <span className={cn("contents font-normal text-xs tabular-nums", toneClassName)}>
         <Icon aria-hidden className="size-3 shrink-0" />
-        <span className={cn("truncate", capText && "max-w-16")}>{text}</span>
+        {text === null ? null : (
+          <span className={cn("truncate", capText && "max-w-16")}>{text}</span>
+        )}
       </span>
     </SharedTooltipTrigger>
   );
