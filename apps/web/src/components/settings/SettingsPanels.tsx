@@ -74,6 +74,7 @@ import { useOptionalSettingsScope, useSettingsScope } from "./SettingsScopeConte
 import { localSidebarRowLayoutSetAt } from "../../hooks/useDefaultTheme";
 import { scopedIdleCompaction } from "./scopedSettings";
 import { ProjectDefaultsSettings } from "./ProjectDefaultsSettings";
+import { ChildAgentModelGuidanceSettings } from "./ChildAgentModelGuidanceSettings";
 import { ThreadTitleInstructionsSettings } from "./ThreadTitleInstructionsSettings";
 import { SnoozePresetsRow, sameSnoozePresets } from "./SnoozePresetsSettings";
 import { useDesktopUpdateState } from "../../state/desktopUpdate";
@@ -657,6 +658,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.threadTitleInstructions !== DEFAULT_UNIFIED_SETTINGS.threadTitleInstructions
       ? [gt`Thread title instructions`]
       : []),
+    ...(settings.childAgentModelGuidance !== DEFAULT_UNIFIED_SETTINGS.childAgentModelGuidance
+      ? [gt("Agent model guidance")]
+      : []),
     ...getChangedBrowserSettingLabels(settings, messages),
     ...(settings.enableAgentBrowserAccess !== DEFAULT_UNIFIED_SETTINGS.enableAgentBrowserAccess
       ? [gt`Agent browser access`]
@@ -777,6 +781,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       sidebarRowLayout: DEFAULT_UNIFIED_SETTINGS.sidebarRowLayout,
       sidebarRowLayoutSetAt: localSidebarRowLayoutSetAt(),
       ...RESET_THREAD_DETAILS_ITEMS,
+      childAgentModelGuidance: DEFAULT_UNIFIED_SETTINGS.childAgentModelGuidance,
       fontFamilySans: DEFAULT_UNIFIED_SETTINGS.fontFamilySans,
       fontFamilyComposer: DEFAULT_UNIFIED_SETTINGS.fontFamilyComposer,
       fontFamilyCode: DEFAULT_UNIFIED_SETTINGS.fontFamilyCode,
@@ -2413,9 +2418,14 @@ export function ThreadsSettingsPanel() {
         />
         <PromptSuggestionsRow />
         <AdvancedSettings
-          targetIds={[setting("thread-title-instructions").id, setting("response-streaming").id]}
+          targetIds={[
+            setting("thread-title-instructions").id,
+            setting("child-agent-model-guidance").id,
+            setting("response-streaming").id,
+          ]}
         >
           <ThreadTitleInstructionsSettings />
+          <ChildAgentModelGuidanceSettings />
           <SettingsRow
             serverScoped
             settingKeys={["responseStreamingMode"]}

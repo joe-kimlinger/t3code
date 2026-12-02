@@ -620,8 +620,8 @@ const launchesThread = McpToolAccess.startsThreads(
         projectId,
         ...(reviewPullRequest === undefined ? {} : { reviewPullRequest }),
         title: firstLineTitle(input.title) ?? input.title,
-        ...(input.generateTitle === undefined ? {} : { generateTitle: input.generateTitle }),
-        ...(input.generateTitle === true ? {} : { titleRenamed: true }),
+        // An agent's title seeds a generated one unless it opts out.
+        ...(input.generateTitle === false ? { titleRenamed: true } : { generateTitle: true }),
         modelSelection,
         runtimeMode: startedRuntimeMode,
         interactionMode,

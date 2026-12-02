@@ -3274,6 +3274,8 @@ const make = Effect.gen(function* () {
       const inherited = parent?.thread.modelSelection;
       const searchTerms =
         input.search?.normalize("NFD").toLowerCase().split(/\s+/).filter(Boolean) ?? [];
+      const modelGuidance = resolveProjectSettings(settings, parent?.thread.projectId ?? null)
+        .settings.childAgentModelGuidance;
       return {
         parentThreadId: parent?.thread.id ?? null,
         inheritedProviderInstanceId: inherited?.instanceId ?? null,
@@ -3286,6 +3288,7 @@ const make = Effect.gen(function* () {
               ?.models.find((model) => model.slug === inherited?.model)?.capabilities
               ?.optionDescriptors,
           ) ?? [],
+        ...(modelGuidance === "" ? {} : { modelGuidance }),
         runtimeMode: limits.runtimeMode,
         interactionMode: limits.interactionMode,
         providers: providers.map((provider) => {
@@ -3883,6 +3886,7 @@ const make = Effect.gen(function* () {
                       }),
                       text: request.prompt,
                       attachments: [],
+                      titleSeed: title,
                     };
               const created = yield* threadManagement
                 .dispatch({
