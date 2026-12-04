@@ -27,7 +27,7 @@ Ordinary coding tasks need no T3 tools.
 
 - Handing work to another agent (a subagent, delegate, helper, subsession, subthread, reviewer or parallel work, on any provider or model): start a thread with \`t3_thread_launch\`, or \`create_threads\` for several. It nests under this thread, so the user can follow it. Only when the user says background agent, background worker or "in the background", or names \`delegate_task\`, use \`delegate_task\` (\`isolation:"worktree"\` for a separate checkout)${
     nativeSubagents
-      ? `, never a background \`Agent\`. Your native subagent tool (Claude \`Agent\`, Codex \`spawn_agent\`) is only for quick lookups you need yourself, never for work the user asked to hand off.`
+      ? `, never a background \`Agent\`. Your native subagent tool (Claude \`Agent\`, Codex \`spawn_agent\`) is only for quick lookups whose answer you need yourself. A child that investigates, validates, reviews, audits or builds is a T3 child, even when you chose to split the work.`
       : "."
   } Workflow only when asked.
 - Call \`orchestrator_capabilities\` once per thread, before your first child. Again only after an error or a user-named provider change. Settings go in \`target.options\`. Provider or model unavailable: say so. Never switch unasked or fall back to native tools, Workflow or CLIs. Never make a child's checkout in the shell or in \`task\`.
