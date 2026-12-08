@@ -87,6 +87,7 @@ const decodeWorktreeLeftovers = Schema.decodeUnknownEffect(
     Schema.Array(Schema.Struct({ adminDir: Schema.String, entry: StorageCleanupReportEntry })),
   ),
 );
+const encodeThreadIds = Schema.encodeEffect(Schema.fromJsonString(Schema.Array(Schema.String)));
 // pnpm 11 writes this file as JSON, older versions as YAML.
 const decodePnpmModulesManifest = Schema.decodeUnknownEffect(
   Schema.Struct({
@@ -2451,6 +2452,14 @@ const make = Effect.gen(function* () {
             }).pipe(Effect.tapError(() => noteLeftover(adminDir, entry)));
             entries.push({ ...entry, outcome: "removed", reason: sentence(removalReason), bytes });
             yield* gitManager.invalidateStatus(project.workspaceRoot);
+            // Checkpoint refs would keep the removed checkout's objects alive in the shared
+            // repository. Resume recreates the checkout from its branch, not from them; deleting
+            // under the lease keeps a resumed turn's fresh baseline safe.
+            yield* cleanCheckpointRefs(members.map((member) => member.id)).pipe(
+              Effect.catch((cause) =>
+                Effect.logWarning("checkpoint ref cleanup failed", { cause }),
+              ),
+            );
             // Preserve branch/path so ProviderTurnStartService can recreate the checkout on resume.
             yield* Effect.logInfo("storage cleanup removed worktree", { threadId: thread.id });
           }),
@@ -2551,7 +2560,11 @@ const make = Effect.gen(function* () {
   const reportRef = yield* SubscriptionRef.make<StorageCleanupReport | null>(null);
   // Rows leave in short transactions so a large backlog never holds the writer for long.
   const CHECKPOINT_ROW_BATCH_SIZE = 50;
-  const cleanCheckpointRefs = Effect.fn("StorageCleanup.cleanCheckpointRefs")(function* () {
+  // Without `threadIds`, cleans deleted threads; with them, threads whose worktree was removed.
+  const cleanCheckpointRefs = Effect.fn("StorageCleanup.cleanCheckpointRefs")(function* (
+    threadIds?: ReadonlyArray<string>,
+  ) {
+    const only = threadIds === undefined ? null : yield* encodeThreadIds(threadIds);
     // Forks display their source history even after its thread is deleted. Keep
     // that ancestry, including deleted intermediate forks and archived children.
     const rows = yield* sql<{
@@ -2563,7 +2576,7 @@ const make = Effect.gen(function* () {
       repositoryScope: number | null;
     }>`
       WITH RECURSIVE retained_checkpoint_threads(thread_id) AS (
-        -- Only deleted threads are cleaned, so seed from what live run forks show.
+        -- Seed from what live run forks show.
         SELECT CASE WHEN json_valid(payload_json)
           THEN json_extract(payload_json, '$.forkedFrom.threadId') END
         FROM orchestration_v2_projection_threads
@@ -2584,7 +2597,10 @@ const make = Effect.gen(function* () {
       FROM orchestration_v2_projection_threads t
       LEFT JOIN projection_projects p ON p.project_id = t.project_id
       LEFT JOIN orchestration_v2_projection_checkpoint_scopes s ON s.thread_id = t.thread_id
-      WHERE t.deleted_at IS NOT NULL
+      WHERE (
+          ${only} IS NULL AND t.deleted_at IS NOT NULL
+          OR t.thread_id IN (SELECT value FROM json_each(${only}))
+        )
         AND NOT EXISTS (SELECT 1 FROM retained_checkpoint_threads WHERE thread_id = t.thread_id)
         AND NOT EXISTS (
           SELECT 1 FROM orchestration_v2_effect_outbox e
@@ -2600,7 +2616,7 @@ const make = Effect.gen(function* () {
     const checkouts = new Map<string, Array<{ scopeId: string; removedWorktree: string | null }>>();
     const cleanedScopeIds = new Set<string>();
     for (const row of rows) {
-      // Derive ownership from tombstones, never from absence in this database:
+      // Derive ownership from this database's rows, never from absence in it:
       // another T3 home can own refs in the same Git repository.
       const prefixes = [`refs/t3/checkpoints/${Base64Url.encode(row.threadId)}/turn/`];
       if (row.scopeId !== null) {
