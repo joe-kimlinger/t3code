@@ -1851,6 +1851,11 @@ const make = Effect.gen(function* () {
           settledFor !== null &&
           settings.worktreeSettledAfterDays !== null &&
           settledFor >= settings.worktreeSettledAfterDays * DAY_MS;
+        // The user agreed to lose uncommitted changes when settling; a later settle must agree again.
+        const discardChanges =
+          settled &&
+          settledThread?.worktreeDiscardSettledAt != null &&
+          Equal.equals(settledThread.worktreeDiscardSettledAt, settledThread.settledAt);
         // A worktree is unchanged before its first commit, so only finished threads qualify.
         const unchangedApplies =
           settings.worktreeUnchanged && (settledThread !== undefined || thread.archivedAt !== null);
@@ -2398,7 +2403,7 @@ const make = Effect.gen(function* () {
         if (taskFolder !== null)
           return yield* removeTaskFolder(taskFolder, head.commitSha, mergedHead, trackedHeads);
         // A full status walks the whole checkout, so only a removable worktree pays for it.
-        const changes = yield* localChangesReason(worktreePath, settings);
+        const changes = discardChanges ? null : yield* localChangesReason(worktreePath, settings);
         if (changes !== null) {
           dirtyWorktrees.set(checkoutKey, changes);
           return keep(changes);
@@ -2424,17 +2429,14 @@ const make = Effect.gen(function* () {
             )
               return keep("commit changed since check");
             const gitlinks: Gitlink[] = [];
-            const finalChanges = yield* localChangesReason(
-              worktreePath,
-              settings,
-              undefined,
-              gitlinks,
-            );
+            const finalChanges = discardChanges
+              ? null
+              : yield* localChangesReason(worktreePath, settings, undefined, gitlinks);
             if (finalChanges !== null) return keep(finalChanges);
             if (yield* settingsChangedSinceCheck) return keep("settings changed since check");
             const submodules = yield* submoduleRemoval(worktreePath, settings, gitlinks);
             if (submodules.reason !== null) return keep(submodules.reason);
-            if (submodules.force) {
+            if (submodules.force && !discardChanges) {
               const changes = yield* localChangesReason(worktreePath, settings);
               if (changes !== null) return keep(changes);
             }
@@ -2445,7 +2447,7 @@ const make = Effect.gen(function* () {
               cwd: repository,
               worktreePath,
               // Git requires force for submodules; recursive checks above cannot make removal atomic.
-              force: submodules.force,
+              force: submodules.force || discardChanges,
               allowUntracked: settings.worktreeKeepWhen === "tracked-changes",
               execute: git.execute,
               run: cleanupGit,
