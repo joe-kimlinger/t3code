@@ -8715,6 +8715,23 @@
   "172d26ad9ab3c6e3": ["Impossible de supprimer ", ["path"], ". ", ["message"]],
   "397b79de870fa784": "1 fil épinglé",
   "f61766fb193b1c87": "Échec de l’annulation du désépinglage",
+  "448dd4945d01499e": [
+    "This thread's worktree has ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " uncommitted file"],
+        "other": [["count"], " uncommitted files"]
+      }
+    ],
+    ":"
+  ],
+  "825bea746eaf1ce5": [
+    "Settling deletes the worktree and discards these changes. Commits stay on ",
+    ["branch"],
+    "."
+  ],
   "94a54b6af4ff09a7": "Échec de l’annulation de la clôture",
   "d87195520fdeccd9": "Supprimer le fil « ce fil » ?",
   "73ea724d46b688d0": "Barre latérale affichée",

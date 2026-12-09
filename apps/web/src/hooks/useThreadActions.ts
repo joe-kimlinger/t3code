@@ -21,7 +21,7 @@ import { resolveWorktreeCleanup } from "@t3tools/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg, plural, part } from "gt-react";
 import { useRouter } from "@tanstack/react-router";
 
 import { getFallbackThreadIdAfterDelete, pinOrderKeyBetween } from "../components/Sidebar.logic";
@@ -847,6 +847,53 @@ export function useThreadActions() {
     return result;
   };
 
+  // Settled cleanup keeps a worktree with uncommitted changes unless the user agrees to lose them.
+  // Resolves to null when the user cancels the settle.
+  const confirmWorktreeDiscardOnSettle = async (
+    target: ScopedThreadRef,
+    thread: ReturnType<typeof readThreadShell> | undefined,
+  ) => {
+    const settings = appAtomRegistry
+      .get(environmentServerConfigsAtom)
+      .get(target.environmentId)?.settings;
+    const localApi = readLocalApi();
+    if (
+      !thread?.worktreePath ||
+      thread.branch === null ||
+      !settings ||
+      resolveWorktreeCleanup(settings, thread.projectId).worktreeSettledAfterDays === null ||
+      !localApi
+    ) {
+      return false;
+    }
+    const status = await refreshVcsStatus({
+      environmentId: target.environmentId,
+      input: { cwd: thread.worktreePath },
+    });
+    const count = status._tag === "Success" ? status.value.workingTree.files.length : 0;
+    if (count === 0) return false;
+    const confirmed = await localApi.dialogs.confirm(
+      [
+        m(
+          msg`This thread's worktree has ${plural(
+            { count },
+            {
+              one: part`${{ count }} uncommitted file`,
+              other: part`${{ count }} uncommitted files`,
+            },
+          )}:`,
+        ),
+        formatWorktreePathForDisplay(thread.worktreePath),
+        "",
+        m(
+          msg`Settling deletes the worktree and discards these changes. Commits stay on ${{ branch: thread.branch }}.`,
+        ),
+      ].join("\n"),
+      { variant: "destructive" },
+    );
+    return confirmed ? true : null;
+  };
+
   const settleThread = async (target: ScopedThreadRef) => {
     if (!readEnvironmentServerConfigLoaded(target.environmentId)) {
       return AsyncResult.failure(
@@ -859,6 +906,8 @@ export function useThreadActions() {
       );
     }
     const resolved = resolveThreadTarget(target);
+    const discardWorktreeChanges = await confirmWorktreeDiscardOnSettle(target, resolved?.thread);
+    if (discardWorktreeChanges === null) return AsyncResult.failure(Cause.interrupt());
     const nowIso = new Date().toISOString();
     const wokeAt = resolved ? threadWokeAt(resolved.thread, { now: nowIso }) : null;
     const undoPlan = ThreadUndo.planThreadUndo("settle", resolved?.thread);
@@ -869,7 +918,7 @@ export function useThreadActions() {
     const action = ThreadUndo.begin("settle", scopedThreadKey(target));
     const result = await settleThreadMutation({
       environmentId: target.environmentId,
-      input: { threadId: target.threadId },
+      input: { threadId: target.threadId, discardWorktreeChanges },
     });
     if (result._tag !== "Success") {
       action.finish();

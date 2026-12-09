@@ -8191,6 +8191,23 @@
   "172d26ad9ab3c6e3": [["path"], " を削除できませんでした。", ["message"]],
   "397b79de870fa784": "1 件のスレッドをピン留めしました",
   "f61766fb193b1c87": "ピン留め解除を元に戻せませんでした",
+  "448dd4945d01499e": [
+    "This thread's worktree has ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " uncommitted file"],
+        "other": [["count"], " uncommitted files"]
+      }
+    ],
+    ":"
+  ],
+  "825bea746eaf1ce5": [
+    "Settling deletes the worktree and discards these changes. Commits stay on ",
+    ["branch"],
+    "."
+  ],
   "94a54b6af4ff09a7": "対応済みを元に戻せませんでした",
   "d87195520fdeccd9": "スレッド「このスレッド」を削除しますか？",
   "73ea724d46b688d0": "サイドバーを表示しました",

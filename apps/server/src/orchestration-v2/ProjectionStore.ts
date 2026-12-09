@@ -2103,6 +2103,9 @@ export function threadShellFromProjection(
     settledOverride: projection.thread.settledOverride,
     settledAt: projection.thread.settledAt,
     unsettledAt: projection.thread.unsettledAt ?? null,
+    ...(projection.thread.worktreeDiscardSettledAt == null
+      ? {}
+      : { worktreeDiscardSettledAt: projection.thread.worktreeDiscardSettledAt }),
     snoozedUntil: projection.thread.snoozedUntil ?? null,
     snoozedAt: projection.thread.snoozedAt ?? null,
     pinnedAt: projection.thread.pinnedAt ?? null,
@@ -2419,6 +2422,9 @@ function shellFromState(input: {
     settledOverride: input.state.thread.settledOverride,
     settledAt: input.state.thread.settledAt,
     unsettledAt: input.state.thread.unsettledAt ?? null,
+    ...(input.state.thread.worktreeDiscardSettledAt == null
+      ? {}
+      : { worktreeDiscardSettledAt: input.state.thread.worktreeDiscardSettledAt }),
     snoozedUntil: input.state.thread.snoozedUntil ?? null,
     snoozedAt: input.state.thread.snoozedAt ?? null,
     pinnedAt: input.state.thread.pinnedAt ?? null,

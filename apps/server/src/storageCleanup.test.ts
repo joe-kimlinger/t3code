@@ -4118,6 +4118,39 @@ describe("storage cleanup reports and local file policies", () => {
     ),
   );
   it.effect.each([
+    ["confirmed", "removed"],
+    ["unconfirmed", "kept"],
+    ["confirmed for an earlier settle", "kept"],
+  ] as const)("settled worktree with uncommitted changes: %s", ([confirmation, outcome]) =>
+    runCleanupTest(
+      Effect.gen(function* () {
+        yield* TestClock.setTime(NOW_MS);
+        const { service, fs, worktree, setThreads } = yield* cleanupFixture({
+          ...DEFAULT_SERVER_SETTINGS.storageCleanup,
+          worktreeSettledAfterDays: 0,
+        });
+        yield* fs.writeFileString(`${worktree}/tracked.txt`, "uncommitted\n");
+        yield* fs.writeFileString(`${worktree}/notes.txt`, "untracked\n");
+        setThreads([
+          shell({
+            branch: "feature",
+            worktreePath: worktree,
+            settledAt: at(0),
+            worktreeDiscardSettledAt:
+              confirmation === "confirmed"
+                ? at(0)
+                : confirmation === "unconfirmed"
+                  ? null
+                  : at(-DAY_MS),
+          }),
+        ]);
+        const report = yield* service.runNow;
+        expect(report.entries[0]).toMatchObject({ outcome });
+        expect(yield* fs.exists(worktree)).toBe(outcome === "kept");
+      }),
+    ),
+  );
+  it.effect.each([
     ["unchanged", "removed", "No commits beyond the project branch"],
     ["unmerged", "kept", "Has commits beyond the project branch"],
     ["detached", "kept", "Project branch is unavailable"],

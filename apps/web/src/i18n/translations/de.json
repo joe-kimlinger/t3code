@@ -8746,6 +8746,23 @@
   "172d26ad9ab3c6e3": [["path"], " konnte nicht entfernt werden. ", ["message"]],
   "397b79de870fa784": "1 Thread angeheftet",
   "f61766fb193b1c87": "Loslösen konnte nicht rückgängig gemacht werden",
+  "448dd4945d01499e": [
+    "This thread's worktree has ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " uncommitted file"],
+        "other": [["count"], " uncommitted files"]
+      }
+    ],
+    ":"
+  ],
+  "825bea746eaf1ce5": [
+    "Settling deletes the worktree and discards these changes. Commits stay on ",
+    ["branch"],
+    "."
+  ],
   "94a54b6af4ff09a7": "Erledigen konnte nicht rückgängig gemacht werden",
   "d87195520fdeccd9": "Thread „dieser Thread“ löschen?",
   "73ea724d46b688d0": "Seitenleiste eingeblendet",
