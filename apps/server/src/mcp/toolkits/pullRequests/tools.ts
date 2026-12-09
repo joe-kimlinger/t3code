@@ -174,7 +174,7 @@ export class PullRequestBranchHasNoneError extends Schema.TaggedError<PullReques
   {},
 ) {
   override get message(): string {
-    return "This thread's branch has no known PR. Pass number, or open one with pull_request_create.";
+    return "This thread's branch has no known PR. Pass number.";
   }
 }
 
@@ -732,7 +732,8 @@ const CreatePullRequestTool = Tool.make("pull_request_create", {
   .annotate(Tool.Destructive, false)
   .annotate(Tool.Idempotent, true)
   .annotate(Tool.OpenWorld, true)
-  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenWithoutForge);
+  // PRs are opened through the repo's own PR skill, not this tool.
+  .annotate(McpSchema.EnabledWhen, () => false);
 
 const UpdatePullRequestTool = Tool.make("pull_request_update", {
   description:
