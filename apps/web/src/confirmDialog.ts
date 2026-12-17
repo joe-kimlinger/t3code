@@ -2,10 +2,20 @@ import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@t3tools/contra
 
 import { useThreadPopoutStore } from "./threadPopoutStore";
 
+export type ConfirmDialogResponse = "confirm" | "alternative" | "cancel";
+
+export interface ChoiceDialogOptions extends ConfirmDialogOptions {
+  readonly confirmLabel: string;
+  /** Label of a button between Cancel and Confirm that answers "alternative". */
+  readonly alternativeLabel: string;
+}
+
 type Confirmation = {
   readonly message: string;
   readonly variant: ConfirmDialogVariant;
   readonly initialFocus: ConfirmDialogOptions["initialFocus"];
+  readonly confirmLabel?: string | undefined;
+  readonly alternativeLabel?: string | undefined;
 };
 
 type ConfirmDialogState =
@@ -16,7 +26,8 @@ const idleState: ConfirmDialogState = { status: "idle" };
 
 function createConfirmDialogQueue() {
   let state: ConfirmDialogState = idleState;
-  const pending: Array<Confirmation & { resolve: (confirmed: boolean) => void }> = [];
+  const pending: Array<Confirmation & { resolve: (response: ConfirmDialogResponse) => void }> =
+    [];
   const listeners = new Set<() => void>();
 
   function publish(next: ConfirmDialogState) {
@@ -27,13 +38,20 @@ function createConfirmDialogQueue() {
   function showNext() {
     const next = pending[0];
     if (!next) return publish(idleState);
-    const { message, variant, initialFocus } = next;
-    publish({ status: "confirming", message, variant, initialFocus });
+    const { message, variant, initialFocus, confirmLabel, alternativeLabel } = next;
+    publish({
+      status: "confirming",
+      message,
+      variant,
+      initialFocus,
+      confirmLabel,
+      alternativeLabel,
+    });
   }
 
   function reset() {
     listeners.clear();
-    for (const confirmation of pending.splice(0)) confirmation.resolve(false);
+    for (const confirmation of pending.splice(0)) confirmation.resolve("cancel");
     state = idleState;
   }
 
@@ -45,22 +63,24 @@ function createConfirmDialogQueue() {
         if (listeners.delete(listener) && listeners.size === 0) reset();
       };
     },
-    request(message: string, options?: ConfirmDialogOptions) {
+    request(message: string, options?: ConfirmDialogOptions & Partial<ChoiceDialogOptions>) {
       if (listeners.size === 0) return undefined;
-      return new Promise<boolean>((resolve) => {
+      return new Promise<ConfirmDialogResponse>((resolve) => {
         pending.push({
           message,
           variant: options?.variant ?? "default",
           initialFocus: options?.initialFocus,
+          confirmLabel: options?.confirmLabel,
+          alternativeLabel: options?.alternativeLabel,
           resolve,
         });
         if (state.status === "idle") showNext();
       });
     },
     // A late click or animation callback must never answer the next question.
-    respond(shown: ConfirmDialogState, confirmed: boolean) {
+    respond(shown: ConfirmDialogState, response: ConfirmDialogResponse) {
       if (state !== shown || state.status !== "confirming") return;
-      pending.shift()?.resolve(confirmed);
+      pending.shift()?.resolve(response);
       publish({ ...state, status: "closing" });
     },
     completeClose(shown: ConfirmDialogState) {
@@ -95,6 +115,18 @@ export function requestConfirmDialog(
   options?: ConfirmDialogOptions,
   view = workingWindow(),
 ): Promise<boolean> | undefined {
+  if (view?.closed) return undefined;
+  return confirmDialogsFor(view)
+    .request(message, options)
+    ?.then((response) => response === "confirm");
+}
+
+/** A confirm dialog with a third button. Undefined means no themed host is available. */
+export function requestChoiceDialog(
+  message: string,
+  options: ChoiceDialogOptions,
+  view = workingWindow(),
+): Promise<ConfirmDialogResponse> | undefined {
   if (view?.closed) return undefined;
   return confirmDialogsFor(view).request(message, options);
 }

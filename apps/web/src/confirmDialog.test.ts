@@ -30,7 +30,7 @@ describe("confirm dialog coordinator", () => {
     const second = requireConfirmation(requestConfirmDialog("Delete the worktree too?"));
 
     const firstQuestion = main.read();
-    main.respond(firstQuestion, false);
+    main.respond(firstQuestion, "cancel");
     await expect(first).resolves.toBe(false);
     expect(main.read()).toEqual({
       status: "closing",
@@ -40,14 +40,14 @@ describe("confirm dialog coordinator", () => {
     });
 
     main.completeClose(main.read());
-    main.respond(firstQuestion, true);
+    main.respond(firstQuestion, "confirm");
     expect(main.read()).toEqual({
       status: "confirming",
       message: "Delete the worktree too?",
       variant: "default",
     });
 
-    main.respond(main.read(), true);
+    main.respond(main.read(), "confirm");
     await expect(second).resolves.toBe(true);
     main.completeClose(main.read());
     expect(main.read()).toEqual({ status: "idle" });
@@ -65,7 +65,7 @@ describe("confirm dialog coordinator", () => {
     closePopout();
     await expect(Promise.all([first, second])).resolves.toEqual([false, false]);
     expect(main.read()).toMatchObject({ status: "confirming", message: "Continue?" });
-    main.respond(main.read(), true);
+    main.respond(main.read(), "confirm");
     await expect(keep).resolves.toBe(true);
     closeMain();
   });

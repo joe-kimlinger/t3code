@@ -9,8 +9,16 @@ import {
   scopeThreadRef,
   scopedThreadKey,
 } from "@t3tools/client-runtime/environment";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import {
+  isAtomCommandInterrupted,
+  settlePromise,
+  squashAtomCommandFailure,
+} from "@t3tools/client-runtime/state/runtime";
 import { canSnooze, threadWokeAt } from "@t3tools/client-runtime/state/thread-settled";
+import {
+  arrangeThreads,
+  arrangedDescendants,
+} from "@t3tools/client-runtime/state/thread-arrangement";
 import { threadRuntimeCanArchive } from "@t3tools/client-runtime/state/models";
 import {
   AuthOrchestrationOperateScope,
@@ -48,6 +56,7 @@ import {
 } from "../lib/archivedThreadsState";
 import { releaseComposerDraftUploads } from "../lib/composerDraftUploads";
 import { announce } from "../lib/announce";
+import { requestChoiceDialog } from "../confirmDialog";
 import { readLocalApi } from "../localApi";
 import {
   readDelegatedUnderParent,
@@ -149,6 +158,16 @@ export class ThreadSnoozeBlockedError extends Schema.TaggedError<ThreadSnoozeBlo
       msg("This thread is waiting on you. Respond to the pending request before snoozing it."),
     ];
   }
+}
+
+/** Unsettled, unarchived threads nested under `target` at any depth. */
+function unsettledDescendants(target: ScopedThreadRef) {
+  const threads = readThreadShells().filter(
+    (shell) => shell.environmentId === target.environmentId && shell.archivedAt === null,
+  );
+  return arrangedDescendants(scopedThreadKey(target), arrangeThreads(threads)).filter(
+    (thread) => thread.settledOverride !== "settled",
+  );
 }
 
 function topOfPinnedRunOrderKey(): string | undefined {
@@ -1058,7 +1077,7 @@ export function useThreadActions() {
     return confirmed ? true : null;
   };
 
-  const settleThread = async (target: ScopedThreadRef) => {
+  const settleOneThread = async (target: ScopedThreadRef) => {
     if (!readEnvironmentServerConfigLoaded(target.environmentId)) {
       return AsyncResult.failure(
         Cause.fail(
@@ -1097,6 +1116,52 @@ export function useThreadActions() {
       undo: () => runUndoPlan(target, undoPlan),
       failureTitle: msg("Failed to undo settle"),
     });
+    return result;
+  };
+
+  const settleThread = async (target: ScopedThreadRef) => {
+    const descendants = unsettledDescendants(target);
+    let settleDescendants = false;
+    if (descendants.length > 0) {
+      const count = descendants.length;
+      const choice = await requestChoiceDialog(
+        m(
+          msg`Settle ${plural(
+            { count },
+            {
+              one: part`its ${{ count }} nested thread`,
+              other: part`its ${{ count }} nested threads`,
+            },
+          )} too?`,
+        ),
+        {
+          confirmLabel: m(msg("Settle all")),
+          alternativeLabel: m(msg("Only this thread")),
+          initialFocus: "confirm",
+        },
+      );
+      if (choice === "cancel") return AsyncResult.failure(Cause.interrupt());
+      settleDescendants = choice === "confirm";
+    }
+    const result = await settleOneThread(target);
+    if (result._tag !== "Success" || !settleDescendants) return result;
+    const results = await Promise.all(
+      descendants.map((thread) => settleOneThread(scopeThreadRef(thread.environmentId, thread.id))),
+    );
+    const failure = results.find(
+      (child) => child._tag === "Failure" && !isAtomCommandInterrupted(child),
+    );
+    if (failure?._tag === "Failure") {
+      toastManager.add(
+        stackedThreadToast({
+          type: "error",
+          title: m(msg("Failed to settle nested threads")),
+          description:
+            thrownErrorMessage(squashAtomCommandFailure(failure), m) ??
+            m(msg("An error occurred.")),
+        }),
+      );
+    }
     return result;
   };
 
