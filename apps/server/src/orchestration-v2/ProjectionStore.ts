@@ -257,6 +257,21 @@ export type ProjectionLimitRecoveryCandidate = Pick<
 
 type LimitRecoveryRow = ProjectionLimitRecoveryCandidate & { readonly latestRunModel: string };
 
+/** A thread whose latest run failed recently, with that run's root failure. */
+export interface ProjectionTransientFailureCandidate {
+  readonly threadId: ThreadId;
+  readonly projectId: ProjectId;
+  readonly title: string;
+  readonly runId: RunId;
+  readonly userMessageId: MessageId;
+  readonly completedAt: DateTime.Utc;
+  readonly failureClass: string | null;
+  readonly retryable: boolean;
+  readonly failureMessage: string;
+  /** The live parent an agent arranged this thread under, unless it was already told of this run. */
+  readonly notifyParent: { readonly threadId: ThreadId; readonly projectId: ProjectId } | null;
+}
+
 export type ProjectionThreadPullRequests = Pick<
   OrchestrationV2AppThread,
   "id" | "projectId" | "lineage" | "settledOverride" | "settledAt" | "pullRequests" | "handoff"
@@ -942,6 +957,10 @@ export interface ProjectionStoreV2Shape {
   readonly getLimitRecoveryWakeAt: (
     now: DateTime.Utc,
   ) => Effect.Effect<number | null, ProjectionStoreV2Error>;
+  /** Threads whose latest executed run failed at or after `since` and that are otherwise idle. */
+  readonly getTransientFailureCandidates: (
+    since: DateTime.Utc,
+  ) => Effect.Effect<ReadonlyArray<ProjectionTransientFailureCandidate>, ProjectionStoreV2Error>;
   readonly getSettlementCandidates: (
     threadId?: ThreadId,
   ) => Effect.Effect<ReadonlyArray<ProjectionSettlementCandidate>, ProjectionStoreV2Error>;
@@ -6914,6 +6933,100 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
         WHERE ${providerThreadHasPendingBackgroundTasks}
       )
     `;
+
+    const getTransientFailureCandidates = Effect.fn(
+      "ProjectionStore.getTransientFailureCandidates",
+    )(
+      function* (since: DateTime.Utc) {
+        const rows = yield* sql<{
+          readonly thread_id: string;
+          readonly project_id: string;
+          readonly title: string;
+          readonly run_id: string;
+          readonly user_message_id: string;
+          readonly completed_at: string;
+          readonly failure_class: string | null;
+          readonly retryable: number | null;
+          readonly failure_message: string | null;
+          readonly notify_parent_thread_id: string | null;
+          readonly notify_parent_project_id: string | null;
+        }>`
+          SELECT t.thread_id, t.project_id, t.title, r.run_id, r.completed_at,
+            json_extract(r.payload_json, '$.userMessageId') AS user_message_id,
+            json_extract(item.payload_json, '$.failure.class') AS failure_class,
+            json_extract(item.payload_json, '$.failure.retryable') AS retryable,
+            json_extract(item.payload_json, '$.failure.message') AS failure_message,
+            parent.thread_id AS notify_parent_thread_id,
+            parent.project_id AS notify_parent_project_id
+          FROM orchestration_v2_projection_runs r
+          INNER JOIN orchestration_v2_projection_threads t ON t.thread_id = r.thread_id
+          LEFT JOIN orchestration_v2_projection_threads parent
+            ON parent.thread_id = json_extract(t.payload_json, '$.arrangedParentThreadId')
+                AND json_extract(t.payload_json, '$.createdBy') = 'agent'
+                AND parent.deleted_at IS NULL AND parent.archived_at IS NULL
+                AND json_extract(parent.payload_json, '$.settledOverride') IS NOT 'settled'
+                AND NOT EXISTS (
+                  SELECT 1 FROM orchestration_v2_projection_messages notice
+                  WHERE notice.message_id = 'child-failed:' || r.run_id
+                )
+          INNER JOIN orchestration_v2_projection_turn_items item ON item.turn_item_id = (
+            SELECT error.turn_item_id FROM orchestration_v2_projection_turn_items error
+            WHERE error.thread_id = r.thread_id AND error.run_id = r.run_id
+              AND error.type = 'error' AND error.status = 'failed'
+              AND error.node_id IS json_extract(r.payload_json, '$.rootNodeId')
+            ORDER BY error.updated_at DESC, error.ordinal DESC, error.turn_item_id DESC
+            LIMIT 1
+          )
+          WHERE r.status = 'failed'
+            AND r.completed_at >= ${DateTime.formatIso(since)}
+            AND r.run_id = (
+              SELECT latest.run_id FROM orchestration_v2_projection_runs latest
+              WHERE latest.thread_id = r.thread_id
+                AND latest.status <> 'queued'
+                AND NOT (
+                  latest.status = 'cancelled'
+                  AND json_extract(latest.payload_json, '$.startedAt') IS NULL
+                )
+              ORDER BY latest.completed_at IS NULL DESC, latest.completed_at DESC,
+                latest.ordinal DESC, latest.run_id DESC
+              LIMIT 1
+            )
+            AND t.deleted_at IS NULL
+            AND t.archived_at IS NULL
+            AND json_valid(item.payload_json)
+            AND json_extract(t.payload_json, '$.settledOverride') IS NOT 'settled'
+            AND NOT EXISTS (
+              SELECT 1 FROM orchestration_v2_projection_runs pending
+              WHERE pending.thread_id = r.thread_id
+                AND pending.status IN ('queued', 'preparing', 'starting', 'running', 'waiting')
+            )
+            AND NOT EXISTS (
+              SELECT 1 FROM orchestration_v2_projection_runtime_requests request
+              WHERE request.thread_id = r.thread_id AND request.status = 'pending'
+            )
+          ORDER BY r.completed_at, t.thread_id
+        `;
+        return rows.map((row): ProjectionTransientFailureCandidate => ({
+          threadId: ThreadId.make(row.thread_id),
+          projectId: ProjectId.make(row.project_id),
+          title: row.title,
+          runId: RunId.make(row.run_id),
+          userMessageId: MessageId.make(row.user_message_id),
+          completedAt: DateTime.makeUnsafe(row.completed_at),
+          failureClass: row.failure_class,
+          retryable: row.retryable === 1,
+          failureMessage: row.failure_message ?? "",
+          notifyParent:
+            row.notify_parent_thread_id === null || row.notify_parent_project_id === null
+              ? null
+              : {
+                  threadId: ThreadId.make(row.notify_parent_thread_id),
+                  projectId: ProjectId.make(row.notify_parent_project_id),
+                },
+        }));
+      },
+      Effect.mapError((cause) => new ProjectionStoreSetupError({ cause })),
+    );
 
     const getRecoveryThreadIds = Effect.fn("ProjectionStore.getRecoveryThreadIds")(
       function* (
@@ -13657,6 +13770,7 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
       getProviderControlContext: readOnReader(getProviderControlContext),
       getLimitRecoveryCandidates: readOnReader(getLimitRecoveryCandidates),
       getLimitRecoveryWakeAt: readOnReader(getLimitRecoveryWakeAt),
+      getTransientFailureCandidates: readOnReader(getTransientFailureCandidates),
       getRecoveryThreadIds: readOnReader(getRecoveryThreadIds),
       getUnreadableThreadIds: readOnReader(getUnreadableThreadIds),
       getThreadSnapshot: readOnReader(getThreadSnapshot),
