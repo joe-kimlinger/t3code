@@ -30,7 +30,7 @@ describe("confirm dialog coordinator", () => {
     );
     const second = requireConfirmation(requestConfirmDialog("Delete the worktree too?"));
 
-    respondToConfirmDialog(false);
+    respondToConfirmDialog("cancel");
     await expect(first).resolves.toBe(false);
     expect(readConfirmDialogState()).toEqual({
       status: "closing",
@@ -46,7 +46,7 @@ describe("confirm dialog coordinator", () => {
       variant: "default",
     });
 
-    respondToConfirmDialog(true);
+    respondToConfirmDialog("confirm");
     await expect(second).resolves.toBe(true);
     completeConfirmDialogClose();
     expect(readConfirmDialogState()).toEqual({ status: "idle" });
@@ -76,8 +76,8 @@ describe("confirm dialog coordinator", () => {
     const unregister = mountHost();
     const confirmation = requireConfirmation(requestConfirmDialog("Continue?"));
 
-    respondToConfirmDialog(true);
-    respondToConfirmDialog(false);
+    respondToConfirmDialog("confirm");
+    respondToConfirmDialog("cancel");
     completeConfirmDialogClose();
 
     expect(readConfirmDialogState()).toEqual({ status: "idle" });
