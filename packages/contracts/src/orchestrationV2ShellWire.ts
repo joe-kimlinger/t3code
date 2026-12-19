@@ -110,6 +110,7 @@ export const THREAD_SHELL_WIRE_POLICY = {
   settledOverride: "null",
   settledAt: "null",
   unsettledAt: "null",
+  worktreeDiscardSettledAt: "keep",
   snoozedUntil: "null",
   snoozedAt: "null",
   limitRecovery: "null",
@@ -118,6 +119,9 @@ export const THREAD_SHELL_WIRE_POLICY = {
   pinOrderKey: "null",
   activeOrderKey: "keep",
   activeOrderAt: "keep",
+  // null is a deliberate top level, unlike an absent value.
+  arrangedParentThreadId: "keep",
+  arrangedOrderKey: "keep",
   tags: "keep",
   group: "keep",
   toolOverrides: "keep",

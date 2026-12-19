@@ -26,8 +26,7 @@ const idleState: ConfirmDialogState = { status: "idle" };
 
 function createConfirmDialogQueue() {
   let state: ConfirmDialogState = idleState;
-  const pending: Array<Confirmation & { resolve: (response: ConfirmDialogResponse) => void }> =
-    [];
+  const pending: Array<Confirmation & { resolve: (response: ConfirmDialogResponse) => void }> = [];
   const listeners = new Set<() => void>();
 
   function publish(next: ConfirmDialogState) {

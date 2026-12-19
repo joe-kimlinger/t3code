@@ -543,8 +543,10 @@ const launchesThread = McpToolAccess.startsThreads(
         workspaceStrategy === undefined &&
         project !== undefined &&
         projectSettings !== undefined &&
-        (yield* defaultThreadEnvMode(projectSettings.defaultThreadEnvMode, project.workspaceRoot)) ===
-          "worktree"
+        (yield* defaultThreadEnvMode(
+          projectSettings.defaultThreadEnvMode,
+          project.workspaceRoot,
+        )) === "worktree"
           ? yield* defaultWorktreeStrategy(project.workspaceRoot)
           : workspaceStrategy;
       // An omitted startFromOrigin follows the new-worktree setting, as the composer and
@@ -620,8 +622,10 @@ const launchesThread = McpToolAccess.startsThreads(
         projectId,
         ...(reviewPullRequest === undefined ? {} : { reviewPullRequest }),
         title: firstLineTitle(input.title) ?? input.title,
-        // An agent's title seeds a generated one unless it opts out.
-        ...(input.generateTitle === false ? { titleRenamed: true } : { generateTitle: true }),
+        // An agent's title seeds a generated one unless it opts out; a client's title stays.
+        ...((input.generateTitle ?? caller !== undefined)
+          ? { generateTitle: true }
+          : { titleRenamed: true }),
         modelSelection,
         runtimeMode: startedRuntimeMode,
         interactionMode,

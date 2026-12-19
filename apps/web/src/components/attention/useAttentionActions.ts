@@ -12,10 +12,9 @@ import type {
   ProviderApprovalDecision,
 } from "@t3tools/contracts";
 import { useRouter } from "@tanstack/react-router";
-import { msg } from "gt-react";
+import { type M, msg, useMessages } from "gt-react";
 
 import { useThreadActions } from "../../hooks/useThreadActions";
-import { m } from "../../i18n/messages";
 import { newMessageId } from "../../lib/utils";
 import { readLocalApi } from "../../localApi";
 import { attentionEnvironment } from "../../state/attention";
@@ -30,7 +29,7 @@ import { attentionFeaturesOf, itemVersion, type AttentionEntry } from "./Attenti
 // The agent reads this, so it stays in the agent's working language.
 const ACCEPT_PLAN_MESSAGE = "Implement the plan.";
 
-function reportFailure(title: string, result: AtomCommandResult<unknown, unknown>) {
+function reportFailure(m: M, title: string, result: AtomCommandResult<unknown, unknown>) {
   if (result._tag !== "Failure" || isAtomCommandInterrupted(result)) return;
   toastManager.add({
     type: "error",
@@ -45,6 +44,7 @@ function reportFailure(title: string, result: AtomCommandResult<unknown, unknown
  */
 export function useAttentionActions(onAct: (entry: AttentionEntry) => void) {
   const router = useRouter();
+  const m = useMessages();
   const act = useAtomCommand(attentionEnvironment.act, { reportFailure: false });
   const respondToApproval = useOrchestrationCommand(threadEnvironment.respondToApproval, {
     reportFailure: false,
@@ -108,7 +108,7 @@ export function useAttentionActions(onAct: (entry: AttentionEntry) => void) {
       },
     });
     if (result._tag === "Failure") {
-      reportFailure(m(msg("Could not send the reply")), result);
+      reportFailure(m, m(msg`Could not send the reply`), result);
       return false;
     }
     void record(entry, "answered");
@@ -127,7 +127,7 @@ export function useAttentionActions(onAct: (entry: AttentionEntry) => void) {
       input: { threadId: ref.threadId, requestId: ask.approval.requestId, decision },
     });
     if (result._tag === "Failure") {
-      reportFailure(m(msg("Failed to submit approval decision.")), result);
+      reportFailure(m, m(msg`Failed to submit approval decision.`), result);
       return;
     }
     void record(entry, decision === "accept" ? "approved" : "denied");
@@ -145,7 +145,7 @@ export function useAttentionActions(onAct: (entry: AttentionEntry) => void) {
       input: { threadId: ref.threadId, requestId: ask.input.requestId, answers },
     });
     if (result._tag === "Failure") {
-      reportFailure(m(msg("Failed to submit user input.")), result);
+      reportFailure(m, m(msg`Failed to submit user input.`), result);
       return false;
     }
     void record(entry, "answered");
@@ -172,7 +172,7 @@ export function useAttentionActions(onAct: (entry: AttentionEntry) => void) {
       },
     });
     if (result._tag === "Failure") {
-      reportFailure(m(msg("Could not start the plan")), result);
+      reportFailure(m, m(msg`Could not start the plan`), result);
       return;
     }
     void record(entry, "accepted_plan");
@@ -239,9 +239,9 @@ export function useAttentionActions(onAct: (entry: AttentionEntry) => void) {
     });
     const toastId = toastManager.add({
       type: "success",
-      title: m(msg("Dismissed until it changes")),
+      title: m(msg`Dismissed until it changes`),
       actionProps: {
-        children: m(msg("Undo")),
+        children: m(msg`Undo`),
         onClick: () => {
           toastManager.close(toastId);
           setItemState(entry, "undismissed", { snoozedUntil: null, dismissedVersion: null });
@@ -270,9 +270,9 @@ export function useAttentionActions(onAct: (entry: AttentionEntry) => void) {
       type: "success",
       title:
         direction === "less"
-          ? m(msg("Got it: fewer items like this"))
-          : m(msg("Got it: more items like this")),
-      description: m(msg("Saved as a rule in your attention preferences file.")),
+          ? m(msg`Got it: fewer items like this`)
+          : m(msg`Got it: more items like this`),
+      description: m(msg`Saved as a rule in your attention preferences file.`),
     });
   };
 
@@ -280,9 +280,9 @@ export function useAttentionActions(onAct: (entry: AttentionEntry) => void) {
     void record(entry, "muted", { match });
     const toastId = toastManager.add({
       type: "success",
-      title: m(msg("Muted {rule}"), { rule: formatAttentionMatcher(match) }),
+      title: m(msg`Muted {rule}`, { rule: formatAttentionMatcher(match) }),
       actionProps: {
-        children: m(msg("Undo")),
+        children: m(msg`Undo`),
         onClick: () => {
           toastManager.close(toastId);
           void record(entry, "unmuted", { match });

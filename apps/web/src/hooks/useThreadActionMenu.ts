@@ -226,7 +226,7 @@ export function useThreadActionMenu(input: {
         if (parent === undefined) return;
         const result = await arrangeThread(threadRef, parent?.id ?? null);
         if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-          failureToast(m(msg("Failed to move thread")), squashAtomCommandFailure(result));
+          failureToast(m(msg("Failed to move thread")), squashAtomCommandFailure(result), m);
         }
         return;
       }

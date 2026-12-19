@@ -20,7 +20,7 @@ const layer = AttentionService.layer.pipe(
   Layer.provideMerge(AttentionStore.layer),
   Layer.provide(Layer.mock(ThreadManagementService.ThreadManagementService)({})),
   Layer.provide(Layer.mock(TextGeneration.TextGeneration)({})),
-  Layer.provide(Layer.mock(PullRequestService.PullRequestService)({})),
+  Layer.provide(Layer.mock(PullRequestService.PullRequestService)({ pollsChecks: () => false })),
   Layer.provide(
     ServerSettings.ServerSettingsService.layerTest({ attention: { githubEnabled: false } }),
   ),

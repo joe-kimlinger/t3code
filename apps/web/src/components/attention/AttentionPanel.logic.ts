@@ -20,7 +20,10 @@ import {
 import * as DateTime from "effect/DateTime";
 
 import type { SidebarThreadSummary } from "../../types";
-import { hasUnseenCompletion, resolveSidebarRowStatus } from "../Sidebar.logic";
+import {
+  hasUnseenCompletion,
+  resolveThreadListRowStatus as resolveSidebarRowStatus,
+} from "@t3tools/client-runtime/state/thread-status";
 
 export type AttentionPayload =
   | {

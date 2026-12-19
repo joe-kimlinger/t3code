@@ -6628,7 +6628,6 @@
   "075797c48575b7e8": "Markdown-Quelltext anzeigen",
   "20df453ecfaeffbd": "Gerendertes Markdown anzeigen",
   "6175dd43131634a3": "Vorlage verwenden",
-  "e699709067a39f26": "Arbeitsboard öffnen",
   "9e144716c09c86f4": "Browser schließen, während der Agent ihn verwendet?",
   "fe287dad64a03677": "Der Agent steuert diesen Browser gerade. Das Schließen kann die aktuelle Browseraktion unterbrechen.",
   "e6a04e5b5ea8e710": [
@@ -6799,6 +6798,7 @@
   "6e63446be265174c": "Issues öffnen",
   "c239ef746faef305": "T3 Code in einer anderen App verwenden (MCP)",
   "c4a57796810f295b": "Workflows öffnen",
+  "4a51158fe6e2f71e": "Arbeitsboard öffnen",
   "cb786d50180baabf": "Nutzung öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
   "b67bb846c01caafa": "Vorherigen Arbeitsbereich fokussieren",
@@ -7943,7 +7943,6 @@
   "0f653542ff9c0cae": [["action"], " für ", ["serverLabel"]],
   "f8725d62bc72896d": "Wechsle den Kanal unter Info → Update-Kanal",
   "048a22fa4de22f96": "Aktualisiere die Desktop-App auf diesem Rechner, um diesen Server zu aktualisieren.",
-  "81e970ec32df90c6": "Thread konnte nicht verschoben werden",
   "8df5e79b235d946a": ["Wird neu erzeugt… (", ["count"], ")"],
   "d5c00487eb087c4c": ["Titel neu erzeugen (", ["count"], ")"],
   "b94750dcbef2bb4d": ["Loslösen (", ["count"], ")"],
@@ -8705,8 +8704,6 @@
   "7c785ec68fc205f5": "Wird gespeichert…",
   "374caa799474ba78": "Änderungen speichern",
   "e075244ca816ebf6": "Aktion speichern",
-  "f582d51a4ccb26e9": "Verschieben unter…",
-  "8e69fce49bda3269": "Auf oberste Ebene verschieben",
   "8775bd380b7c0af6": [["appName"], " Zugriff auf ", ["owner"], " geben"],
   "2705d52ee06ccf36": [
     "Dort ist es nicht installiert, daher verwenden GitHub-Anfragen für ",
@@ -8725,6 +8722,8 @@
   "f3d6329e49155a25": "Erledigt aufheben",
   "62430a10261a50af": "Thread erledigen",
   "b4ed06cfd051c3f4": "Thread wecken",
+  "6529cebfac968b43": "Verschieben unter…",
+  "7d7ac887e18608c0": "Auf oberste Ebene verschieben",
   "05c1a270adf3cba8": "Zurückstellen",
   "c15e52da0ef2e91b": "In Gruppe verschieben…",
   "acddde18cffaf642": "In Gruppe verschieben",
@@ -9028,6 +9027,7 @@
   "540d71acaee1e158": "T3 Code konnte keinen neuen Thread öffnen.",
   "6e01e12de3f3f856": "Dieser Rechner kann keine Threads ohne Projekt starten.",
   "2154e532c4f5d9e7": "Einordnung wird gestartet…",
+  "726c1ca1320813bf": "Thread konnte nicht verschoben werden",
   "73a5d7d37a9886ae": "Thread-Aktionen nicht verfügbar",
   "26510fdbb3f18bcb": "Dieser Thread wurde noch nicht geladen.",
   "bc7f37aa902e403d": "Archivieren ist nicht möglich, während der Anbieter aktiv ist.",
@@ -9071,6 +9071,21 @@
     "."
   ],
   "94a54b6af4ff09a7": "Erledigen konnte nicht rückgängig gemacht werden",
+  "4de48f9fbfc079d9": [
+    "Settle ",
+    [
+      "count",
+      "plural",
+      {
+        "one": ["its ", ["count"], " nested thread"],
+        "other": ["its ", ["count"], " nested threads"]
+      }
+    ],
+    " too?"
+  ],
+  "fd1eff10dc523b1a": "Settle all",
+  "981fc1b6dd95178e": "Only this thread",
+  "574bc9be384ecac0": "Failed to settle nested threads",
   "d87195520fdeccd9": "Thread „dieser Thread“ löschen?",
   "73ea724d46b688d0": "Seitenleiste eingeblendet",
   "1ed74c01ee24f8c4": "Seitenleiste ausgeblendet",
@@ -9263,31 +9278,6 @@
   ],
   "5ac1024352ce36a5": "Inhalt der Einstellungen",
   "dc06ede61ff5d1cc": "Gerätestandards wiederherstellen",
-  "3eec11160669689b": "Arbeitsboard-Breadcrumb",
-  "e197c4963bacc746": "{count} laufen",
-  "cbf3ba7004b48ffb": "Einstellungen für Aufmerksamkeit",
-  "efb528965900d731": "{count, plural, one {# weiteres braucht dich} other {# weitere brauchen dich}}",
-  "0493931c6cc4bcd0": "Später ({count})",
-  "110af48bc40f402d": "{needing} von {total} Unterthreads brauchen dich",
-  "9c633a5a9808eeb7": "Unterthreads ausblenden",
-  "9f0709f356e5df7d": "Unterthreads anzeigen",
-  "64f4d42fb46f3d98": "Dem Agenten antworten",
-  "0d9b4d17fe15c08c": "Dem Agenten antworten…",
-  "90bf1723da8ca816": "Antwort senden",
-  "2304731b9177939c": "Warum das angezeigt wird",
-  "1e2eaa5ef1c60ed2": "Punktzahl {score}",
-  "070babcc726100d9": "Antwort eingeben",
-  "29ea79cb3aeabe1a": "Antwort",
-  "9beaa5d421a2c411": "Antwort senden",
-  "7183aaf509c0c188": "An Agent übergeben",
-  "d54cd153f6e13f09": "Weitere Aktionen",
-  "e7d539b61935864d": "Alles von {value}",
-  "2ca39e3fa7639864": "Alles in {value}",
-  "ef1f7dcbde903c79": "Alles im Projekt {value}",
-  "b7e12fd82ee85ba7": "Alles dieser Art: {value}",
-  "c81d070f088f087e": "an {pullRequests}",
-  "bb33832cc7578819": "wartet auf Unterthread",
-  "f5b9176757d377e5": "bis {time}",
   "3de5b3ebd8b5ebde": "Arbeitsboard",
   "caaafbdfb548b39c": "Einstellungen für Aufmerksamkeit",
   "ad5d0ff0c5b4309a": "Gerade braucht nichts deine Aufmerksamkeit.",
@@ -9375,6 +9365,7 @@
   "516ba3b741c07f77": "Ungültige Eingabe zum Starten des Terminals",
   "49413c094f376c9d": "Diese Umgebung konnte keine Nutzung melden.",
   "78a3c5c5e2ef4710": "Diese Verbindung kann keine Threads oder Projekte ändern.",
+  "0788bfe2acc60be3": "Arbeitsboard-Breadcrumb",
   "6299380f954608f7": "Diese Umgebung ist nicht erreichbar. Versuche es erneut.",
   "697606d455431465": "Dieser Anmeldelink ist unvollständig",
   "f3232d0fa98c4014": "Schließe diese Seite und starte die Anmeldung erneut über deinen Agenten.",
@@ -9770,17 +9761,11 @@
   "a1959ad320a84f28": "Befehle",
   "3625049ca3119da9": "Skills",
   "8f8e68974908693e": "App",
-  "1d6a28301430f480": "App-Skill",
   "5dbdd54325665f31": "Repo",
-  "03932b8b4db32023": "Repo-Skill",
   "0e40afc9b250553b": "Projekt",
-  "e77138751ebb3336": "Projekt-Skill",
   "fafab0bfb3ad9d97": "Persönlich",
-  "d97769037cd3f5c1": "Persönlicher Skill",
   "73c7d011dc4a1460": "System",
-  "aa1023c0da042671": "System-Skill",
   "6f176bfd1cc995af": "Anbieter",
-  "a0723eefb9a880c7": "Anbieter-Skill",
   "cd358c393d027b01": "Keine Skills gefunden. Mit / kannst du Anbieterbefehle durchsuchen.",
   "9b58ae686ab3c847": "Keine passenden Dateien oder Ordner.",
   "c073826b4a985c97": "Kein passender Befehl.",
@@ -10547,6 +10532,37 @@
   "d636ea8968d17cf4": "Eingereihte Nachricht bearbeiten",
   "2dc9aa6d357cd5bd": "Eingereihte Nachricht entfernen",
   "c40dd083ef2241c1": "Weniger anzeigen",
+  "915a467fb8233424": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " more needs you"],
+        "other": [["count"], " more need you"]
+      }
+    ]
+  ],
+  "cf1217c108d975ed": ["Later (", ["count"], ")"],
+  "8e5381cbe95c01df": [["needing"], " of ", ["total"], " subthreads need you"],
+  "d10127a75ccbe1f4": "Unterthreads ausblenden",
+  "1d3cbe4a7b3614ce": "Unterthreads anzeigen",
+  "5c4c41badc21dadc": "Dem Agenten antworten",
+  "26c904d84f74f65f": "Dem Agenten antworten…",
+  "f61468b177b2655c": "Antwort senden",
+  "fb14da9f2e8ac1d3": "Warum das angezeigt wird",
+  "e4e071829618784c": ["Score ", ["score"]],
+  "a7a134dc8f88fe27": "Antwort eingeben",
+  "0c74d1bfbb308dbd": "Antwort",
+  "e72fde0355deef79": "Antwort senden",
+  "f2d7d13cbd6dcf3e": "An Agent übergeben",
+  "3d7bbc303ccd2dd1": "Weitere Aktionen",
+  "606e79ebce038de7": ["Everything from ", ["value"]],
+  "49c511fd23f4e587": ["Everything in ", ["value"]],
+  "fe3d3c6887a6d752": ["Everything in project ", ["value"]],
+  "74e1fc04510e2ab5": ["All like this: ", ["value"]],
+  "17c5a7ea2edceb15": ["on ", ["pullRequests"]],
+  "88fa54665258efe8": "wartet auf Unterthread",
+  "c63e0724ea81fa5f": ["until ", ["time"]],
   "a65ef296dab81f1b": [
     [
       "count",
@@ -11848,6 +11864,12 @@
   "5fe5dba1cc9d4f85": "Die Antwort hat sich während der Vorbereitung der Anhänge geändert. Prüfe sie und sende erneut.",
   "04cc8c241c47c990": "Warte, bis die Anhänge hochgeladen sind, oder entferne fehlgeschlagene Uploads.",
   "cf08e690c050c0af": "Benutzereingabe konnte nicht übermittelt werden.",
+  "7813512e8197fd6c": "Plan konnte nicht gestartet werden",
+  "233dcfee06c45d4e": "Ausgeblendet, bis es sich ändert",
+  "2c9b3d7aac774d46": "Verstanden: weniger Einträge dieser Art",
+  "31e168198af88025": "Verstanden: mehr Einträge dieser Art",
+  "a79dd827d481d5ee": "Als Regel in deiner Präferenzdatei gespeichert.",
+  "6e32be61291ce767": "Stummgeschaltet: {rule}",
   "23461ee9ffbb6b52": "Die Frage konnte nicht geschlossen werden.",
   "d048d81935bf7670": "Dein eingegebener Text wurde zur Seite gelegt",
   "ef734a83cd2b189e": "Er kehrt ins Eingabefeld zurück, sobald die Frage beantwortet ist.",
@@ -11914,6 +11936,7 @@
   "6f1c7414253a4eeb": "Erledigt wird aufgehoben...",
   "728c07da35340d07": "Erledigt aufheben",
   "a94e98bb5f6ae323": "Aus dem Zurückstellen geweckt",
+  "153dca26049e2574": "Fertig",
   "cbf009f1ebed77fd": "Dieser Anbieter unterstützt das Zurücksetzen des Gesprächsverlaufs nicht. Starte stattdessen einen neuen Thread.",
   "9f12d507f01db6a8": ["Verbinde ", ["environment"], " neu, bevor du Checkpoints zurücksetzt."],
   "994ab7ae7bbd56f2": "Unterbrich die aktuelle Runde, bevor du Checkpoints zurücksetzt.",
@@ -13831,7 +13854,17 @@
   "ec4bf0bce12d6b9c": "Wird verknüpft...",
   "3e42814d5a07cf27": "Verknüpfen",
   "2fa87a620c5db1e0": "Pull Request verknüpfen",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " möchte mergen in ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " möchte mergen in ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Maintainer-Zugriff konnte nicht gespeichert werden",
   "0132728080519974": [
     [
@@ -14694,6 +14727,42 @@
   "2d1a5f9429b12bf0": "Entwürfe ausblenden",
   "76182af1ca82e194": "Genehmigt",
   "b2278352631abb42": "Änderungen angefordert",
+  "9736d4fc14e5243d": "CI schlägt fehl",
+  "74264ddb00031fd7": "Genehmigt, bereit zum Mergen",
+  "a55fefbd12939c76": ["Approve: ", ["detail"]],
+  "5165501830721d2e": ["Answer: ", ["detail"]],
+  "214e697f10fd1e4e": ["Review plan: ", ["detail"]],
+  "6c5663be79d34887": ["Failed: ", ["detail"]],
+  "1a131e3c78944439": [["label"], " (", ["points"], ")"],
+  "5996c967c6c002e3": [
+    "Waiting ",
+    [
+      "hours",
+      "plural",
+      {
+        "one": [["hours"], " hour"],
+        "other": [["hours"], " hours"]
+      }
+    ],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "08fe51021440885d": ["Your rule: more like ", ["rule"], " (", ["points"], ")"],
+  "bd94b1d14aefc173": ["Your rule: less like ", ["rule"], " (", ["points"], ")"],
+  "1cdd0e01aea44aee": [
+    "You acted on ",
+    ["acted"],
+    " of ",
+    ["total"],
+    " like this, ",
+    ["feature"],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "c246004a5d8abe8a": ["Muted by your rule: ", ["rule"]],
+  "bf5181ce71943d7f": "Antwort konnte nicht gesendet werden",
   "b2ba395d5f642f3f": "Review erforderlich",
   "dc7b9a7105f8a050": "Keine Reviews",
   "7b3f43b0c3409434": "Bestanden",
@@ -15410,7 +15479,14 @@
   "90084d8fffa782d8": "Von dir verknüpft",
   "d7ed527e069220cf": "Aus diesem Thread erstellt",
   "8f6d43742110dd63": "Vom Agenten verknüpft",
-  "a3d03da7c8b9912e": ["verknüpft", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "verknüpft",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Im Stack gefunden",
   "edd5611a96a67013": "Verworfen",
   "3d6039f3e56f6448": "Warte auf Status des Hosts",
@@ -15439,10 +15515,24 @@
   "5f029a6440de2840": "Verknüpfte Elemente nicht verfügbar",
   "f4c3f09d10b451b3": "Die Umgebung des Threads ist nicht verfügbar.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " verknüpft"], "other": [["count"], " verknüpft"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " verknüpft"],
+        "other": [["count"], " verknüpft"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " offen"], "other": [["count"], " offen"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " offen"],
+        "other": [["count"], " offen"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Beobachtet: Der Agent wird geweckt, wenn Checks fertig sind, jemand kommentiert oder der Branch Konflikte hat",
   "15a560968264b0ed": "Öffnen",
@@ -15958,19 +16048,6 @@
   "b35256ca61016104": "Quelle hinzufügen",
   "52814dd6f7d0a15c": "Hub hinzufügen",
   "27b770d3402abfa2": "Erweitert",
-  "aee243d04ef8145f": "Review von dir angefordert",
-  "c18fa657d4363223": "Deine Pull Requests mit fehlschlagendem CI",
-  "8fa8241cb8aef7ad": "Änderungen an deinen Pull Requests angefordert",
-  "8a20f2ad88bc12b8": "Deine genehmigten, mergebereiten Pull Requests",
-  "db2a0d73ea4a5d05": "Arbeitsboard",
-  "0e2767a00b70abd2": "Einträge unter Jetzt",
-  "3336ecd248c7f69d": "Pull Requests im Aufmerksamkeitsbereich",
-  "9a9405bfe018110c": "Abgeschlossene Threads zusammenfassen",
-  "f0892643e625ca4a": "KI-Neusortierung",
-  "905f83176e9b791b": "Präferenzen gespeichert",
-  "3da271a01159f215": "Alle Entscheidungen vergessen, aus denen der Aufmerksamkeitsbereich in dieser Umgebung gelernt hat?",
-  "341c9d5a25bb7c19": "Gelerntes zurückgesetzt",
-  "53865f364360023a": "Präferenzdatei für Aufmerksamkeit",
   "90df6ca51e3ba321": "Wie viele Einträge „Jetzt“ zeigt, bevor der Rest unter „mehr“ eingeklappt wird. Öffne das Arbeitsboard oben in der Seitenleiste, über sein Tastenkürzel oder die Befehlspalette.",
   "4f9c645f4d7cd641": "Beobachtet offene Pull Requests in den Projekt-Repositories dieser Umgebung mit ihrer GitHub-Anmeldung. Wird alle paar Minuten geprüft, solange T3 Code geöffnet ist.",
   "f1711a1f2eade94e": "Wenn ein Thread ohne Frage oder Fehler endet, schreibt das Textgenerierungsmodell eine einzeilige Bitte. Pro Lauf gespeichert, also nur einmal geschrieben.",
@@ -16054,6 +16131,19 @@
       "v": "v"
     }
   ],
+  "b4f35e6d2c71628a": "Review von dir angefordert",
+  "a9180cdf69dcc4e4": "Deine Pull Requests mit fehlschlagendem CI",
+  "fe07144e50bd77b9": "Änderungen an deinen Pull Requests angefordert",
+  "fdb31178da05dd84": "Deine genehmigten, mergebereiten Pull Requests",
+  "cc7c4ae6b9451795": "Arbeitsboard",
+  "c18abb8d498ec554": "Einträge unter Jetzt",
+  "8750e094406068c8": "Pull Requests im Aufmerksamkeitsbereich",
+  "d81f4ec614bfa9d8": "Abgeschlossene Threads zusammenfassen",
+  "6087a52e6842ae17": "KI-Neusortierung",
+  "9bf8242dce82cd22": "Präferenzen gespeichert",
+  "127b9e4e857628a6": "Alle Entscheidungen vergessen, aus denen der Aufmerksamkeitsbereich in dieser Umgebung gelernt hat?",
+  "7085e6f26d2a89f2": "Gelerntes zurückgesetzt",
+  "52fdc8f581952513": "Präferenzdatei für Aufmerksamkeit",
   "71b051cc106b540c": [
     [
       "count",
@@ -16163,7 +16253,16 @@
   "e05df18a60c4310e": "Gemeinsame Richtlinie",
   "1a242d5421628927": "Steuert, ob Hintergrundarbeit laufen darf, nachdem ein abonniertes Intervall ausgelöst wurde.",
   "77fdf9a4e5c0285d": "Status der Remote-Branches im Hintergrund aktualisieren.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "Sekunde", "other": "Sekunden" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Sekunde",
+        "other": "Sekunden"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall für Anbieterzustand",
   "bae66b38e31db722": "Verfügbarkeit, Versionen und Anmeldestatus der Anbieter aktualisieren. Aktualisierungen des Modellkatalogs folgen den Update-Prüfungen der Anbieter.",
   "4105164e21ea3baf": "Energiemonitor des Hosts",
@@ -16410,6 +16509,11 @@
       "v": "v"
     }
   ],
+  "dd7750e7960160c2": "Wie Agenten Anbieter und Modell für Threads wählen, die sie starten. Leer lassen, damit sie frei wählen.",
+  "3f1aff6a282dc264": "Agenten-Modellvorgaben auf Standard zurücksetzen",
+  "effdbae9116388e2": "Agenten-Modellvorgaben",
+  "72ade92ef288d7fb": "Gemischt. Gib Vorgaben ein, die für alle ausgewählten Ziele gelten.",
+  "2b1308250b08bcb9": "Claude für große Builds. Codex für Untersuchungen.",
   "e2965944edd98775": "t3 konnte nicht installiert werden",
   "53d25c6a8148e181": "t3 konnte nicht entfernt werden",
   "c5e4d388ae5d901d": "t3 konnte nicht zu PATH hinzugefügt werden",
@@ -17584,7 +17688,6 @@
   "a2d95d39d3398bda": "Anmeldedaten abgelehnt",
   "9eae463720500113": "Auf dem Server gespeichert.",
   "b6e27ab2537ef874": "Erstellen",
-  "917748a071b9e823": "Arbeitsboard: Öffnen",
   "6d8e4ebc889bace9": "Konto hinzufügen",
   "efcff280a5c896b4": "Alle Bedingungen löschen",
   "f9acaf4dcbd2ad74": "Bedingung entfernen",
@@ -17603,6 +17706,7 @@
   "2f33fd4ba878579a": "Warteschlange: Erste eingereihte Nachricht senden",
   "f86dc7ceaa1160a9": "Warteschlange: Letzte eingereihte Nachricht bearbeiten",
   "7becdc6f3255bcdb": "Seitenleiste: Umschalten",
+  "8d5998ef19f6bc51": "Arbeitsboard: Öffnen",
   "a18ad75272919742": "Letzte Threads: Nächster",
   "ce5ca2a15e248983": "Letzte Threads: Vorheriger",
   "1f7a97cb2d7aeefd": "Navigation: Zurück",
@@ -21211,18 +21315,6 @@
   ],
   "625f25278bc683ba": "Gewählte Umgebung (nicht verfügbar)",
   "e69e34d4f44d4136": "Integriert",
-  "262456a1ed8fd450": "aufmerksamkeit bereich posteingang braucht mich jetzt limit anzahl rauschen",
-  "32486d7e873f96e1": "aufmerksamkeit github pull request review angefordert ci fehlschlag merge quelle",
-  "42fc58c0734b1895": "aufmerksamkeit bitte was ich brauche zusammenfassung textgenerierung",
-  "dea7ff3880bc3daf": "aufmerksamkeit reihenfolge rang modell experimentell präferenzen",
-  "00900bae0c837f5a": "Präferenzen für Aufmerksamkeit",
-  "ad1a236e9d8c045f": "aufmerksamkeit stumm regeln gewichte lernen zurücksetzen entscheidungen datei",
-  "bc983a9ae26f3299": "Wie Agenten Anbieter und Modell für Threads wählen, die sie starten. Leer lassen, damit sie frei wählen.",
-  "1cdee7a343f9c06c": "Agenten-Modellvorgaben auf Standard zurücksetzen",
-  "ac1a222c56a09010": "Agenten-Modellvorgaben",
-  "afadcffef8cbfb0c": "Gemischt. Gib Vorgaben ein, die für alle ausgewählten Ziele gelten.",
-  "388f16d6acf21048": "Claude für große Builds. Codex für Untersuchungen.",
-  "fcbc193c66c594b5": "Subagent Kind Delegieren Anbieter Modell Wahl Claude Codex Orchestrierung",
   "cddc988a3dec56bf": "Verwendet den neuesten Commit des verfolgten Remote-Branches des Basis-Branches, auch wenn der Name abweicht. Andernfalls den gleichnamigen Branch auf origin. Fehlt dieser Remote-Branch, wird dein lokaler Branch verwendet.",
   "16c4d5f3c37666d0": "Neue Worktrees starten vom Remote auf Standard zurücksetzen",
   "d013fecdabd3c75f": "Neue Worktrees standardmäßig vom Remote starten",
@@ -21324,6 +21416,7 @@
   "29b296900c01419b": "Ungültige Webhook-Einstellungen",
   "8e946af2ec660847": "Das Zusammenfassungsfenster muss in ganzen Sekunden von 10 bis 3600 angegeben werden.",
   "72dba8a6224b38cf": "Ausführung fehlgeschlagen",
+  "65ecad0da667f33a": "Nutzungslimit erreicht",
   "a24cfa941c8517d5": "Duplikat",
   "e41c3578557b5093": "Zusammengefasst",
   "f8eddc4f38cb578f": "Gefiltert",
@@ -21418,6 +21511,12 @@
   "39194bef4bf64ce3": "ausblenden anzeigen Seitenleiste Tabs Pull Requests Issues Nutzung",
   "097214df6550b5b2": "projekte sortieren seitenleiste manuell erstellt zuletzt",
   "f1057208d1899124": "zurückstellen vorlagen zeiten später heute abend morgen nächste woche erinnern",
+  "cc27dd2617368be6": "aufmerksamkeit bereich posteingang braucht mich jetzt limit anzahl rauschen",
+  "dcd4b606bfdf4d9d": "aufmerksamkeit github pull request review angefordert ci fehlschlag merge quelle",
+  "92ee5a48a0a22034": "aufmerksamkeit bitte was ich brauche zusammenfassung textgenerierung",
+  "b211147f903ef113": "aufmerksamkeit reihenfolge rang modell experimentell präferenzen",
+  "f7b3c5d2d19fcaa9": "Präferenzen für Aufmerksamkeit",
+  "cf048ba4f6e1e72a": "aufmerksamkeit stumm regeln gewichte lernen zurücksetzen entscheidungen datei",
   "79cc709a153be9b7": "nutzung kontingent rate limit zurücksetzen aufwecken wiederherstellen fortsetzen",
   "97159b8f9c3349a4": "nutzung kontingent rate limit zurücksetzen wiederherstellen fortsetzen",
   "cac7d70a0cd22347": "ausblenden einklappen laufende überwachende threads posteingang seitenleiste in arbeit ablage",
@@ -21490,6 +21589,7 @@
   "d5a157cc8a5c372f": "bestätigung desktop app beenden direkt halten doppelklick zweimal drücken",
   "2446344cc0192553": "generierte thread-titel versionskontrolle inhalt standard anbieter",
   "d503b7b5c884e329": "generierte thread-titel prompt benutzerdefiniert stil benennung umbenennen neu generieren",
+  "fef6b460bfb07a0f": "Subagent Kind Delegieren Anbieter Modell Wahl Claude Codex Orchestrierung",
   "4a586e2689f2d497": "info nach updates suchen herunterladen installieren upgrade version",
   "44d8a71d6a8af6ff": "release-kanal stabil latest nightly vorabversion",
   "57e546f4a6e5972e": "t3-Befehl",
@@ -21719,8 +21819,6 @@
   "ed6d7d499e49f776": ", arbeitet",
   "e2d530b6975f1016": "Hinweis zum Anbieter-Update schließen",
   "3cef7762c22f5fb1": "Ausblenden, bis sich der Anbieterstatus ändert",
-  "4957105e6dee274b": "{count, plural, one {{count} verschachtelten Thread anzeigen} other {{count} verschachtelte Threads anzeigen}}",
-  "b92e589c186e2322": "{count, plural, one {{count} verschachtelten Thread ausblenden} other {{count} verschachtelte Threads ausblenden}}",
   "0d3c18666db35887": ["Gruppenaktionen für ", ["name"]],
   "e63f39d2dec63ede": "Gruppe loslösen",
   "9f574222c0dc9b59": "Gruppe anheften",
@@ -21811,30 +21909,9 @@
   "dd46b84dfd8849bd": "Erledigt aufheben",
   "5c3e33c17a1c7cf2": "Aufwecken",
   "6c8397d987f7219d": "Stummschaltung aufheben",
-  "a1382addbf0250be": "Frage an dich",
-  "6419087b789d6c33": "Gastnachricht wartet",
-  "32332f2f1c3e19e5": "Plan bereit zur Prüfung",
-  "15fc77648c79ff7a": "Nutzungslimit erreicht",
-  "4364e40e7a3081eb": "Fertig",
-  "5747c26202075efc": "CI schlägt fehl",
-  "a29706b827048c6a": "Genehmigt, bereit zum Mergen",
-  "d25661576338fcf0": "Braucht dich",
-  "1e420fb958cd48f9": "Genehmigen: {detail}",
-  "b6c8accf9e72f816": "Antworten: {detail}",
-  "3b9a88e85777117c": "Plan prüfen: {detail}",
-  "3e60427dcb9e04e8": "Fehlgeschlagen: {detail}",
-  "3b257c56822c4f66": "{label} ({points})",
-  "9a4009a7cdc10813": "Wartet seit {hours, plural, one {# Stunde} other {# Stunden}} ({points})",
-  "823529ee88c588a7": "{direction, select, more {Deine Regel: mehr wie} other {Deine Regel: weniger wie}} {rule} ({points})",
-  "cefeac762f254af3": "Du hast auf {acted} von {total} dieser Art reagiert, {feature} ({points})",
-  "98a6abb22286e4e3": "Durch deine Regel stummgeschaltet: {rule}",
-  "464a49aad5d86598": "Antwort konnte nicht gesendet werden",
-  "dd6bc1dcdf58a80b": "Plan konnte nicht gestartet werden",
-  "9520a53b2e5aac8a": "Ausgeblendet, bis es sich ändert",
-  "611c896dd01578e8": "Verstanden: weniger Einträge dieser Art",
-  "a57f1ff18ec68592": "Verstanden: mehr Einträge dieser Art",
-  "8dc538136d39c7c6": "Als Regel in deiner Präferenzdatei gespeichert.",
-  "1176d29651434110": "Stummgeschaltet: {rule}",
+  "2fdd5ce45936fe75": "Frage an dich",
+  "82ac10d9f24b6361": "Gastnachricht wartet",
+  "6d9cc5dc17ec1e4c": "Plan bereit zur Prüfung",
   "f8fec76a8dea38d4": "Nicht gesendeter Entwurf",
   "b0b811c800c8af57": "Thread loslösen",
   "4851fe12e61ec84b": "Aufgeweckt-Hinweis schließen",
@@ -22851,6 +22928,7 @@
   "e5f0a740f34abf81": "Lauf öffnen",
   "b64bad46b0393fcc": "Lauf lesen",
   "8779da9f65deb1b4": "filtern",
+  "115c69de3202f664": "Open",
   "53aa084ed5fa90bb": "In Thread öffnen",
   "787a617a873f9c88": "Als ungelesen markieren",
   "dfd82410bb9b776e": "Nicht wichtig",
@@ -22899,6 +22977,7 @@
   "7ac83c5d3de4625e": [["names"], " und ", ["count"], " weitere"],
   "2b2b26d531b9208f": [["count"], " parallel"],
   "fcec2af28d2309e2": [["count"], " laufen"],
+  "4efce7791048dd9d": "Einstellungen für Aufmerksamkeit",
   "d705a8ecb8581a52": "Fragt dich",
   "59242bf7656eda70": "Pausiert",
   "8abb35a2b7c99f0a": "Bisherige Schritte",
@@ -23919,8 +23998,21 @@
   "a0a40e4f3b7652dd": [["label"], ": Einträge"],
   "6bfbb7478e35f0f6": "Wörterbuch",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" über ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " über ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Die Skill-Anweisungen konnten nicht eingefügt werden. Wähle eine vollständige, lesbare lokale Skill-Datei.",
   "c626556267b04869": "Das Diktat wurde nicht gesendet. Sichere oder entferne die Schlüssel im ursprünglichen Entwurf und sende ihn erneut.",
@@ -23944,11 +24036,21 @@
     " in den Versionskontrolle-Einstellungen."
   ],
   "a21254b9f28477f8": [["label"], " Konto für ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Standard (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Standard (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Standard",
   "9074ac3bf0bf490a": [
     "Diese Anmeldung ist nicht mehr angemeldet, daher verwendet ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " das Standardkonto."
   ],
   "4e1b110c75783939": "Überschreibung entfernen",

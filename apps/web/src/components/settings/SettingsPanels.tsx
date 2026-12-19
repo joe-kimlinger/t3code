@@ -659,7 +659,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       ? [gt`Thread title instructions`]
       : []),
     ...(settings.childAgentModelGuidance !== DEFAULT_UNIFIED_SETTINGS.childAgentModelGuidance
-      ? [gt("Agent model guidance")]
+      ? [gt`Agent model guidance`]
       : []),
     ...getChangedBrowserSettingLabels(settings, messages),
     ...(settings.enableAgentBrowserAccess !== DEFAULT_UNIFIED_SETTINGS.enableAgentBrowserAccess

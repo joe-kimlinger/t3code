@@ -6602,7 +6602,6 @@
   "075797c48575b7e8": "Afficher la source Markdown",
   "20df453ecfaeffbd": "Afficher le Markdown rendu",
   "6175dd43131634a3": "Utiliser le modèle",
-  "e699709067a39f26": "Ouvrir le tableau de travail",
   "9e144716c09c86f4": "Fermer le navigateur pendant que l’agent l’utilise ?",
   "fe287dad64a03677": "L’agent contrôle activement ce navigateur. Le fermer peut interrompre l’action en cours.",
   "e6a04e5b5ea8e710": [
@@ -6773,6 +6772,7 @@
   "6e63446be265174c": "Ouvrir les tickets",
   "c239ef746faef305": "Utiliser T3 Code dans une autre app (MCP)",
   "c4a57796810f295b": "Ouvrir les workflows",
+  "4a51158fe6e2f71e": "Ouvrir le tableau de travail",
   "cb786d50180baabf": "Ouvrir l’utilisation",
   "43bf8f748f083289": "Activer la zone de travail suivante",
   "b67bb846c01caafa": "Activer la zone de travail précédente",
@@ -7928,7 +7928,6 @@
   "0f653542ff9c0cae": [["action"], " pour ", ["serverLabel"]],
   "f8725d62bc72896d": "Changez de canal dans À propos → Canal de mise à jour",
   "048a22fa4de22f96": "Mettez à jour l’app desktop sur cette machine pour mettre à jour ce serveur.",
-  "81e970ec32df90c6": "Impossible de déplacer le fil",
   "8df5e79b235d946a": ["Régénération… (", ["count"], ")"],
   "d5c00487eb087c4c": ["Régénérer les titres (", ["count"], ")"],
   "b94750dcbef2bb4d": ["Désépingler (", ["count"], ")"],
@@ -8452,7 +8451,11 @@
           [
             "term",
             "select",
-            { "cr": "demande de modification", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "demande de modification",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8461,7 +8464,11 @@
           [
             "term",
             "select",
-            { "cr": "demandes de modification", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "demandes de modification",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -8693,8 +8700,6 @@
   "7c785ec68fc205f5": "Enregistrement…",
   "374caa799474ba78": "Enregistrer les modifications",
   "e075244ca816ebf6": "Enregistrer l’action",
-  "f582d51a4ccb26e9": "Déplacer sous…",
-  "8e69fce49bda3269": "Déplacer au premier niveau",
   "8775bd380b7c0af6": ["Donner à ", ["appName"], " l’accès à ", ["owner"]],
   "2705d52ee06ccf36": [
     "L’app n’y est pas installée, les requêtes GitHub pour ",
@@ -8713,6 +8718,8 @@
   "f3d6329e49155a25": "Rouvrir le fil",
   "62430a10261a50af": "Clore le fil",
   "b4ed06cfd051c3f4": "Réveiller le fil",
+  "6529cebfac968b43": "Déplacer sous…",
+  "7d7ac887e18608c0": "Déplacer au premier niveau",
   "05c1a270adf3cba8": "Reporter",
   "c15e52da0ef2e91b": "Déplacer vers un groupe…",
   "acddde18cffaf642": "Déplacer vers un groupe",
@@ -8992,6 +8999,7 @@
   "540d71acaee1e158": "T3 Code n’a pas pu ouvrir de nouveau fil.",
   "6e01e12de3f3f856": "Cette machine ne peut pas démarrer de fils sans projet.",
   "2154e532c4f5d9e7": "Lancement du tri…",
+  "726c1ca1320813bf": "Impossible de déplacer le fil",
   "73a5d7d37a9886ae": "Actions sur le fil indisponibles",
   "26510fdbb3f18bcb": "Ce fil n’est pas encore chargé.",
   "bc7f37aa902e403d": "Impossible d’archiver tant que le fournisseur est actif.",
@@ -9035,6 +9043,21 @@
     "."
   ],
   "94a54b6af4ff09a7": "Échec de l’annulation de la clôture",
+  "4de48f9fbfc079d9": [
+    "Settle ",
+    [
+      "count",
+      "plural",
+      {
+        "one": ["its ", ["count"], " nested thread"],
+        "other": ["its ", ["count"], " nested threads"]
+      }
+    ],
+    " too?"
+  ],
+  "fd1eff10dc523b1a": "Settle all",
+  "981fc1b6dd95178e": "Only this thread",
+  "574bc9be384ecac0": "Failed to settle nested threads",
   "d87195520fdeccd9": "Supprimer le fil « ce fil » ?",
   "73ea724d46b688d0": "Barre latérale affichée",
   "1ed74c01ee24f8c4": "Barre latérale masquée",
@@ -9231,31 +9254,6 @@
   ],
   "5ac1024352ce36a5": "Contenu des paramètres",
   "dc06ede61ff5d1cc": "Rétablir les valeurs par défaut de l’appareil",
-  "3eec11160669689b": "Fil d’Ariane du tableau de travail",
-  "e197c4963bacc746": "{count} en cours",
-  "cbf3ba7004b48ffb": "Paramètres d’attention",
-  "efb528965900d731": "{count, plural, one {# autre a besoin de vous} other {# autres ont besoin de vous}}",
-  "0493931c6cc4bcd0": "Plus tard ({count})",
-  "110af48bc40f402d": "{needing} sur {total} sous-fils ont besoin de vous",
-  "9c633a5a9808eeb7": "Masquer les sous-fils",
-  "9f0709f356e5df7d": "Afficher les sous-fils",
-  "64f4d42fb46f3d98": "Répondre à l’agent",
-  "0d9b4d17fe15c08c": "Répondre à l’agent…",
-  "90bf1723da8ca816": "Envoyer la réponse",
-  "2304731b9177939c": "Pourquoi cet élément s’affiche",
-  "1e2eaa5ef1c60ed2": "Score {score}",
-  "070babcc726100d9": "Saisissez une réponse",
-  "29ea79cb3aeabe1a": "Réponse",
-  "9beaa5d421a2c411": "Envoyer la réponse",
-  "7183aaf509c0c188": "Confier à l’agent",
-  "d54cd153f6e13f09": "Plus d’actions",
-  "e7d539b61935864d": "Tout de {value}",
-  "2ca39e3fa7639864": "Tout dans {value}",
-  "ef1f7dcbde903c79": "Tout dans le projet {value}",
-  "b7e12fd82ee85ba7": "Tout ce qui est similaire : {value}",
-  "c81d070f088f087e": "sur {pullRequests}",
-  "bb33832cc7578819": "attend un sous-fil",
-  "f5b9176757d377e5": "jusqu’à {time}",
   "3de5b3ebd8b5ebde": "Tableau de travail",
   "caaafbdfb548b39c": "Paramètres d’attention",
   "ad5d0ff0c5b4309a": "Rien n’a besoin de vous pour le moment.",
@@ -9343,6 +9341,7 @@
   "516ba3b741c07f77": "Paramètres de lancement du terminal non valides",
   "49413c094f376c9d": "Cet environnement n’a pas pu signaler son utilisation.",
   "78a3c5c5e2ef4710": "Cette connexion ne peut pas modifier les fils ni les projets.",
+  "0788bfe2acc60be3": "Fil d’Ariane du tableau de travail",
   "6299380f954608f7": "Impossible de joindre cet environnement. Réessayez.",
   "697606d455431465": "Ce lien de connexion est incomplet",
   "f3232d0fa98c4014": "Fermez cette page et relancez la connexion depuis votre agent.",
@@ -9738,17 +9737,11 @@
   "a1959ad320a84f28": "Commandes",
   "3625049ca3119da9": "Skills",
   "8f8e68974908693e": "App",
-  "1d6a28301430f480": "Skill de l’app",
   "5dbdd54325665f31": "Dépôt",
-  "03932b8b4db32023": "Skill du dépôt",
   "0e40afc9b250553b": "Projet",
-  "e77138751ebb3336": "Skill du projet",
   "fafab0bfb3ad9d97": "Personnel",
-  "d97769037cd3f5c1": "Skill personnel",
   "73c7d011dc4a1460": "Système",
-  "aa1023c0da042671": "Skill système",
   "6f176bfd1cc995af": "Fournisseur",
-  "a0723eefb9a880c7": "Skill du fournisseur",
   "cd358c393d027b01": "Aucun skill trouvé. Essayez / pour parcourir les commandes du fournisseur.",
   "9b58ae686ab3c847": "Aucun fichier ni dossier correspondant.",
   "c073826b4a985c97": "Aucune commande correspondante.",
@@ -10508,6 +10501,37 @@
   "d636ea8968d17cf4": "Modifier le message en file d’attente",
   "2dc9aa6d357cd5bd": "Retirer le message de la file d’attente",
   "c40dd083ef2241c1": "Afficher moins",
+  "915a467fb8233424": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " more needs you"],
+        "other": [["count"], " more need you"]
+      }
+    ]
+  ],
+  "cf1217c108d975ed": ["Later (", ["count"], ")"],
+  "8e5381cbe95c01df": [["needing"], " of ", ["total"], " subthreads need you"],
+  "d10127a75ccbe1f4": "Masquer les sous-fils",
+  "1d3cbe4a7b3614ce": "Afficher les sous-fils",
+  "5c4c41badc21dadc": "Répondre à l’agent",
+  "26c904d84f74f65f": "Répondre à l’agent…",
+  "f61468b177b2655c": "Envoyer la réponse",
+  "fb14da9f2e8ac1d3": "Pourquoi cet élément s’affiche",
+  "e4e071829618784c": ["Score ", ["score"]],
+  "a7a134dc8f88fe27": "Saisissez une réponse",
+  "0c74d1bfbb308dbd": "Réponse",
+  "e72fde0355deef79": "Envoyer la réponse",
+  "f2d7d13cbd6dcf3e": "Confier à l’agent",
+  "3d7bbc303ccd2dd1": "Plus d’actions",
+  "606e79ebce038de7": ["Everything from ", ["value"]],
+  "49c511fd23f4e587": ["Everything in ", ["value"]],
+  "fe3d3c6887a6d752": ["Everything in project ", ["value"]],
+  "74e1fc04510e2ab5": ["All like this: ", ["value"]],
+  "17c5a7ea2edceb15": ["on ", ["pullRequests"]],
+  "88fa54665258efe8": "attend un sous-fil",
+  "c63e0724ea81fa5f": ["until ", ["time"]],
   "a65ef296dab81f1b": [
     [
       "count",
@@ -11787,6 +11811,12 @@
   "5fe5dba1cc9d4f85": "La réponse a changé pendant la préparation des pièces jointes. Relisez-la et renvoyez-la.",
   "04cc8c241c47c990": "Attendez la fin de l’envoi des pièces jointes, ou retirez les envois en échec.",
   "cf08e690c050c0af": "Échec de l’envoi de la réponse.",
+  "7813512e8197fd6c": "Impossible de lancer le plan",
+  "233dcfee06c45d4e": "Ignoré jusqu’à ce que cela change",
+  "2c9b3d7aac774d46": "Compris : moins d’éléments comme celui-ci",
+  "31e168198af88025": "Compris : plus d’éléments comme celui-ci",
+  "a79dd827d481d5ee": "Enregistré comme règle dans votre fichier de préférences d’attention.",
+  "6e32be61291ce767": "Masqué : {rule}",
   "23461ee9ffbb6b52": "Échec de l’abandon de la question.",
   "d048d81935bf7670": "Votre texte saisi a été mis de côté",
   "ef734a83cd2b189e": "Il reviendra dans la zone de saisie une fois la question répondue.",
@@ -11857,6 +11887,7 @@
   "6f1c7414253a4eeb": "Réouverture...",
   "728c07da35340d07": "Rouvrir",
   "a94e98bb5f6ae323": "Sorti du report",
+  "153dca26049e2574": "Terminé",
   "cbf009f1ebed77fd": "Ce fournisseur ne permet pas d’annuler l’historique de conversation. Démarrez plutôt un nouveau fil.",
   "9f12d507f01db6a8": [
     "Reconnectez ",
@@ -13758,7 +13789,17 @@
   "ec4bf0bce12d6b9c": "Association...",
   "3e42814d5a07cf27": "Associer",
   "2fa87a620c5db1e0": "Associer une pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " veut fusionner dans ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " veut fusionner dans ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Impossible d’enregistrer l’accès des mainteneurs",
   "0132728080519974": [
     "Impossible de copier le lien de la ",
@@ -14679,6 +14720,42 @@
   "2d1a5f9429b12bf0": "Masquer les brouillons",
   "76182af1ca82e194": "Approuvée",
   "b2278352631abb42": "Modifications demandées",
+  "9736d4fc14e5243d": "CI en échec",
+  "74264ddb00031fd7": "Approuvé, prêt à fusionner",
+  "a55fefbd12939c76": ["Approve: ", ["detail"]],
+  "5165501830721d2e": ["Answer: ", ["detail"]],
+  "214e697f10fd1e4e": ["Review plan: ", ["detail"]],
+  "6c5663be79d34887": ["Failed: ", ["detail"]],
+  "1a131e3c78944439": [["label"], " (", ["points"], ")"],
+  "5996c967c6c002e3": [
+    "Waiting ",
+    [
+      "hours",
+      "plural",
+      {
+        "one": [["hours"], " hour"],
+        "other": [["hours"], " hours"]
+      }
+    ],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "08fe51021440885d": ["Your rule: more like ", ["rule"], " (", ["points"], ")"],
+  "bd94b1d14aefc173": ["Your rule: less like ", ["rule"], " (", ["points"], ")"],
+  "1cdd0e01aea44aee": [
+    "You acted on ",
+    ["acted"],
+    " of ",
+    ["total"],
+    " like this, ",
+    ["feature"],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "c246004a5d8abe8a": ["Muted by your rule: ", ["rule"]],
+  "bf5181ce71943d7f": "Impossible d’envoyer la réponse",
   "b2ba395d5f642f3f": "Revue requise",
   "dc7b9a7105f8a050": "Aucune revue",
   "7b3f43b0c3409434": "Réussies",
@@ -15417,7 +15494,14 @@
   "90084d8fffa782d8": "Associée par vous",
   "d7ed527e069220cf": "Créée depuis ce fil",
   "8f6d43742110dd63": "Associée par l’agent",
-  "a3d03da7c8b9912e": ["associée", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "associée",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Trouvée dans la pile",
   "edd5611a96a67013": "Écartée",
   "3d6039f3e56f6448": "En attente de l’état de l’hôte",
@@ -15450,10 +15534,24 @@
   "5f029a6440de2840": "Éléments associés indisponibles",
   "f4c3f09d10b451b3": "L’environnement du fil n’est pas disponible.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " associée"], "other": [["count"], " associées"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " associée"],
+        "other": [["count"], " associées"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " ouverte"], "other": [["count"], " ouvertes"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ouverte"],
+        "other": [["count"], " ouvertes"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Surveillance : l’agent se réveille quand les checks se terminent, que quelqu’un commente ou que la branche entre en conflit",
   "15a560968264b0ed": "Ouvrir",
@@ -15965,19 +16063,6 @@
   "b35256ca61016104": "Ajouter une source",
   "52814dd6f7d0a15c": "Ajouter le hub",
   "27b770d3402abfa2": "Avancé",
-  "aee243d04ef8145f": "Revue demandée",
-  "c18fa657d4363223": "Vos pull requests dont la CI échoue",
-  "8fa8241cb8aef7ad": "Modifications demandées sur vos pull requests",
-  "8a20f2ad88bc12b8": "Vos pull requests approuvées et prêtes à fusionner",
-  "db2a0d73ea4a5d05": "Tableau de travail",
-  "0e2767a00b70abd2": "Éléments dans Maintenant",
-  "3336ecd248c7f69d": "Pull requests dans le panneau d’attention",
-  "9a9405bfe018110c": "Résumer les fils terminés",
-  "f0892643e625ca4a": "Reclassement par IA",
-  "905f83176e9b791b": "Préférences enregistrées",
-  "3da271a01159f215": "Oublier toutes les décisions dont le panneau d’attention a appris dans cet environnement ?",
-  "341c9d5a25bb7c19": "Apprentissage réinitialisé",
-  "53865f364360023a": "Fichier de préférences d’attention",
   "90df6ca51e3ba321": "Nombre d’éléments affichés dans Maintenant avant que le reste soit replié sous « plus ». Ouvrez le tableau de travail en haut de la barre latérale, avec son raccourci ou depuis la palette de commandes.",
   "4f9c645f4d7cd641": "Surveille les pull requests ouvertes dans les dépôts des projets de cet environnement, avec sa connexion GitHub. Vérifié toutes les quelques minutes tant que T3 Code est ouvert.",
   "f1711a1f2eade94e": "Quand un fil se termine sans question ni erreur, le modèle de génération de texte rédige sa demande en une ligne. Enregistrée par exécution, elle n’est écrite qu’une fois.",
@@ -16061,6 +16146,19 @@
       "v": "v"
     }
   ],
+  "b4f35e6d2c71628a": "Revue demandée",
+  "a9180cdf69dcc4e4": "Vos pull requests dont la CI échoue",
+  "fe07144e50bd77b9": "Modifications demandées sur vos pull requests",
+  "fdb31178da05dd84": "Vos pull requests approuvées et prêtes à fusionner",
+  "cc7c4ae6b9451795": "Tableau de travail",
+  "c18abb8d498ec554": "Éléments dans Maintenant",
+  "8750e094406068c8": "Pull requests dans le panneau d’attention",
+  "d81f4ec614bfa9d8": "Résumer les fils terminés",
+  "6087a52e6842ae17": "Reclassement par IA",
+  "9bf8242dce82cd22": "Préférences enregistrées",
+  "127b9e4e857628a6": "Oublier toutes les décisions dont le panneau d’attention a appris dans cet environnement ?",
+  "7085e6f26d2a89f2": "Apprentissage réinitialisé",
+  "52fdc8f581952513": "Fichier de préférences d’attention",
   "71b051cc106b540c": [
     [
       "count",
@@ -16170,7 +16268,16 @@
   "e05df18a60c4310e": "Politique partagée",
   "1a242d5421628927": "Détermine si le travail en arrière-plan peut s’exécuter après le déclenchement d’un intervalle abonné.",
   "77fdf9a4e5c0285d": "Actualiser l’état des branches distantes en arrière-plan.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "seconde", "other": "secondes" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "seconde",
+        "other": "secondes"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalle de santé des fournisseurs",
   "bae66b38e31db722": "Actualise la disponibilité, les versions et l’état d’authentification des fournisseurs. Les mises à jour du catalogue de modèles suivent les vérifications de mise à jour des fournisseurs.",
   "4105164e21ea3baf": "Moniteur d’alimentation de l’hôte",
@@ -16415,6 +16522,11 @@
       "v": "v"
     }
   ],
+  "dd7750e7960160c2": "Comment les agents choisissent fournisseur et modèle pour les fils qu'ils lancent. Laissez vide pour un choix libre.",
+  "3f1aff6a282dc264": "Réinitialiser les consignes de modèle des agents",
+  "effdbae9116388e2": "Consignes de modèle des agents",
+  "72ade92ef288d7fb": "Mixte. Saisissez des consignes à appliquer à toutes les cibles sélectionnées.",
+  "2b1308250b08bcb9": "Claude pour les gros chantiers. Codex pour les enquêtes.",
   "e2965944edd98775": "Impossible d’installer t3",
   "53d25c6a8148e181": "Impossible de supprimer t3",
   "c5e4d388ae5d901d": "Impossible d’ajouter t3 au PATH",
@@ -17581,7 +17693,6 @@
   "a2d95d39d3398bda": "Identifiant refusé",
   "9eae463720500113": "Stocké sur le serveur.",
   "b6e27ab2537ef874": "En créer un",
-  "917748a071b9e823": "Tableau de travail : Ouvrir",
   "6d8e4ebc889bace9": "Ajouter un compte",
   "efcff280a5c896b4": "Effacer toutes les conditions",
   "f9acaf4dcbd2ad74": "Supprimer la condition",
@@ -17600,6 +17711,7 @@
   "2f33fd4ba878579a": "File d’attente : envoyer le premier message en attente",
   "f86dc7ceaa1160a9": "File d’attente : modifier le dernier message en attente",
   "7becdc6f3255bcdb": "Barre latérale : afficher/masquer",
+  "8d5998ef19f6bc51": "Tableau de travail : Ouvrir",
   "a18ad75272919742": "Fils récents : suivant",
   "ce5ca2a15e248983": "Fils récents : précédent",
   "1f7a97cb2d7aeefd": "Navigation : précédent",
@@ -21245,18 +21357,6 @@
   ],
   "625f25278bc683ba": "Environnement choisi (indisponible)",
   "e69e34d4f44d4136": "Intégrées",
-  "262456a1ed8fd450": "attention panneau boîte de réception besoin maintenant limite nombre bruit",
-  "32486d7e873f96e1": "attention github pull request revue demandée ci échec fusion source",
-  "42fc58c0734b1895": "attention demande ce dont j’ai besoin résumé génération de texte",
-  "dea7ff3880bc3daf": "attention ordre classement modèle expérimental préférences",
-  "00900bae0c837f5a": "Préférences d’attention",
-  "ad1a236e9d8c045f": "attention masquer règles poids apprentissage réinitialiser décisions fichier",
-  "bc983a9ae26f3299": "Comment les agents choisissent fournisseur et modèle pour les fils qu'ils lancent. Laissez vide pour un choix libre.",
-  "1cdee7a343f9c06c": "Réinitialiser les consignes de modèle des agents",
-  "ac1a222c56a09010": "Consignes de modèle des agents",
-  "afadcffef8cbfb0c": "Mixte. Saisissez des consignes à appliquer à toutes les cibles sélectionnées.",
-  "388f16d6acf21048": "Claude pour les gros chantiers. Codex pour les enquêtes.",
-  "fcbc193c66c594b5": "sous-agent enfant déléguer fournisseur modèle choix claude codex orchestration",
   "cddc988a3dec56bf": "Utilise le dernier commit de la branche distante suivie par la branche de base, même si son nom diffère. Sinon, utilise la branche du même nom sur origin. Utilise votre branche locale si cette branche distante n’existe pas.",
   "16c4d5f3c37666d0": "Réinitialiser le démarrage des nouveaux worktrees depuis le remote à la valeur par défaut",
   "d013fecdabd3c75f": "Faire partir les nouveaux worktrees du distant par défaut",
@@ -21362,6 +21462,7 @@
   "29b296900c01419b": "Paramètres du webhook non valides",
   "8e946af2ec660847": "La fenêtre de regroupement doit être un nombre entier de secondes entre 10 et 3600.",
   "72dba8a6224b38cf": "Exécution échouée",
+  "65ecad0da667f33a": "Limite d’utilisation atteinte",
   "a24cfa941c8517d5": "Doublon",
   "e41c3578557b5093": "Regroupée",
   "f8eddc4f38cb578f": "Filtrée",
@@ -21456,6 +21557,12 @@
   "39194bef4bf64ce3": "masquer afficher barre latérale onglets pull requests tickets utilisation",
   "097214df6550b5b2": "trier projets barre latérale manuel créés récents",
   "f1057208d1899124": "reporter préréglages heures plus tard ce soir demain semaine prochaine rappel",
+  "cc27dd2617368be6": "attention panneau boîte de réception besoin maintenant limite nombre bruit",
+  "dcd4b606bfdf4d9d": "attention github pull request revue demandée ci échec fusion source",
+  "92ee5a48a0a22034": "attention demande ce dont j’ai besoin résumé génération de texte",
+  "b211147f903ef113": "attention ordre classement modèle expérimental préférences",
+  "f7b3c5d2d19fcaa9": "Préférences d’attention",
+  "cf048ba4f6e1e72a": "attention masquer règles poids apprentissage réinitialiser décisions fichier",
   "79cc709a153be9b7": "utilisation quota limite de débit réinitialisation réveil récupérer continuer",
   "97159b8f9c3349a4": "utilisation quota limite de débit réinitialisation récupérer continuer",
   "cac7d70a0cd22347": "masquer regrouper en cours surveillance fils boîte de réception barre latérale étagère",
@@ -21528,6 +21635,7 @@
   "d5a157cc8a5c372f": "confirmation app de bureau quitter direct maintenir double clic appuyer deux fois",
   "2446344cc0192553": "titres de fils générés gestion de versions contenu fournisseur par défaut",
   "d503b7b5c884e329": "titres de fils générés prompt style personnalisé nommage renommer régénérer",
+  "fef6b460bfb07a0f": "sous-agent enfant déléguer fournisseur modèle choix claude codex orchestration",
   "4a586e2689f2d497": "à propos rechercher des mises à jour télécharger installer mettre à niveau version",
   "44d8a71d6a8af6ff": "canal de publication stable latest nightly préversion",
   "57e546f4a6e5972e": "Commande t3",
@@ -21747,8 +21855,6 @@
   "ed6d7d499e49f776": ", en cours",
   "e2d530b6975f1016": "Ignorer l’avis de mise à jour du fournisseur",
   "3cef7762c22f5fb1": "Ignorer jusqu’au prochain changement de statut du fournisseur",
-  "4957105e6dee274b": "{count, plural, one {Afficher {count} fil imbriqué} other {Afficher {count} fils imbriqués}}",
-  "b92e589c186e2322": "{count, plural, one {Masquer {count} fil imbriqué} other {Masquer {count} fils imbriqués}}",
   "0d3c18666db35887": ["Actions du groupe ", ["name"]],
   "e63f39d2dec63ede": "Désépingler le groupe",
   "9f574222c0dc9b59": "Épingler le groupe",
@@ -21839,30 +21945,9 @@
   "dd46b84dfd8849bd": "Rouvrir",
   "5c3e33c17a1c7cf2": "Réveiller",
   "6c8397d987f7219d": "Réafficher",
-  "a1382addbf0250be": "Question pour vous",
-  "6419087b789d6c33": "Message d’invité en attente",
-  "32332f2f1c3e19e5": "Plan prêt à être revu",
-  "15fc77648c79ff7a": "Limite d’utilisation atteinte",
-  "4364e40e7a3081eb": "Terminé",
-  "5747c26202075efc": "CI en échec",
-  "a29706b827048c6a": "Approuvé, prêt à fusionner",
-  "d25661576338fcf0": "A besoin de vous",
-  "1e420fb958cd48f9": "Approuver : {detail}",
-  "b6c8accf9e72f816": "Répondre : {detail}",
-  "3b9a88e85777117c": "Revoir le plan : {detail}",
-  "3e60427dcb9e04e8": "Échec : {detail}",
-  "3b257c56822c4f66": "{label} ({points})",
-  "9a4009a7cdc10813": "En attente depuis {hours, plural, one {# heure} other {# heures}} ({points})",
-  "823529ee88c588a7": "{direction, select, more {Votre règle : plus comme} other {Votre règle : moins comme}} {rule} ({points})",
-  "cefeac762f254af3": "Vous avez agi sur {acted} sur {total} éléments similaires, {feature} ({points})",
-  "98a6abb22286e4e3": "Masqué par votre règle : {rule}",
-  "464a49aad5d86598": "Impossible d’envoyer la réponse",
-  "dd6bc1dcdf58a80b": "Impossible de lancer le plan",
-  "9520a53b2e5aac8a": "Ignoré jusqu’à ce que cela change",
-  "611c896dd01578e8": "Compris : moins d’éléments comme celui-ci",
-  "a57f1ff18ec68592": "Compris : plus d’éléments comme celui-ci",
-  "8dc538136d39c7c6": "Enregistré comme règle dans votre fichier de préférences d’attention.",
-  "1176d29651434110": "Masqué : {rule}",
+  "2fdd5ce45936fe75": "Question pour vous",
+  "82ac10d9f24b6361": "Message d’invité en attente",
+  "6d9cc5dc17ec1e4c": "Plan prêt à être revu",
   "f8fec76a8dea38d4": "Brouillon non envoyé",
   "b0b811c800c8af57": "Désépingler le fil",
   "4851fe12e61ec84b": "Ignorer la notification Réveillé",
@@ -22881,6 +22966,7 @@
   "e5f0a740f34abf81": "ouvrir l'exécution",
   "b64bad46b0393fcc": "lire l'exécution",
   "8779da9f65deb1b4": "filtrer",
+  "115c69de3202f664": "Open",
   "53aa084ed5fa90bb": "Ouvrir dans un fil",
   "787a617a873f9c88": "Marquer comme non lu",
   "dfd82410bb9b776e": "Pas important",
@@ -22930,6 +23016,7 @@
   "7ac83c5d3de4625e": [["names"], " et ", ["count"], " de plus"],
   "2b2b26d531b9208f": [["count"], " en parallèle"],
   "fcec2af28d2309e2": [["count"], " en cours"],
+  "4efce7791048dd9d": "Paramètres d’attention",
   "d705a8ecb8581a52": "Vous pose une question",
   "59242bf7656eda70": "En pause",
   "8abb35a2b7c99f0a": "Étapes jusqu’ici",
@@ -23956,8 +24043,21 @@
   "a0a40e4f3b7652dd": ["Entrées du ", ["label"]],
   "6bfbb7478e35f0f6": "dictionnaire",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Impossible d'insérer les instructions de la compétence. Choisissez un fichier de compétence local complet et lisible.",
   "c626556267b04869": "La dictée n’a pas été envoyée. Sécurisez ou retirez les clés du brouillon d’origine, puis renvoyez-le.",
@@ -23981,11 +24081,21 @@
     " dans les réglages de Gestion de versions."
   ],
   "a21254b9f28477f8": ["Compte ", ["label"], " pour ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Par défaut (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Par défaut (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Par défaut",
   "9074ac3bf0bf490a": [
     "Cet identifiant n’est plus connecté, ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " utilise donc le compte par défaut."
   ],
   "4e1b110c75783939": "Supprimer le remplacement",

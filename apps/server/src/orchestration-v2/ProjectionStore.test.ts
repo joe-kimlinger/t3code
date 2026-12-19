@@ -16,7 +16,6 @@ import {
   type OrchestrationV2DelegatedFrom,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2AppThread,
-  type OrchestrationV2ProviderThread,
   type OrchestrationV2TurnItem,
   type OrchestrationV2ThreadHistoryPage,
   type OrchestrationV2ThreadShellSnapshot,

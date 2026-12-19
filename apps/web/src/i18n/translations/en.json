@@ -6425,7 +6425,6 @@
   "075797c48575b7e8": "Show markdown source",
   "20df453ecfaeffbd": "Show rendered markdown",
   "6175dd43131634a3": "Use template",
-  "e699709067a39f26": "Open working board",
   "9e144716c09c86f4": "Close browser while the agent is using it?",
   "fe287dad64a03677": "The agent is actively controlling this browser. Closing it may interrupt the current browser action.",
   "e6a04e5b5ea8e710": [
@@ -6596,6 +6595,7 @@
   "6e63446be265174c": "Open issues",
   "c239ef746faef305": "Use T3 Code in another app (MCP)",
   "c4a57796810f295b": "Open workflows",
+  "4a51158fe6e2f71e": "Open working board",
   "cb786d50180baabf": "Open usage",
   "43bf8f748f083289": "Focus Next Workspace Area",
   "b67bb846c01caafa": "Focus Previous Workspace Area",
@@ -7742,7 +7742,6 @@
   "0f653542ff9c0cae": [["action"], " for ", ["serverLabel"]],
   "f8725d62bc72896d": "Switch tracks in About → Update track",
   "048a22fa4de22f96": "Update the desktop app on that machine to update this server.",
-  "81e970ec32df90c6": "Failed to move thread",
   "8df5e79b235d946a": ["Regenerating… (", ["count"], ")"],
   "d5c00487eb087c4c": ["Regenerate titles (", ["count"], ")"],
   "b94750dcbef2bb4d": ["Unpin (", ["count"], ")"],
@@ -8266,7 +8265,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8275,7 +8278,11 @@
           [
             "term",
             "select",
-            { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "change requests",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -8496,8 +8503,6 @@
   "7c785ec68fc205f5": "Saving…",
   "374caa799474ba78": "Save changes",
   "e075244ca816ebf6": "Save action",
-  "f582d51a4ccb26e9": "Move under…",
-  "8e69fce49bda3269": "Move to top level",
   "8775bd380b7c0af6": ["Give ", ["appName"], " access to ", ["owner"]],
   "2705d52ee06ccf36": [
     "It isn't installed there, so GitHub requests for ",
@@ -8516,6 +8521,8 @@
   "f3d6329e49155a25": "Un-settle thread",
   "62430a10261a50af": "Settle thread",
   "b4ed06cfd051c3f4": "Wake thread",
+  "6529cebfac968b43": "Move under…",
+  "7d7ac887e18608c0": "Move to top level",
   "05c1a270adf3cba8": "Snooze",
   "c15e52da0ef2e91b": "Move to group…",
   "acddde18cffaf642": "Move to group",
@@ -8790,6 +8797,7 @@
   "540d71acaee1e158": "T3 Code could not open a new thread.",
   "6e01e12de3f3f856": "This machine cannot start threads without a project.",
   "2154e532c4f5d9e7": "Starting triage…",
+  "726c1ca1320813bf": "Failed to move thread",
   "73a5d7d37a9886ae": "Thread actions unavailable",
   "26510fdbb3f18bcb": "This thread has not loaded yet.",
   "bc7f37aa902e403d": "Cannot archive while the provider is active.",
@@ -8833,6 +8841,21 @@
     "."
   ],
   "94a54b6af4ff09a7": "Failed to undo settle",
+  "4de48f9fbfc079d9": [
+    "Settle ",
+    [
+      "count",
+      "plural",
+      {
+        "one": ["its ", ["count"], " nested thread"],
+        "other": ["its ", ["count"], " nested threads"]
+      }
+    ],
+    " too?"
+  ],
+  "fd1eff10dc523b1a": "Settle all",
+  "981fc1b6dd95178e": "Only this thread",
+  "574bc9be384ecac0": "Failed to settle nested threads",
   "d87195520fdeccd9": "Delete thread \"this thread\"?",
   "73ea724d46b688d0": "Sidebar shown",
   "1ed74c01ee24f8c4": "Sidebar hidden",
@@ -9026,31 +9049,6 @@
   ],
   "5ac1024352ce36a5": "Settings content",
   "dc06ede61ff5d1cc": "Restore device defaults",
-  "3eec11160669689b": "Working board breadcrumb",
-  "e197c4963bacc746": "{count} running",
-  "cbf3ba7004b48ffb": "Attention settings",
-  "efb528965900d731": "{count, plural, one {# more needs you} other {# more need you}}",
-  "0493931c6cc4bcd0": "Later ({count})",
-  "110af48bc40f402d": "{needing} of {total} subthreads need you",
-  "9c633a5a9808eeb7": "Hide subthreads",
-  "9f0709f356e5df7d": "Show subthreads",
-  "64f4d42fb46f3d98": "Reply to the agent",
-  "0d9b4d17fe15c08c": "Reply to the agent…",
-  "90bf1723da8ca816": "Send reply",
-  "2304731b9177939c": "Why this is shown",
-  "1e2eaa5ef1c60ed2": "Score {score}",
-  "070babcc726100d9": "Type an answer",
-  "29ea79cb3aeabe1a": "Answer",
-  "9beaa5d421a2c411": "Send answer",
-  "7183aaf509c0c188": "Hand to agent",
-  "d54cd153f6e13f09": "More actions",
-  "e7d539b61935864d": "Everything from {value}",
-  "2ca39e3fa7639864": "Everything in {value}",
-  "ef1f7dcbde903c79": "Everything in project {value}",
-  "b7e12fd82ee85ba7": "All like this: {value}",
-  "c81d070f088f087e": "on {pullRequests}",
-  "bb33832cc7578819": "waiting on subthread",
-  "f5b9176757d377e5": "until {time}",
   "3de5b3ebd8b5ebde": "Working board",
   "caaafbdfb548b39c": "Attention settings",
   "ad5d0ff0c5b4309a": "Nothing needs you right now.",
@@ -9138,6 +9136,7 @@
   "516ba3b741c07f77": "Invalid terminal launch input",
   "49413c094f376c9d": "This environment could not report usage.",
   "78a3c5c5e2ef4710": "This connection cannot change threads or projects.",
+  "0788bfe2acc60be3": "Working board breadcrumb",
   "6299380f954608f7": "Could not reach this environment. Try again.",
   "697606d455431465": "This sign-in link is incomplete",
   "f3232d0fa98c4014": "Close this page and start the sign-in again from your agent.",
@@ -9533,17 +9532,11 @@
   "a1959ad320a84f28": "Commands",
   "3625049ca3119da9": "Skills",
   "8f8e68974908693e": "App",
-  "1d6a28301430f480": "App Skill",
   "5dbdd54325665f31": "Repo",
-  "03932b8b4db32023": "Repo Skill",
   "0e40afc9b250553b": "Project",
-  "e77138751ebb3336": "Project Skill",
   "fafab0bfb3ad9d97": "Personal",
-  "d97769037cd3f5c1": "Personal Skill",
   "73c7d011dc4a1460": "System",
-  "aa1023c0da042671": "System Skill",
   "6f176bfd1cc995af": "Provider",
-  "a0723eefb9a880c7": "Provider Skill",
   "cd358c393d027b01": "No skills found. Try / to browse provider commands.",
   "9b58ae686ab3c847": "No matching files or folders.",
   "c073826b4a985c97": "No matching command.",
@@ -10274,6 +10267,37 @@
   "d636ea8968d17cf4": "Edit queued message",
   "2dc9aa6d357cd5bd": "Remove queued message",
   "c40dd083ef2241c1": "Show fewer",
+  "915a467fb8233424": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " more needs you"],
+        "other": [["count"], " more need you"]
+      }
+    ]
+  ],
+  "cf1217c108d975ed": ["Later (", ["count"], ")"],
+  "8e5381cbe95c01df": [["needing"], " of ", ["total"], " subthreads need you"],
+  "d10127a75ccbe1f4": "Hide subthreads",
+  "1d3cbe4a7b3614ce": "Show subthreads",
+  "5c4c41badc21dadc": "Reply to the agent",
+  "26c904d84f74f65f": "Reply to the agent…",
+  "f61468b177b2655c": "Send reply",
+  "fb14da9f2e8ac1d3": "Why this is shown",
+  "e4e071829618784c": ["Score ", ["score"]],
+  "a7a134dc8f88fe27": "Type an answer",
+  "0c74d1bfbb308dbd": "Answer",
+  "e72fde0355deef79": "Send answer",
+  "f2d7d13cbd6dcf3e": "Hand to agent",
+  "3d7bbc303ccd2dd1": "More actions",
+  "606e79ebce038de7": ["Everything from ", ["value"]],
+  "49c511fd23f4e587": ["Everything in ", ["value"]],
+  "fe3d3c6887a6d752": ["Everything in project ", ["value"]],
+  "74e1fc04510e2ab5": ["All like this: ", ["value"]],
+  "17c5a7ea2edceb15": ["on ", ["pullRequests"]],
+  "88fa54665258efe8": "waiting on subthread",
+  "c63e0724ea81fa5f": ["until ", ["time"]],
   "a65ef296dab81f1b": [
     [
       "count",
@@ -11533,6 +11557,12 @@
   "5fe5dba1cc9d4f85": "Answer changed while preparing attachments. Review it and send again.",
   "04cc8c241c47c990": "Wait for attachments to finish uploading, or remove failed uploads.",
   "cf08e690c050c0af": "Failed to submit user input.",
+  "7813512e8197fd6c": "Could not start the plan",
+  "233dcfee06c45d4e": "Dismissed until it changes",
+  "2c9b3d7aac774d46": "Got it: fewer items like this",
+  "31e168198af88025": "Got it: more items like this",
+  "a79dd827d481d5ee": "Saved as a rule in your attention preferences file.",
+  "6e32be61291ce767": "Muted {rule}",
   "23461ee9ffbb6b52": "Failed to dismiss the question.",
   "d048d81935bf7670": "Your typed text was set aside",
   "ef734a83cd2b189e": "It will be back in the composer once the question is answered.",
@@ -11595,6 +11625,7 @@
   "6f1c7414253a4eeb": "Un-settling...",
   "728c07da35340d07": "Un-settle",
   "a94e98bb5f6ae323": "Woke from snooze",
+  "153dca26049e2574": "Finished",
   "cbf009f1ebed77fd": "This provider does not support reverting conversation history. Start a new thread instead.",
   "9f12d507f01db6a8": ["Reconnect ", ["environment"], " before reverting checkpoints."],
   "994ab7ae7bbd56f2": "Interrupt the current turn before reverting checkpoints.",
@@ -13471,7 +13502,17 @@
   "ec4bf0bce12d6b9c": "Linking...",
   "3e42814d5a07cf27": "Link",
   "2fa87a620c5db1e0": "Link pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " wants to merge into ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " wants to merge into ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Could not save maintainer access",
   "0132728080519974": [
     "Failed to copy ",
@@ -14416,6 +14457,42 @@
   "2d1a5f9429b12bf0": "Hide drafts",
   "76182af1ca82e194": "Approved",
   "b2278352631abb42": "Changes requested",
+  "9736d4fc14e5243d": "CI failing",
+  "74264ddb00031fd7": "Approved, ready to merge",
+  "a55fefbd12939c76": ["Approve: ", ["detail"]],
+  "5165501830721d2e": ["Answer: ", ["detail"]],
+  "214e697f10fd1e4e": ["Review plan: ", ["detail"]],
+  "6c5663be79d34887": ["Failed: ", ["detail"]],
+  "1a131e3c78944439": [["label"], " (", ["points"], ")"],
+  "5996c967c6c002e3": [
+    "Waiting ",
+    [
+      "hours",
+      "plural",
+      {
+        "one": [["hours"], " hour"],
+        "other": [["hours"], " hours"]
+      }
+    ],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "08fe51021440885d": ["Your rule: more like ", ["rule"], " (", ["points"], ")"],
+  "bd94b1d14aefc173": ["Your rule: less like ", ["rule"], " (", ["points"], ")"],
+  "1cdd0e01aea44aee": [
+    "You acted on ",
+    ["acted"],
+    " of ",
+    ["total"],
+    " like this, ",
+    ["feature"],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "c246004a5d8abe8a": ["Muted by your rule: ", ["rule"]],
+  "bf5181ce71943d7f": "Could not send the reply",
   "b2ba395d5f642f3f": "Review required",
   "dc7b9a7105f8a050": "No reviews",
   "7b3f43b0c3409434": "Passing",
@@ -15151,7 +15228,14 @@
   "90084d8fffa782d8": "Linked by you",
   "d7ed527e069220cf": "Created from this thread",
   "8f6d43742110dd63": "Linked by the agent",
-  "a3d03da7c8b9912e": ["linked", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "linked",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Found in the stack",
   "edd5611a96a67013": "Dismissed",
   "3d6039f3e56f6448": "Waiting for host state",
@@ -15183,10 +15267,24 @@
   "5f029a6440de2840": "Linked items unavailable",
   "f4c3f09d10b451b3": "The thread's environment is not available.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " linked"], "other": [["count"], " linked"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " linked"],
+        "other": [["count"], " linked"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " open"], "other": [["count"], " open"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " open"],
+        "other": [["count"], " open"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts",
   "15a560968264b0ed": "Open",
@@ -15696,19 +15794,6 @@
   "b35256ca61016104": "Add source",
   "52814dd6f7d0a15c": "Add hub",
   "27b770d3402abfa2": "Advanced",
-  "aee243d04ef8145f": "Review requested from you",
-  "c18fa657d4363223": "Your pull requests with failing CI",
-  "8fa8241cb8aef7ad": "Changes requested on your pull requests",
-  "8a20f2ad88bc12b8": "Your pull requests approved and ready to merge",
-  "db2a0d73ea4a5d05": "Working board",
-  "0e2767a00b70abd2": "Items in Now",
-  "3336ecd248c7f69d": "Pull requests in the attention panel",
-  "9a9405bfe018110c": "Summarize finished threads",
-  "f0892643e625ca4a": "AI re-ranking",
-  "905f83176e9b791b": "Preferences saved",
-  "3da271a01159f215": "Forget every decision the attention panel learned from on this environment?",
-  "341c9d5a25bb7c19": "Learning reset",
-  "53865f364360023a": "Attention preferences file",
   "90df6ca51e3ba321": "How many items Now shows before the rest fold under \"more\". Open the Working board from the top of the sidebar, its shortcut or the command palette.",
   "4f9c645f4d7cd641": "Watch open pull requests on this environment's project repositories, using its GitHub sign-in. Checked every few minutes while T3 Code is open.",
   "f1711a1f2eade94e": "When a thread finishes without a question or error, write its one-line ask with the text generation model. Saved per run, so each is written once.",
@@ -15793,6 +15878,19 @@
       "v": "v"
     }
   ],
+  "b4f35e6d2c71628a": "Review requested from you",
+  "a9180cdf69dcc4e4": "Your pull requests with failing CI",
+  "fe07144e50bd77b9": "Changes requested on your pull requests",
+  "fdb31178da05dd84": "Your pull requests approved and ready to merge",
+  "cc7c4ae6b9451795": "Working board",
+  "c18abb8d498ec554": "Items in Now",
+  "8750e094406068c8": "Pull requests in the attention panel",
+  "d81f4ec614bfa9d8": "Summarize finished threads",
+  "6087a52e6842ae17": "AI re-ranking",
+  "9bf8242dce82cd22": "Preferences saved",
+  "127b9e4e857628a6": "Forget every decision the attention panel learned from on this environment?",
+  "7085e6f26d2a89f2": "Learning reset",
+  "52fdc8f581952513": "Attention preferences file",
   "71b051cc106b540c": [
     [
       "count",
@@ -15898,7 +15996,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -16140,6 +16247,11 @@
       "v": "v"
     }
   ],
+  "dd7750e7960160c2": "How agents pick a provider and model for threads they start. Leave empty to let them choose freely.",
+  "3f1aff6a282dc264": "Reset agent model guidance to default",
+  "effdbae9116388e2": "Agent model guidance",
+  "72ade92ef288d7fb": "Mixed. Enter guidance to apply to all selected targets.",
+  "2b1308250b08bcb9": "Claude for large builds. Codex for investigations.",
   "e2965944edd98775": "Could not install t3",
   "53d25c6a8148e181": "Could not remove t3",
   "c5e4d388ae5d901d": "Could not add t3 to PATH",
@@ -17289,7 +17401,6 @@
   "a2d95d39d3398bda": "Credential rejected",
   "9eae463720500113": "Stored on the server.",
   "b6e27ab2537ef874": "Create one",
-  "917748a071b9e823": "Working board: Open",
   "6d8e4ebc889bace9": "Add account",
   "efcff280a5c896b4": "Clear all conditions",
   "f9acaf4dcbd2ad74": "Remove condition",
@@ -17308,6 +17419,7 @@
   "2f33fd4ba878579a": "Queue: Send First Queued Message",
   "f86dc7ceaa1160a9": "Queue: Edit Last Queued Message",
   "7becdc6f3255bcdb": "Sidebar: Toggle",
+  "8d5998ef19f6bc51": "Working board: Open",
   "a18ad75272919742": "Recent Threads: Next",
   "ce5ca2a15e248983": "Recent Threads: Previous",
   "1f7a97cb2d7aeefd": "Navigation: Back",
@@ -20875,18 +20987,6 @@
   ],
   "625f25278bc683ba": "Chosen environment (unavailable)",
   "e69e34d4f44d4136": "Built-in",
-  "262456a1ed8fd450": "attention panel inbox needs me now limit count noise",
-  "32486d7e873f96e1": "attention github pull request review requested ci failing merge source",
-  "42fc58c0734b1895": "attention ask what I need summary text generation",
-  "dea7ff3880bc3daf": "attention order rank model experimental preferences",
-  "00900bae0c837f5a": "Attention preferences",
-  "ad1a236e9d8c045f": "attention mute rules weights learning reset decisions file",
-  "bc983a9ae26f3299": "How agents pick a provider and model for threads they start. Leave empty to let them choose freely.",
-  "1cdee7a343f9c06c": "Reset agent model guidance to default",
-  "ac1a222c56a09010": "Agent model guidance",
-  "afadcffef8cbfb0c": "Mixed. Enter guidance to apply to all selected targets.",
-  "388f16d6acf21048": "Claude for large builds. Codex for investigations.",
-  "fcbc193c66c594b5": "subagent child delegate provider model choice claude codex orchestration",
   "cddc988a3dec56bf": "Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.",
   "16c4d5f3c37666d0": "Reset new worktrees start from remote to default",
   "d013fecdabd3c75f": "Start new worktrees from remote by default",
@@ -20982,6 +21082,7 @@
   "29b296900c01419b": "Invalid webhook settings",
   "8e946af2ec660847": "Coalesce window must be whole seconds from 10 to 3600.",
   "72dba8a6224b38cf": "Run failed",
+  "65ecad0da667f33a": "Hit a usage limit",
   "a24cfa941c8517d5": "Duplicate",
   "e41c3578557b5093": "Coalesced",
   "f8eddc4f38cb578f": "Filtered",
@@ -21076,6 +21177,12 @@
   "39194bef4bf64ce3": "hide show sidebar tabs pull requests issues usage",
   "097214df6550b5b2": "sort projects sidebar manual created recent",
   "f1057208d1899124": "snooze presets times later tonight tomorrow next week remind",
+  "cc27dd2617368be6": "attention panel inbox needs me now limit count noise",
+  "dcd4b606bfdf4d9d": "attention github pull request review requested ci failing merge source",
+  "92ee5a48a0a22034": "attention ask what I need summary text generation",
+  "b211147f903ef113": "attention order rank model experimental preferences",
+  "f7b3c5d2d19fcaa9": "Attention preferences",
+  "cf048ba4f6e1e72a": "attention mute rules weights learning reset decisions file",
   "79cc709a153be9b7": "usage quota rate limit reset wake recover continue",
   "97159b8f9c3349a4": "usage quota rate limit reset recover continue",
   "cac7d70a0cd22347": "hide fold running monitoring threads inbox sidebar shelf",
@@ -21148,6 +21255,7 @@
   "d5a157cc8a5c372f": "confirmation desktop app exit direct hold double click press twice",
   "2446344cc0192553": "generated thread titles source control content default provider",
   "d503b7b5c884e329": "generated thread titles prompt custom style naming rename regenerate",
+  "fef6b460bfb07a0f": "subagent child delegate provider model choice claude codex orchestration",
   "4a586e2689f2d497": "about check for updates download install upgrade release",
   "44d8a71d6a8af6ff": "release channel stable latest nightly prerelease",
   "57e546f4a6e5972e": "t3 command",
@@ -21362,8 +21470,6 @@
   "ed6d7d499e49f776": ", working",
   "e2d530b6975f1016": "Dismiss provider update notice",
   "3cef7762c22f5fb1": "Dismiss until provider status changes",
-  "4957105e6dee274b": "{count, plural, one {Show {count} nested thread} other {Show {count} nested threads}}",
-  "b92e589c186e2322": "{count, plural, one {Hide {count} nested thread} other {Hide {count} nested threads}}",
   "0d3c18666db35887": ["Group actions for ", ["name"]],
   "e63f39d2dec63ede": "Unpin group",
   "9f574222c0dc9b59": "Pin group",
@@ -21454,30 +21560,9 @@
   "dd46b84dfd8849bd": "Un-settle",
   "5c3e33c17a1c7cf2": "Wake",
   "6c8397d987f7219d": "Unmute",
-  "a1382addbf0250be": "Question for you",
-  "6419087b789d6c33": "Guest message waiting",
-  "32332f2f1c3e19e5": "Plan ready for review",
-  "15fc77648c79ff7a": "Hit a usage limit",
-  "4364e40e7a3081eb": "Finished",
-  "5747c26202075efc": "CI failing",
-  "a29706b827048c6a": "Approved, ready to merge",
-  "d25661576338fcf0": "Needs you",
-  "1e420fb958cd48f9": "Approve: {detail}",
-  "b6c8accf9e72f816": "Answer: {detail}",
-  "3b9a88e85777117c": "Review plan: {detail}",
-  "3e60427dcb9e04e8": "Failed: {detail}",
-  "3b257c56822c4f66": "{label} ({points})",
-  "9a4009a7cdc10813": "Waiting {hours, plural, one {# hour} other {# hours}} ({points})",
-  "823529ee88c588a7": "{direction, select, more {Your rule: more like} other {Your rule: less like}} {rule} ({points})",
-  "cefeac762f254af3": "You acted on {acted} of {total} like this, {feature} ({points})",
-  "98a6abb22286e4e3": "Muted by your rule: {rule}",
-  "464a49aad5d86598": "Could not send the reply",
-  "dd6bc1dcdf58a80b": "Could not start the plan",
-  "9520a53b2e5aac8a": "Dismissed until it changes",
-  "611c896dd01578e8": "Got it: fewer items like this",
-  "a57f1ff18ec68592": "Got it: more items like this",
-  "8dc538136d39c7c6": "Saved as a rule in your attention preferences file.",
-  "1176d29651434110": "Muted {rule}",
+  "2fdd5ce45936fe75": "Question for you",
+  "82ac10d9f24b6361": "Guest message waiting",
+  "6d9cc5dc17ec1e4c": "Plan ready for review",
   "f8fec76a8dea38d4": "Unsent draft",
   "b0b811c800c8af57": "Unpin thread",
   "4851fe12e61ec84b": "Dismiss Woke notification",
@@ -22479,6 +22564,7 @@
   "e5f0a740f34abf81": "open run",
   "b64bad46b0393fcc": "read the run",
   "8779da9f65deb1b4": "filter",
+  "115c69de3202f664": "Open",
   "53aa084ed5fa90bb": "Open in thread",
   "787a617a873f9c88": "Mark unread",
   "dfd82410bb9b776e": "Not important",
@@ -22524,6 +22610,7 @@
   "7ac83c5d3de4625e": [["names"], " and ", ["count"], " more"],
   "2b2b26d531b9208f": [["count"], " in parallel"],
   "fcec2af28d2309e2": [["count"], " running"],
+  "4efce7791048dd9d": "Attention settings",
   "d705a8ecb8581a52": "Asks you",
   "59242bf7656eda70": "Paused",
   "8abb35a2b7c99f0a": "Steps so far",
@@ -23540,8 +23627,23 @@
   "a0a40e4f3b7652dd": [["label"], " entries"],
   "6bfbb7478e35f0f6": "dictionary",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" ", "via", " ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " ",
+        "via",
+        " ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
   "c626556267b04869": "Dictation wasn’t sent. Secure or remove the keys in the original draft, then send again.",
@@ -23565,11 +23667,21 @@
     " owner in Source control settings."
   ],
   "a21254b9f28477f8": [["label"], " account for ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Default (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Default (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Default",
   "9074ac3bf0bf490a": [
     "This login is no longer signed in, so ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " uses the default account."
   ],
   "4e1b110c75783939": "Clear override",

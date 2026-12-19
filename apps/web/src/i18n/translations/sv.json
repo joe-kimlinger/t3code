@@ -6498,7 +6498,6 @@
   "075797c48575b7e8": "Visa Markdown-källa",
   "20df453ecfaeffbd": "Visa renderad Markdown",
   "6175dd43131634a3": "Använd mall",
-  "e699709067a39f26": "Öppna arbetstavlan",
   "9e144716c09c86f4": "Stänga webbläsaren medan agenten använder den?",
   "fe287dad64a03677": "Agenten styr aktivt den här webbläsaren. Om du stänger den kan den pågående webbläsaråtgärden avbrytas.",
   "e6a04e5b5ea8e710": [
@@ -6669,6 +6668,7 @@
   "6e63446be265174c": "Öppna ärenden",
   "c239ef746faef305": "Använd T3 Code i en annan app (MCP)",
   "c4a57796810f295b": "Öppna arbetsflöden",
+  "4a51158fe6e2f71e": "Öppna arbetstavlan",
   "cb786d50180baabf": "Öppna användning",
   "43bf8f748f083289": "Fokusera nästa område i arbetsytan",
   "b67bb846c01caafa": "Fokusera föregående område i arbetsytan",
@@ -7819,7 +7819,6 @@
   "0f653542ff9c0cae": [["action"], " för ", ["serverLabel"]],
   "f8725d62bc72896d": "Byt spår under Om → Uppdateringsspår",
   "048a22fa4de22f96": "Uppdatera skrivbordsappen på den datorn för att uppdatera den här servern.",
-  "81e970ec32df90c6": "Det gick inte att flytta tråden",
   "8df5e79b235d946a": ["Genererar om… (", ["count"], ")"],
   "d5c00487eb087c4c": ["Generera om titlar (", ["count"], ")"],
   "b94750dcbef2bb4d": ["Lossa (", ["count"], ")"],
@@ -8343,7 +8342,11 @@
           [
             "term",
             "select",
-            { "cr": "ändringsbegäran", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "ändringsbegäran",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8352,7 +8355,11 @@
           [
             "term",
             "select",
-            { "cr": "ändringsbegäranden", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "ändringsbegäranden",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -8592,8 +8599,6 @@
   "7c785ec68fc205f5": "Sparar…",
   "374caa799474ba78": "Spara ändringar",
   "e075244ca816ebf6": "Spara åtgärd",
-  "f582d51a4ccb26e9": "Flytta under…",
-  "8e69fce49bda3269": "Flytta till översta nivån",
   "8775bd380b7c0af6": ["Ge ", ["appName"], " åtkomst till ", ["owner"]],
   "2705d52ee06ccf36": [
     "Den är inte installerad där, så GitHub-begäranden för ",
@@ -8612,6 +8617,8 @@
   "f3d6329e49155a25": "Markera tråden som ej klar",
   "62430a10261a50af": "Markera tråden som klar",
   "b4ed06cfd051c3f4": "Väck tråd",
+  "6529cebfac968b43": "Flytta under…",
+  "7d7ac887e18608c0": "Flytta till översta nivån",
   "05c1a270adf3cba8": "Snooza",
   "c15e52da0ef2e91b": "Flytta till grupp…",
   "acddde18cffaf642": "Flytta till grupp",
@@ -8889,6 +8896,7 @@
   "540d71acaee1e158": "T3 Code kunde inte öppna en ny tråd.",
   "6e01e12de3f3f856": "Den här datorn kan inte starta trådar utan ett projekt.",
   "2154e532c4f5d9e7": "Startar felsökning…",
+  "726c1ca1320813bf": "Det gick inte att flytta tråden",
   "73a5d7d37a9886ae": "Trådåtgärder är inte tillgängliga",
   "26510fdbb3f18bcb": "Den här tråden har inte lästs in än.",
   "bc7f37aa902e403d": "Kan inte arkivera medan leverantören är aktiv.",
@@ -8932,6 +8940,21 @@
     "."
   ],
   "94a54b6af4ff09a7": "Det gick inte att ångra markeringen som klar",
+  "4de48f9fbfc079d9": [
+    "Settle ",
+    [
+      "count",
+      "plural",
+      {
+        "one": ["its ", ["count"], " nested thread"],
+        "other": ["its ", ["count"], " nested threads"]
+      }
+    ],
+    " too?"
+  ],
+  "fd1eff10dc523b1a": "Settle all",
+  "981fc1b6dd95178e": "Only this thread",
+  "574bc9be384ecac0": "Failed to settle nested threads",
   "d87195520fdeccd9": "Ta bort tråden ”den här tråden”?",
   "73ea724d46b688d0": "Sidofältet visas",
   "1ed74c01ee24f8c4": "Sidofältet är dolt",
@@ -9125,31 +9148,6 @@
   ],
   "5ac1024352ce36a5": "Inställningsinnehåll",
   "dc06ede61ff5d1cc": "Återställ enhetens standardvärden",
-  "3eec11160669689b": "Sökväg för arbetstavlan",
-  "e197c4963bacc746": "{count} körs",
-  "cbf3ba7004b48ffb": "Inställningar för uppmärksamhet",
-  "efb528965900d731": "{count, plural, one {# till behöver dig} other {# till behöver dig}}",
-  "0493931c6cc4bcd0": "Senare ({count})",
-  "110af48bc40f402d": "{needing} av {total} undertrådar behöver dig",
-  "9c633a5a9808eeb7": "Dölj undertrådar",
-  "9f0709f356e5df7d": "Visa undertrådar",
-  "64f4d42fb46f3d98": "Svara agenten",
-  "0d9b4d17fe15c08c": "Svara agenten…",
-  "90bf1723da8ca816": "Skicka svar",
-  "2304731b9177939c": "Varför detta visas",
-  "1e2eaa5ef1c60ed2": "Poäng {score}",
-  "070babcc726100d9": "Skriv ett svar",
-  "29ea79cb3aeabe1a": "Svar",
-  "9beaa5d421a2c411": "Skicka svar",
-  "7183aaf509c0c188": "Lämna till agenten",
-  "d54cd153f6e13f09": "Fler åtgärder",
-  "e7d539b61935864d": "Allt från {value}",
-  "2ca39e3fa7639864": "Allt i {value}",
-  "ef1f7dcbde903c79": "Allt i projektet {value}",
-  "b7e12fd82ee85ba7": "Allt av den här sorten: {value}",
-  "c81d070f088f087e": "på {pullRequests}",
-  "bb33832cc7578819": "väntar på undertråd",
-  "f5b9176757d377e5": "till {time}",
   "3de5b3ebd8b5ebde": "Arbetstavla",
   "caaafbdfb548b39c": "Inställningar för uppmärksamhet",
   "ad5d0ff0c5b4309a": "Inget behöver dig just nu.",
@@ -9237,6 +9235,7 @@
   "516ba3b741c07f77": "Ogiltig indata för terminalstart",
   "49413c094f376c9d": "Den här miljön kunde inte rapportera användning.",
   "78a3c5c5e2ef4710": "Den här anslutningen kan inte ändra trådar eller projekt.",
+  "0788bfe2acc60be3": "Sökväg för arbetstavlan",
   "6299380f954608f7": "Kunde inte nå den här miljön. Försök igen.",
   "697606d455431465": "Den här inloggningslänken är ofullständig",
   "f3232d0fa98c4014": "Stäng den här sidan och starta inloggningen igen från din agent.",
@@ -9632,17 +9631,11 @@
   "a1959ad320a84f28": "Kommandon",
   "3625049ca3119da9": "Färdigheter",
   "8f8e68974908693e": "App",
-  "1d6a28301430f480": "Appfärdighet",
   "5dbdd54325665f31": "Repo",
-  "03932b8b4db32023": "Repofärdighet",
   "0e40afc9b250553b": "Projekt",
-  "e77138751ebb3336": "Projektfärdighet",
   "fafab0bfb3ad9d97": "Personlig",
-  "d97769037cd3f5c1": "Personlig färdighet",
   "73c7d011dc4a1460": "System",
-  "aa1023c0da042671": "Systemfärdighet",
   "6f176bfd1cc995af": "Leverantör",
-  "a0723eefb9a880c7": "Leverantörsfärdighet",
   "cd358c393d027b01": "Inga färdigheter hittades. Prova / för att bläddra bland leverantörens kommandon.",
   "9b58ae686ab3c847": "Inga matchande filer eller mappar.",
   "c073826b4a985c97": "Inget matchande kommando.",
@@ -10396,6 +10389,37 @@
   "d636ea8968d17cf4": "Redigera köat meddelande",
   "2dc9aa6d357cd5bd": "Ta bort köat meddelande",
   "c40dd083ef2241c1": "Visa färre",
+  "915a467fb8233424": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " more needs you"],
+        "other": [["count"], " more need you"]
+      }
+    ]
+  ],
+  "cf1217c108d975ed": ["Later (", ["count"], ")"],
+  "8e5381cbe95c01df": [["needing"], " of ", ["total"], " subthreads need you"],
+  "d10127a75ccbe1f4": "Dölj undertrådar",
+  "1d3cbe4a7b3614ce": "Visa undertrådar",
+  "5c4c41badc21dadc": "Svara agenten",
+  "26c904d84f74f65f": "Svara agenten…",
+  "f61468b177b2655c": "Skicka svar",
+  "fb14da9f2e8ac1d3": "Varför detta visas",
+  "e4e071829618784c": ["Score ", ["score"]],
+  "a7a134dc8f88fe27": "Skriv ett svar",
+  "0c74d1bfbb308dbd": "Svar",
+  "e72fde0355deef79": "Skicka svar",
+  "f2d7d13cbd6dcf3e": "Lämna till agenten",
+  "3d7bbc303ccd2dd1": "Fler åtgärder",
+  "606e79ebce038de7": ["Everything from ", ["value"]],
+  "49c511fd23f4e587": ["Everything in ", ["value"]],
+  "fe3d3c6887a6d752": ["Everything in project ", ["value"]],
+  "74e1fc04510e2ab5": ["All like this: ", ["value"]],
+  "17c5a7ea2edceb15": ["on ", ["pullRequests"]],
+  "88fa54665258efe8": "väntar på undertråd",
+  "c63e0724ea81fa5f": ["until ", ["time"]],
   "a65ef296dab81f1b": [
     [
       "count",
@@ -11671,6 +11695,12 @@
   "5fe5dba1cc9d4f85": "Svaret ändrades medan bilagorna förbereddes. Granska det och skicka igen.",
   "04cc8c241c47c990": "Vänta tills bilagorna har laddats upp eller ta bort misslyckade uppladdningar.",
   "cf08e690c050c0af": "Det gick inte att skicka användarinmatningen.",
+  "7813512e8197fd6c": "Det gick inte att starta planen",
+  "233dcfee06c45d4e": "Avfärdad tills det ändras",
+  "2c9b3d7aac774d46": "Uppfattat: färre sådana här",
+  "31e168198af88025": "Uppfattat: fler sådana här",
+  "a79dd827d481d5ee": "Sparad som en regel i din fil med uppmärksamhetsinställningar.",
+  "6e32be61291ce767": "Tystade {rule}",
   "23461ee9ffbb6b52": "Det gick inte att stänga frågan.",
   "d048d81935bf7670": "Din inskrivna text lades åt sidan",
   "ef734a83cd2b189e": "Den kommer tillbaka i inmatningsfältet när frågan har besvarats.",
@@ -11733,6 +11763,7 @@
   "6f1c7414253a4eeb": "Markerar som ej klar...",
   "728c07da35340d07": "Markera som ej klar",
   "a94e98bb5f6ae323": "Vaknade från snooze",
+  "153dca26049e2574": "Klar",
   "cbf009f1ebed77fd": "Den här leverantören stöder inte att konversationshistoriken återställs. Starta en ny tråd i stället.",
   "9f12d507f01db6a8": ["Återanslut ", ["environment"], " innan du återställer kontrollpunkter."],
   "994ab7ae7bbd56f2": "Avbryt den aktuella omgången innan du återställer kontrollpunkter.",
@@ -13618,7 +13649,17 @@
   "ec4bf0bce12d6b9c": "Länkar...",
   "3e42814d5a07cf27": "Länka",
   "2fa87a620c5db1e0": "Länka pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " vill merga in i ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " vill merga in i ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Kunde inte spara underhållaråtkomst",
   "0132728080519974": [
     "Kunde inte kopiera länken till ",
@@ -14541,6 +14582,42 @@
   "2d1a5f9429b12bf0": "Dölj utkast",
   "76182af1ca82e194": "Godkänd",
   "b2278352631abb42": "Ändringar begärda",
+  "9736d4fc14e5243d": "CI misslyckas",
+  "74264ddb00031fd7": "Godkänd, redo att slås samman",
+  "a55fefbd12939c76": ["Approve: ", ["detail"]],
+  "5165501830721d2e": ["Answer: ", ["detail"]],
+  "214e697f10fd1e4e": ["Review plan: ", ["detail"]],
+  "6c5663be79d34887": ["Failed: ", ["detail"]],
+  "1a131e3c78944439": [["label"], " (", ["points"], ")"],
+  "5996c967c6c002e3": [
+    "Waiting ",
+    [
+      "hours",
+      "plural",
+      {
+        "one": [["hours"], " hour"],
+        "other": [["hours"], " hours"]
+      }
+    ],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "08fe51021440885d": ["Your rule: more like ", ["rule"], " (", ["points"], ")"],
+  "bd94b1d14aefc173": ["Your rule: less like ", ["rule"], " (", ["points"], ")"],
+  "1cdd0e01aea44aee": [
+    "You acted on ",
+    ["acted"],
+    " of ",
+    ["total"],
+    " like this, ",
+    ["feature"],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "c246004a5d8abe8a": ["Muted by your rule: ", ["rule"]],
+  "bf5181ce71943d7f": "Kunde inte skicka svaret",
   "b2ba395d5f642f3f": "Granskning krävs",
   "dc7b9a7105f8a050": "Inga granskningar",
   "7b3f43b0c3409434": "Godkända",
@@ -15276,7 +15353,14 @@
   "90084d8fffa782d8": "Länkad av dig",
   "d7ed527e069220cf": "Skapad från den här tråden",
   "8f6d43742110dd63": "Länkad av agenten",
-  "a3d03da7c8b9912e": ["länkad", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "länkad",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Hittad i stacken",
   "edd5611a96a67013": "Avfärdad",
   "3d6039f3e56f6448": "Väntar på värdens status",
@@ -15308,10 +15392,24 @@
   "5f029a6440de2840": "Länkade objekt är inte tillgängliga",
   "f4c3f09d10b451b3": "Trådens miljö är inte tillgänglig.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " länkad"], "other": [["count"], " länkade"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " länkad"],
+        "other": [["count"], " länkade"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " öppen"], "other": [["count"], " öppna"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " öppen"],
+        "other": [["count"], " öppna"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Bevakar: agenten vaknar när kontrollerna är klara, någon kommenterar eller grenen får konflikter",
   "15a560968264b0ed": "Öppna",
@@ -15813,19 +15911,6 @@
   "b35256ca61016104": "Lägg till källa",
   "52814dd6f7d0a15c": "Lägg till hubb",
   "27b770d3402abfa2": "Avancerat",
-  "aee243d04ef8145f": "Granskning begärd av dig",
-  "c18fa657d4363223": "Dina pull requests där CI misslyckas",
-  "8fa8241cb8aef7ad": "Ändringar begärda i dina pull requests",
-  "8a20f2ad88bc12b8": "Dina godkända pull requests som är redo att slås samman",
-  "db2a0d73ea4a5d05": "Arbetstavla",
-  "0e2767a00b70abd2": "Objekt under Nu",
-  "3336ecd248c7f69d": "Pull requests i uppmärksamhetspanelen",
-  "9a9405bfe018110c": "Sammanfatta avslutade trådar",
-  "f0892643e625ca4a": "AI-omrankning",
-  "905f83176e9b791b": "Inställningar sparade",
-  "3da271a01159f215": "Glöm alla beslut som uppmärksamhetspanelen har lärt sig av i den här miljön?",
-  "341c9d5a25bb7c19": "Inlärning återställd",
-  "53865f364360023a": "Fil med uppmärksamhetsinställningar",
   "90df6ca51e3ba321": "Hur många objekt Nu visar innan resten fälls ihop under ”mer”. Öppna arbetstavlan högst upp i sidofältet, med dess kortkommando eller från kommandopaletten.",
   "4f9c645f4d7cd641": "Bevakar öppna pull requests i miljöns projektrepon med dess GitHub-inloggning. Kontrolleras med några minuters mellanrum medan T3 Code är öppet.",
   "f1711a1f2eade94e": "När en tråd avslutas utan fråga eller fel skriver textgenereringsmodellen en enradig förfrågan. Sparas per körning, så den skrivs bara en gång.",
@@ -15909,6 +15994,19 @@
       "v": "v"
     }
   ],
+  "b4f35e6d2c71628a": "Granskning begärd av dig",
+  "a9180cdf69dcc4e4": "Dina pull requests där CI misslyckas",
+  "fe07144e50bd77b9": "Ändringar begärda i dina pull requests",
+  "fdb31178da05dd84": "Dina godkända pull requests som är redo att slås samman",
+  "cc7c4ae6b9451795": "Arbetstavla",
+  "c18abb8d498ec554": "Objekt under Nu",
+  "8750e094406068c8": "Pull requests i uppmärksamhetspanelen",
+  "d81f4ec614bfa9d8": "Sammanfatta avslutade trådar",
+  "6087a52e6842ae17": "AI-omrankning",
+  "9bf8242dce82cd22": "Inställningar sparade",
+  "127b9e4e857628a6": "Glöm alla beslut som uppmärksamhetspanelen har lärt sig av i den här miljön?",
+  "7085e6f26d2a89f2": "Inlärning återställd",
+  "52fdc8f581952513": "Fil med uppmärksamhetsinställningar",
   "71b051cc106b540c": [
     [
       "count",
@@ -16014,7 +16112,16 @@
   "e05df18a60c4310e": "Delad policy",
   "1a242d5421628927": "Styr om bakgrundsarbete får köras efter att ett prenumererat intervall har utlösts.",
   "77fdf9a4e5c0285d": "Uppdatera status för fjärrgrenar i bakgrunden.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "sekund", "other": "sekunder" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "sekund",
+        "other": "sekunder"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall för leverantörshälsa",
   "bae66b38e31db722": "Uppdatera leverantörernas tillgänglighet, versioner och autentiseringsstatus. Uppdateringar av modellkatalogen följer leverantörens uppdateringskontroller.",
   "4105164e21ea3baf": "Strömövervakning av värd",
@@ -16255,6 +16362,11 @@
       "v": "v"
     }
   ],
+  "dd7750e7960160c2": "Hur agenter väljer leverantör och modell för trådar de startar. Lämna tomt så väljer de fritt.",
+  "3f1aff6a282dc264": "Återställ agenters modellriktlinjer till standard",
+  "effdbae9116388e2": "Agenters modellriktlinjer",
+  "72ade92ef288d7fb": "Blandat. Ange riktlinjer som ska gälla alla valda mål.",
+  "2b1308250b08bcb9": "Claude för stora byggen. Codex för utredningar.",
   "e2965944edd98775": "Kunde inte installera t3",
   "53d25c6a8148e181": "Kunde inte ta bort t3",
   "c5e4d388ae5d901d": "Kunde inte lägga till t3 i PATH",
@@ -17400,7 +17512,6 @@
   "a2d95d39d3398bda": "Autentiseringsuppgiften avvisades",
   "9eae463720500113": "Lagras på servern.",
   "b6e27ab2537ef874": "Skapa en",
-  "917748a071b9e823": "Arbetstavla: Öppna",
   "6d8e4ebc889bace9": "Lägg till konto",
   "efcff280a5c896b4": "Rensa alla villkor",
   "f9acaf4dcbd2ad74": "Ta bort villkor",
@@ -17419,6 +17530,7 @@
   "2f33fd4ba878579a": "Kö: skicka första köade meddelandet",
   "f86dc7ceaa1160a9": "Kö: redigera senaste köade meddelandet",
   "7becdc6f3255bcdb": "Sidofält: växla",
+  "8d5998ef19f6bc51": "Arbetstavla: Öppna",
   "a18ad75272919742": "Senaste trådar: nästa",
   "ce5ca2a15e248983": "Senaste trådar: föregående",
   "1f7a97cb2d7aeefd": "Navigering: bakåt",
@@ -21019,18 +21131,6 @@
   ],
   "625f25278bc683ba": "Vald miljö (inte tillgänglig)",
   "e69e34d4f44d4136": "Inbyggd",
-  "262456a1ed8fd450": "uppmärksamhet panel inkorg behöver mig nu gräns antal brus",
-  "32486d7e873f96e1": "uppmärksamhet github pull request granskning begärd ci misslyckas sammanslagning källa",
-  "42fc58c0734b1895": "uppmärksamhet förfrågan vad jag behöver sammanfattning textgenerering",
-  "dea7ff3880bc3daf": "uppmärksamhet ordning rangordning modell experimentell inställningar",
-  "00900bae0c837f5a": "Uppmärksamhetsinställningar",
-  "ad1a236e9d8c045f": "uppmärksamhet tysta regler vikter inlärning återställ beslut fil",
-  "bc983a9ae26f3299": "Hur agenter väljer leverantör och modell för trådar de startar. Lämna tomt så väljer de fritt.",
-  "1cdee7a343f9c06c": "Återställ agenters modellriktlinjer till standard",
-  "ac1a222c56a09010": "Agenters modellriktlinjer",
-  "afadcffef8cbfb0c": "Blandat. Ange riktlinjer som ska gälla alla valda mål.",
-  "388f16d6acf21048": "Claude för stora byggen. Codex för utredningar.",
-  "fcbc193c66c594b5": "underagent barn delegera leverantör modell val claude codex orkestrering",
   "cddc988a3dec56bf": "Använder den senaste commiten i basgrenens spårade fjärrgren, även om namnet skiljer sig. Annars används grenen med samma namn på origin. Använder din lokala gren om fjärrgrenen saknas.",
   "16c4d5f3c37666d0": "Återställ nya worktrees startar från fjärr till standard",
   "d013fecdabd3c75f": "Starta nya worktrees från fjärrgrenen som standard",
@@ -21132,6 +21232,7 @@
   "29b296900c01419b": "Ogiltiga webhook-inställningar",
   "8e946af2ec660847": "Sammanslagningsfönstret måste vara hela sekunder från 10 till 3600.",
   "72dba8a6224b38cf": "Körningen misslyckades",
+  "65ecad0da667f33a": "Nådde en användningsgräns",
   "a24cfa941c8517d5": "Dubblett",
   "e41c3578557b5093": "Sammanslagen",
   "f8eddc4f38cb578f": "Filtrerad",
@@ -21226,6 +21327,12 @@
   "39194bef4bf64ce3": "dölj visa sidofält flikar pull requests ärenden användning",
   "097214df6550b5b2": "sortera projekt sidofält manuellt skapade senaste",
   "f1057208d1899124": "snooza förval tider senare i kväll i morgon nästa vecka påminn snooze",
+  "cc27dd2617368be6": "uppmärksamhet panel inkorg behöver mig nu gräns antal brus",
+  "dcd4b606bfdf4d9d": "uppmärksamhet github pull request granskning begärd ci misslyckas sammanslagning källa",
+  "92ee5a48a0a22034": "uppmärksamhet förfrågan vad jag behöver sammanfattning textgenerering",
+  "b211147f903ef113": "uppmärksamhet ordning rangordning modell experimentell inställningar",
+  "f7b3c5d2d19fcaa9": "Uppmärksamhetsinställningar",
+  "cf048ba4f6e1e72a": "uppmärksamhet tysta regler vikter inlärning återställ beslut fil",
   "79cc709a153be9b7": "användning kvot hastighetsbegränsning återställning vakna återhämta fortsätt",
   "97159b8f9c3349a4": "användning kvot hastighetsbegränsning återställning återhämta fortsätt",
   "cac7d70a0cd22347": "dölj fäll ihop pågående bevakning trådar inkorg sidofält hylla",
@@ -21298,6 +21405,7 @@
   "d5a157cc8a5c372f": "bekräftelse skrivbordsapp avsluta direkt håll dubbelklicka tryck två gånger",
   "2446344cc0192553": "genererade trådtitlar versionshantering innehåll standardleverantör",
   "d503b7b5c884e329": "genererade trådtitlar prompt anpassad stil namngivning byt namn generera om",
+  "fef6b460bfb07a0f": "underagent barn delegera leverantör modell val claude codex orkestrering",
   "4a586e2689f2d497": "om sök efter uppdateringar ladda ner installera uppgradera version",
   "44d8a71d6a8af6ff": "versionskanal stabil latest nightly förhandsversion",
   "57e546f4a6e5972e": "Kommandot t3",
@@ -21518,8 +21626,6 @@
   "ed6d7d499e49f776": ", arbetar",
   "e2d530b6975f1016": "Stäng meddelandet om leverantörsuppdatering",
   "3cef7762c22f5fb1": "Stäng tills leverantörsstatusen ändras",
-  "4957105e6dee274b": "{count, plural, one {Visa {count} kapslad tråd} other {Visa {count} kapslade trådar}}",
-  "b92e589c186e2322": "{count, plural, one {Dölj {count} kapslad tråd} other {Dölj {count} kapslade trådar}}",
   "0d3c18666db35887": ["Gruppåtgärder för ", ["name"]],
   "e63f39d2dec63ede": "Lossa grupp",
   "9f574222c0dc9b59": "Fäst grupp",
@@ -21610,30 +21716,9 @@
   "dd46b84dfd8849bd": "Markera som ej klar",
   "5c3e33c17a1c7cf2": "Väck",
   "6c8397d987f7219d": "Sluta tysta",
-  "a1382addbf0250be": "Fråga till dig",
-  "6419087b789d6c33": "Gästmeddelande väntar",
-  "32332f2f1c3e19e5": "Plan redo att granskas",
-  "15fc77648c79ff7a": "Nådde en användningsgräns",
-  "4364e40e7a3081eb": "Klar",
-  "5747c26202075efc": "CI misslyckas",
-  "a29706b827048c6a": "Godkänd, redo att slås samman",
-  "d25661576338fcf0": "Behöver dig",
-  "1e420fb958cd48f9": "Godkänn: {detail}",
-  "b6c8accf9e72f816": "Svara: {detail}",
-  "3b9a88e85777117c": "Granska plan: {detail}",
-  "3e60427dcb9e04e8": "Misslyckades: {detail}",
-  "3b257c56822c4f66": "{label} ({points})",
-  "9a4009a7cdc10813": "Väntar {hours, plural, one {# timme} other {# timmar}} ({points})",
-  "823529ee88c588a7": "{direction, select, more {Din regel: mer som} other {Din regel: mindre som}} {rule} ({points})",
-  "cefeac762f254af3": "Du agerade på {acted} av {total} liknande, {feature} ({points})",
-  "98a6abb22286e4e3": "Tystad av din regel: {rule}",
-  "464a49aad5d86598": "Kunde inte skicka svaret",
-  "dd6bc1dcdf58a80b": "Det gick inte att starta planen",
-  "9520a53b2e5aac8a": "Avfärdad tills det ändras",
-  "611c896dd01578e8": "Uppfattat: färre sådana här",
-  "a57f1ff18ec68592": "Uppfattat: fler sådana här",
-  "8dc538136d39c7c6": "Sparad som en regel i din fil med uppmärksamhetsinställningar.",
-  "1176d29651434110": "Tystade {rule}",
+  "2fdd5ce45936fe75": "Fråga till dig",
+  "82ac10d9f24b6361": "Gästmeddelande väntar",
+  "6d9cc5dc17ec1e4c": "Plan redo att granskas",
   "f8fec76a8dea38d4": "Ej skickat utkast",
   "b0b811c800c8af57": "Lossa tråd",
   "4851fe12e61ec84b": "Stäng aviseringen Väckt",
@@ -22615,6 +22700,7 @@
   "e5f0a740f34abf81": "öppna körning",
   "b64bad46b0393fcc": "läs körningen",
   "8779da9f65deb1b4": "filtrera",
+  "115c69de3202f664": "Open",
   "53aa084ed5fa90bb": "Öppna i tråd",
   "787a617a873f9c88": "Markera som oläst",
   "dfd82410bb9b776e": "Inte viktigt",
@@ -22664,6 +22750,7 @@
   "7ac83c5d3de4625e": [["names"], " och ", ["count"], " till"],
   "2b2b26d531b9208f": [["count"], " parallellt"],
   "fcec2af28d2309e2": [["count"], " körs"],
+  "4efce7791048dd9d": "Inställningar för uppmärksamhet",
   "d705a8ecb8581a52": "Frågar dig",
   "59242bf7656eda70": "Pausad",
   "8abb35a2b7c99f0a": "Steg hittills",
@@ -23681,8 +23768,21 @@
   "a0a40e4f3b7652dd": ["Poster i ", ["label"]],
   "6bfbb7478e35f0f6": "ordlistan",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Det gick inte att infoga färdighetens instruktioner. Välj en fullständig, läsbar lokal färdighetsfil.",
   "c626556267b04869": "Dikteringen skickades inte. Spara nycklarna säkert eller ta bort dem från det ursprungliga utkastet och skicka igen.",
@@ -23706,11 +23806,21 @@
     " i inställningarna för versionshantering."
   ],
   "a21254b9f28477f8": [["label"], "-konto för ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Standard (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Standard (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Standard",
   "9074ac3bf0bf490a": [
     "Den här inloggningen är inte längre inloggad, så ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " använder standardkontot."
   ],
   "4e1b110c75783939": "Ta bort åsidosättning",

@@ -1,6 +1,7 @@
 import * as DateTime from "effect/DateTime";
 
 import type {
+  ArrangeThreadInput,
   PinThreadInput,
   ReorderActiveThreadInput,
   ReorderPinnedThreadInput,
@@ -103,6 +104,14 @@ export const reorderPin =
 export const reorderActive =
   (input: Pick<ReorderActiveThreadInput, "orderKey">): ThreadShellUpdate =>
   (thread, now) => ({ ...thread, activeOrderKey: input.orderKey, activeOrderAt: now });
+
+export const arrange =
+  (input: Pick<ArrangeThreadInput, "parentThreadId" | "orderKey">): ThreadShellUpdate =>
+  (thread) => ({
+    ...thread,
+    arrangedParentThreadId: input.parentThreadId,
+    arrangedOrderKey: input.parentThreadId === null ? null : (input.orderKey ?? null),
+  });
 
 // Shown at once, so a composer that releases its accepted pick keeps showing it.
 export const setModelSelection =

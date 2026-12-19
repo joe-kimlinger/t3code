@@ -7461,6 +7461,7 @@
   "6e63446be265174c": "Otwórz zgłoszenia",
   "c239ef746faef305": "Użyj T3 Code w innej aplikacji (MCP)",
   "c4a57796810f295b": "Otwórz przepływy pracy",
+  "4a51158fe6e2f71e": "Open working board",
   "cb786d50180baabf": "Otwórz użycie",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
   "b67bb846c01caafa": "Przejdź do poprzedniego obszaru workspace",
@@ -9301,7 +9302,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesty", "mr": "merge requesty", "other": "pull requesty" }
+            {
+              "cr": "change requesty",
+              "mr": "merge requesty",
+              "other": "pull requesty"
+            }
           ]
         ],
         "many": [
@@ -9310,7 +9315,11 @@
           [
             "term",
             "select",
-            { "cr": "change requestów", "mr": "merge requestów", "other": "pull requestów" }
+            {
+              "cr": "change requestów",
+              "mr": "merge requestów",
+              "other": "pull requestów"
+            }
           ]
         ],
         "one": [
@@ -9319,7 +9328,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -9328,7 +9341,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesta", "mr": "merge requesta", "other": "pull requesta" }
+            {
+              "cr": "change requesta",
+              "mr": "merge requesta",
+              "other": "pull requesta"
+            }
           ]
         ]
       }
@@ -9586,6 +9603,8 @@
   "f3d6329e49155a25": "Cofnij dokończenie wątku",
   "62430a10261a50af": "Dokończ wątek",
   "b4ed06cfd051c3f4": "Wybudź wątek",
+  "6529cebfac968b43": "Move under…",
+  "7d7ac887e18608c0": "Move to top level",
   "05c1a270adf3cba8": "Uśpij",
   "c15e52da0ef2e91b": "Przenieś do grupy…",
   "acddde18cffaf642": "Przenieś do grupy",
@@ -9895,6 +9914,7 @@
   "540d71acaee1e158": "T3 Code nie mógł otworzyć nowego wątku.",
   "6e01e12de3f3f856": "Ten komputer nie może rozpoczynać wątków bez projektu.",
   "2154e532c4f5d9e7": "Rozpoczynanie triażu…",
+  "726c1ca1320813bf": "Failed to move thread",
   "73a5d7d37a9886ae": "Działania na wątkach niedostępne",
   "26510fdbb3f18bcb": "Ten wątek nie został jeszcze wczytany.",
   "bc7f37aa902e403d": "Nie można archiwizować, gdy dostawca jest aktywny.",
@@ -9938,6 +9958,21 @@
     "."
   ],
   "94a54b6af4ff09a7": "Nie udało się cofnąć dokończenia",
+  "4de48f9fbfc079d9": [
+    "Settle ",
+    [
+      "count",
+      "plural",
+      {
+        "one": ["its ", ["count"], " nested thread"],
+        "other": ["its ", ["count"], " nested threads"]
+      }
+    ],
+    " too?"
+  ],
+  "fd1eff10dc523b1a": "Settle all",
+  "981fc1b6dd95178e": "Only this thread",
+  "574bc9be384ecac0": "Failed to settle nested threads",
   "d87195520fdeccd9": "Usunąć wątek \\\"ten wątek\\\"?",
   "73ea724d46b688d0": "Pasek boczny pokazany",
   "1ed74c01ee24f8c4": "Pasek boczny ukryty",
@@ -10225,6 +10260,7 @@
   "516ba3b741c07f77": "Nieprawidłowe dane wejściowe uruchomienia terminala",
   "49413c094f376c9d": "To środowisko nie mogło zgłosić użycia.",
   "78a3c5c5e2ef4710": "To połączenie nie może zmieniać wątków ani projektów.",
+  "0788bfe2acc60be3": "Working board breadcrumb",
   "6299380f954608f7": "Nie udało się dotrzeć do tego środowiska. Spróbuj ponownie.",
   "697606d455431465": "Ten link logowania jest niekompletny",
   "f3232d0fa98c4014": "Zamknij tę stronę i rozpocznij logowanie ponownie ze swojego agenta.",
@@ -10626,17 +10662,11 @@
   "a1959ad320a84f28": "Polecenia",
   "3625049ca3119da9": "Umiejętności",
   "8f8e68974908693e": "Aplikacja",
-  "1d6a28301430f480": "Umiejętność aplikacji",
   "5dbdd54325665f31": "Repo",
-  "03932b8b4db32023": "Umiejętność repo",
   "0e40afc9b250553b": "Projekt",
-  "e77138751ebb3336": "Umiejętność projektu",
   "fafab0bfb3ad9d97": "Osobiste",
-  "d97769037cd3f5c1": "Umiejętność osobista",
   "73c7d011dc4a1460": "System",
-  "aa1023c0da042671": "Umiejętność systemowa",
   "6f176bfd1cc995af": "Dostawca",
-  "a0723eefb9a880c7": "Umiejętność dostawcy",
   "cd358c393d027b01": "Nie znaleziono umiejętności. Wpisz /, aby przeglądać polecenia dostawcy.",
   "9b58ae686ab3c847": "Brak pasujących plików lub folderów.",
   "c073826b4a985c97": "Brak pasującego polecenia.",
@@ -11409,6 +11439,42 @@
   "d636ea8968d17cf4": "Edytuj wiadomość w kolejce",
   "2dc9aa6d357cd5bd": "Usuń wiadomość z kolejki",
   "c40dd083ef2241c1": "Pokaż mniej",
+  "915a467fb8233424": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " more needs you"],
+        "other": [["count"], " more need you"]
+      }
+    ]
+  ],
+  "cf1217c108d975ed": ["Later (", ["count"], ")"],
+  "8e5381cbe95c01df": [["needing"], " of ", ["total"], " subthreads need you"],
+  "d10127a75ccbe1f4": "Hide subthreads",
+  "1d3cbe4a7b3614ce": "Show subthreads",
+  "5c4c41badc21dadc": "Reply to the agent",
+  "26c904d84f74f65f": "Reply to the agent…",
+  "f61468b177b2655c": "Send reply",
+  "fb14da9f2e8ac1d3": "Why this is shown",
+  "e4e071829618784c": ["Score ", ["score"]],
+  "a7a134dc8f88fe27": "Type an answer",
+  "0c74d1bfbb308dbd": "Answer",
+  "e72fde0355deef79": "Send answer",
+  "f2d7d13cbd6dcf3e": "Hand to agent",
+  "3d7bbc303ccd2dd1": "More actions",
+  "606e79ebce038de7": ["Everything from ", ["value"]],
+  "49c511fd23f4e587": ["Everything in ", ["value"]],
+  "fe3d3c6887a6d752": ["Everything in project ", ["value"]],
+  "74e1fc04510e2ab5": ["All like this: ", ["value"]],
+  "17c5a7ea2edceb15": ["on ", ["pullRequests"]],
+  "88fa54665258efe8": "waiting on subthread",
+  "c63e0724ea81fa5f": ["until ", ["time"]],
+  "3de5b3ebd8b5ebde": "Working board",
+  "caaafbdfb548b39c": "Attention settings",
+  "ad5d0ff0c5b4309a": "Nothing needs you right now.",
+  "d19e0dda0828003c": "Now",
+  "622a159ad0eabdcb": "Running",
   "a65ef296dab81f1b": [
     [
       "count",
@@ -12755,6 +12821,12 @@
   "5fe5dba1cc9d4f85": "Odpowiedź zmieniła się podczas przygotowywania załączników. Przejrzyj ją i wyślij ponownie.",
   "04cc8c241c47c990": "Poczekaj, aż załączniki się prześlą, albo usuń nieudane przesyłania.",
   "cf08e690c050c0af": "Nie udało się przesłać odpowiedzi użytkownika.",
+  "7813512e8197fd6c": "Could not start the plan",
+  "233dcfee06c45d4e": "Dismissed until it changes",
+  "2c9b3d7aac774d46": "Got it: fewer items like this",
+  "31e168198af88025": "Got it: more items like this",
+  "a79dd827d481d5ee": "Saved as a rule in your attention preferences file.",
+  "6e32be61291ce767": "Muted {rule}",
   "23461ee9ffbb6b52": "Nie udało się zamknąć pytania.",
   "d048d81935bf7670": "Twój wpisany tekst został odstawiony na bok",
   "ef734a83cd2b189e": "Wróci do kompozytora po udzieleniu odpowiedzi na pytanie.",
@@ -12821,6 +12893,7 @@
   "6f1c7414253a4eeb": "Cofanie dokończenia...",
   "728c07da35340d07": "Cofnij dokończenie",
   "a94e98bb5f6ae323": "Wybudzono z uśpienia",
+  "153dca26049e2574": "Finished",
   "cbf009f1ebed77fd": "Ten dostawca nie obsługuje przywracania historii rozmowy. Zamiast tego rozpocznij nowy wątek.",
   "9f12d507f01db6a8": ["Połącz ponownie ", ["environment"], " przed przywracaniem checkpointów."],
   "994ab7ae7bbd56f2": "Przerwij bieżącą turę przed przywracaniem checkpointów.",
@@ -14792,7 +14865,17 @@
   "ec4bf0bce12d6b9c": "Podlinkowywanie...",
   "3e42814d5a07cf27": "Podlinkuj",
   "2fa87a620c5db1e0": "Podlinkuj pull requesta",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " chce scalić do ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " chce scalić do ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Nie udało się zapisać dostępu opiekuna",
   "0132728080519974": [
     "Nie udało się skopiować linku do ",
@@ -15782,6 +15865,42 @@
   "2d1a5f9429b12bf0": "Ukryj wersje robocze",
   "76182af1ca82e194": "Zatwierdzone",
   "b2278352631abb42": "Zażądano zmian",
+  "9736d4fc14e5243d": "CI failing",
+  "74264ddb00031fd7": "Approved, ready to merge",
+  "a55fefbd12939c76": ["Approve: ", ["detail"]],
+  "5165501830721d2e": ["Answer: ", ["detail"]],
+  "214e697f10fd1e4e": ["Review plan: ", ["detail"]],
+  "6c5663be79d34887": ["Failed: ", ["detail"]],
+  "1a131e3c78944439": [["label"], " (", ["points"], ")"],
+  "5996c967c6c002e3": [
+    "Waiting ",
+    [
+      "hours",
+      "plural",
+      {
+        "one": [["hours"], " hour"],
+        "other": [["hours"], " hours"]
+      }
+    ],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "08fe51021440885d": ["Your rule: more like ", ["rule"], " (", ["points"], ")"],
+  "bd94b1d14aefc173": ["Your rule: less like ", ["rule"], " (", ["points"], ")"],
+  "1cdd0e01aea44aee": [
+    "You acted on ",
+    ["acted"],
+    " of ",
+    ["total"],
+    " like this, ",
+    ["feature"],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "c246004a5d8abe8a": ["Muted by your rule: ", ["rule"]],
+  "bf5181ce71943d7f": "Could not send the reply",
   "b2ba395d5f642f3f": "Wymagany przegląd",
   "dc7b9a7105f8a050": "Brak przeglądów",
   "7b3f43b0c3409434": "Przechodzą",
@@ -16645,7 +16764,14 @@
   "90084d8fffa782d8": "Powiązane przez Ciebie",
   "d7ed527e069220cf": "Utworzone z tego wątku",
   "8f6d43742110dd63": "Powiązane przez agenta",
-  "a3d03da7c8b9912e": ["powiązano", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "powiązano",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Znalezione w stacku",
   "edd5611a96a67013": "Odrzucone",
   "3d6039f3e56f6448": "Oczekiwanie na stan hosta",
@@ -17313,6 +17439,27 @@
       "v": "v"
     }
   ],
+  "b4f35e6d2c71628a": "Review requested from you",
+  "a9180cdf69dcc4e4": "Your pull requests with failing CI",
+  "fe07144e50bd77b9": "Changes requested on your pull requests",
+  "fdb31178da05dd84": "Your pull requests approved and ready to merge",
+  "cc7c4ae6b9451795": "Working board",
+  "c18abb8d498ec554": "Items in Now",
+  "8750e094406068c8": "Pull requests in the attention panel",
+  "d81f4ec614bfa9d8": "Summarize finished threads",
+  "6087a52e6842ae17": "AI re-ranking",
+  "9bf8242dce82cd22": "Preferences saved",
+  "127b9e4e857628a6": "Forget every decision the attention panel learned from on this environment?",
+  "7085e6f26d2a89f2": "Learning reset",
+  "52fdc8f581952513": "Attention preferences file",
+  "90df6ca51e3ba321": "How many items Now shows before the rest fold under \"more\". Open the Working board from the top of the sidebar, its shortcut or the command palette.",
+  "4f9c645f4d7cd641": "Watch open pull requests on this environment's project repositories, using its GitHub sign-in. Checked every few minutes while T3 Code is open.",
+  "f1711a1f2eade94e": "When a thread finishes without a question or error, write its one-line ask with the text generation model. Saved per run, so each is written once.",
+  "554e90afd1798389": "Experimental. Reorders Now with the text generation model, reading your preferences file and recent decisions. Each new set of items costs one request.",
+  "b5a6333acd9adaf9": "Rules, mutes and weights in a file on this environment. Edits here or in any editor apply at once. \"Not important\" and \"More like this\" add lines.",
+  "9230c2f18cec12a6": "Save preferences",
+  "e58ace32da3bf425": "Discard changes",
+  "b78070058154b7c3": "Reset learning",
   "71b051cc106b540c": [
     [
       "count",
@@ -17424,7 +17571,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -17696,6 +17848,11 @@
       "v": "v"
     }
   ],
+  "dd7750e7960160c2": "How agents pick a provider and model for threads they start. Leave empty to let them choose freely.",
+  "3f1aff6a282dc264": "Reset agent model guidance to default",
+  "effdbae9116388e2": "Agent model guidance",
+  "72ade92ef288d7fb": "Mixed. Enter guidance to apply to all selected targets.",
+  "2b1308250b08bcb9": "Claude for large builds. Codex for investigations.",
   "e2965944edd98775": "Nie udało się zainstalować t3",
   "53d25c6a8148e181": "Nie udało się usunąć t3",
   "c5e4d388ae5d901d": "Nie udało się dodać t3 do PATH",
@@ -17918,6 +18075,12 @@
     ". Zatwierdź tylko wtedy, gdy urządzenie przed Tobą pokazuje ten kod."
   ],
   "7c5eb60743d53f71": "Odrzuć",
+  "9fc15a560a8db149": "Accept plan",
+  "53aa084ed5fa90bb": "Open in thread",
+  "787a617a873f9c88": "Mark unread",
+  "dfd82410bb9b776e": "Not important",
+  "90820697fd4d81ef": "More like this",
+  "37f2d4fa6c2d16fa": "Mute",
   "4fc92c62a4361578": [
     "Zaufane od",
     " ",
@@ -18920,6 +19083,7 @@
   "2f33fd4ba878579a": "Kolejka: Wyślij pierwszą wiadomość w kolejce",
   "f86dc7ceaa1160a9": "Kolejka: Edytuj ostatnią wiadomość w kolejce",
   "7becdc6f3255bcdb": "Panel boczny: Przełącz",
+  "8d5998ef19f6bc51": "Working board: Open",
   "a18ad75272919742": "Ostatnie wątki: Następny",
   "ce5ca2a15e248983": "Ostatnie wątki: Poprzedni",
   "1f7a97cb2d7aeefd": "Nawigacja: Wstecz",
@@ -22725,6 +22889,7 @@
   "29b296900c01419b": "Nieprawidłowe ustawienia webhooka",
   "8e946af2ec660847": "Okno scalania musi być pełnymi sekundami od 10 do 3600.",
   "72dba8a6224b38cf": "Uruchomienie nie powiodło się",
+  "65ecad0da667f33a": "Hit a usage limit",
   "a24cfa941c8517d5": "Duplikat",
   "e41c3578557b5093": "Scalona",
   "f8eddc4f38cb578f": "Odfiltrowane",
@@ -22819,6 +22984,12 @@
   "39194bef4bf64ce3": "ukryj pokaż pasek boczny karty pull requesty zgłoszenia użycie",
   "097214df6550b5b2": "sortuj projekty panel boczny ręcznie utworzone ostatnie",
   "f1057208d1899124": "uśpij gotowe ustawienia czasy później dziś wieczorem jutro w przyszłym tygodniu przypomnij",
+  "cc27dd2617368be6": "attention panel inbox needs me now limit count noise",
+  "dcd4b606bfdf4d9d": "attention github pull request review requested ci failing merge source",
+  "92ee5a48a0a22034": "attention ask what I need summary text generation",
+  "b211147f903ef113": "attention order rank model experimental preferences",
+  "f7b3c5d2d19fcaa9": "Attention preferences",
+  "cf048ba4f6e1e72a": "attention mute rules weights learning reset decisions file",
   "79cc709a153be9b7": "użycie limit limit zapytań reset obudź odzyskaj kontynuuj",
   "97159b8f9c3349a4": "użycie limit limit zapytań reset odzyskaj kontynuuj",
   "cac7d70a0cd22347": "ukryj zwiń uruchomione monitorowane wątki skrzynka panel boczny półka",
@@ -22891,6 +23062,7 @@
   "d5a157cc8a5c372f": "potwierdzenie aplikacja desktopowa wyjście bezpośrednie przytrzymaj podwójne kliknięcie naciśnij dwukrotnie",
   "2446344cc0192553": "generowane tytuły wątków kontrola wersji treść domyślny dostawca",
   "d503b7b5c884e329": "generowane tytuły wątków prompt własny styl nazewnictwo zmień nazwę wygeneruj ponownie",
+  "fef6b460bfb07a0f": "subagent child delegate provider model choice claude codex orchestration",
   "4a586e2689f2d497": "o programie sprawdź aktualizacje pobierz zainstaluj uaktualnij wydanie",
   "44d8a71d6a8af6ff": "kanał wydań stable najnowszy nightly przedpremierowy",
   "57e546f4a6e5972e": "komenda t3",
@@ -23271,12 +23443,18 @@
   "8e800a9dfe7f9487": "Dokończ",
   "dd46b84dfd8849bd": "Cofnij dokończenie",
   "5c3e33c17a1c7cf2": "Obudź",
+  "6c8397d987f7219d": "Unmute",
+  "2fdd5ce45936fe75": "Question for you",
+  "82ac10d9f24b6361": "Guest message waiting",
+  "6d9cc5dc17ec1e4c": "Plan ready for review",
   "f8fec76a8dea38d4": "Niewysłany szkic",
   "b0b811c800c8af57": "Odepnij wątek",
   "4851fe12e61ec84b": "Ukryj powiadomienie o obudzeniu",
   "4fca00950ff1db87": "Ponowne generowanie tytułu",
   "467c8192b9726ba6": "Cofnij dokończenie wątku",
   "9e8470dfcf1004d6": "Dokończ wątek",
+  "992450f124c1d482": "Dismiss until it changes",
+  "387e7b9dc090d6b6": "Why this is shown",
   "a50ebf873ed7e8af": [
     [
       "count",
@@ -24397,6 +24575,7 @@
   "7ac83c5d3de4625e": [["names"], " i jeszcze ", ["count"]],
   "2b2b26d531b9208f": [["count"], " równolegle"],
   "fcec2af28d2309e2": [["count"], " działa"],
+  "4efce7791048dd9d": "Attention settings",
   "d705a8ecb8581a52": "Pyta Cię",
   "59242bf7656eda70": "Wstrzymane",
   "8abb35a2b7c99f0a": "Kroki do tej pory",
@@ -25449,8 +25628,21 @@
   "a0a40e4f3b7652dd": [["label"], ": wpisy"],
   "6bfbb7478e35f0f6": "słownik",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" przez ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " przez ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
   "c626556267b04869": "Nie wysłano podyktowanej wiadomości. Zabezpiecz lub usuń klucze w pierwotnej wersji roboczej i wyślij ponownie.",
@@ -25474,11 +25666,21 @@
     " w ustawieniach Kontroli wersji."
   ],
   "a21254b9f28477f8": ["Konto ", ["label"], " dla ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Domyślne (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Domyślne (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Domyślne",
   "9074ac3bf0bf490a": [
     "Ten login nie jest już zalogowany, więc ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " używa konta domyślnego."
   ],
   "4e1b110c75783939": "Usuń nadpisanie",

@@ -6554,7 +6554,6 @@
   "075797c48575b7e8": "Mostrar el código fuente markdown",
   "20df453ecfaeffbd": "Mostrar el markdown renderizado",
   "6175dd43131634a3": "Usar plantilla",
-  "e699709067a39f26": "Abrir tablero de trabajo",
   "9e144716c09c86f4": "¿Cerrar el navegador mientras el agente lo está usando?",
   "fe287dad64a03677": "El agente está controlando este navegador. Cerrarlo puede interrumpir la acción actual del navegador.",
   "e6a04e5b5ea8e710": [
@@ -6725,6 +6724,7 @@
   "6e63446be265174c": "Abrir issues",
   "c239ef746faef305": "Usar T3 Code en otra app (MCP)",
   "c4a57796810f295b": "Abrir flujos de trabajo",
+  "4a51158fe6e2f71e": "Abrir tablero de trabajo",
   "cb786d50180baabf": "Abrir uso",
   "43bf8f748f083289": "Enfocar la siguiente área de trabajo",
   "b67bb846c01caafa": "Enfocar el área de trabajo anterior",
@@ -7881,7 +7881,6 @@
   "0f653542ff9c0cae": [["action"], " para ", ["serverLabel"]],
   "f8725d62bc72896d": "Cambia de canal en Acerca de → Canal de actualizaciones",
   "048a22fa4de22f96": "Actualiza la app de escritorio en esa máquina para actualizar este servidor.",
-  "81e970ec32df90c6": "No se pudo mover el hilo",
   "8df5e79b235d946a": ["Regenerando… (", ["count"], ")"],
   "d5c00487eb087c4c": ["Regenerar títulos (", ["count"], ")"],
   "b94750dcbef2bb4d": ["Desfijar (", ["count"], ")"],
@@ -8405,7 +8404,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitud de cambios", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "solicitud de cambios",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8414,7 +8417,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitudes de cambios", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "solicitudes de cambios",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -8646,8 +8653,6 @@
   "7c785ec68fc205f5": "Guardando…",
   "374caa799474ba78": "Guardar cambios",
   "e075244ca816ebf6": "Guardar acción",
-  "f582d51a4ccb26e9": "Mover debajo de…",
-  "8e69fce49bda3269": "Mover al nivel superior",
   "8775bd380b7c0af6": ["Dar a ", ["appName"], " acceso a ", ["owner"]],
   "2705d52ee06ccf36": [
     "No está instalada allí, así que las solicitudes a GitHub para ",
@@ -8666,6 +8671,8 @@
   "f3d6329e49155a25": "Quitar hilo de resueltos",
   "62430a10261a50af": "Resolver hilo",
   "b4ed06cfd051c3f4": "Reactivar hilo",
+  "6529cebfac968b43": "Mover debajo de…",
+  "7d7ac887e18608c0": "Mover al nivel superior",
   "05c1a270adf3cba8": "Posponer",
   "c15e52da0ef2e91b": "Mover a un grupo…",
   "acddde18cffaf642": "Mover a un grupo",
@@ -8936,6 +8943,7 @@
   "540d71acaee1e158": "T3 Code no pudo abrir un hilo nuevo.",
   "6e01e12de3f3f856": "Esta máquina no puede iniciar hilos sin un proyecto.",
   "2154e532c4f5d9e7": "Iniciando el análisis…",
+  "726c1ca1320813bf": "No se pudo mover el hilo",
   "73a5d7d37a9886ae": "Acciones del hilo no disponibles",
   "26510fdbb3f18bcb": "Este hilo aún no se ha cargado.",
   "bc7f37aa902e403d": "No se puede archivar mientras el proveedor está activo.",
@@ -8979,6 +8987,21 @@
     "."
   ],
   "94a54b6af4ff09a7": "No se pudo deshacer la resolución",
+  "4de48f9fbfc079d9": [
+    "Settle ",
+    [
+      "count",
+      "plural",
+      {
+        "one": ["its ", ["count"], " nested thread"],
+        "other": ["its ", ["count"], " nested threads"]
+      }
+    ],
+    " too?"
+  ],
+  "fd1eff10dc523b1a": "Settle all",
+  "981fc1b6dd95178e": "Only this thread",
+  "574bc9be384ecac0": "Failed to settle nested threads",
   "d87195520fdeccd9": "¿Eliminar el hilo \"este hilo\"?",
   "73ea724d46b688d0": "Barra lateral visible",
   "1ed74c01ee24f8c4": "Barra lateral oculta",
@@ -9169,31 +9192,6 @@
   ],
   "5ac1024352ce36a5": "Contenido de los ajustes",
   "dc06ede61ff5d1cc": "Restaurar los valores predeterminados del dispositivo",
-  "3eec11160669689b": "Ruta del tablero de trabajo",
-  "e197c4963bacc746": "{count} en curso",
-  "cbf3ba7004b48ffb": "Ajustes de atención",
-  "efb528965900d731": "{count, plural, one {# más te necesita} other {# más te necesitan}}",
-  "0493931c6cc4bcd0": "Más tarde ({count})",
-  "110af48bc40f402d": "{needing} de {total} subhilos te necesitan",
-  "9c633a5a9808eeb7": "Ocultar subhilos",
-  "9f0709f356e5df7d": "Mostrar subhilos",
-  "64f4d42fb46f3d98": "Responder al agente",
-  "0d9b4d17fe15c08c": "Responder al agente…",
-  "90bf1723da8ca816": "Enviar respuesta",
-  "2304731b9177939c": "Por qué se muestra",
-  "1e2eaa5ef1c60ed2": "Puntuación {score}",
-  "070babcc726100d9": "Escribe una respuesta",
-  "29ea79cb3aeabe1a": "Respuesta",
-  "9beaa5d421a2c411": "Enviar respuesta",
-  "7183aaf509c0c188": "Pasar al agente",
-  "d54cd153f6e13f09": "Más acciones",
-  "e7d539b61935864d": "Todo de {value}",
-  "2ca39e3fa7639864": "Todo en {value}",
-  "ef1f7dcbde903c79": "Todo en el proyecto {value}",
-  "b7e12fd82ee85ba7": "Todo lo similar: {value}",
-  "c81d070f088f087e": "en {pullRequests}",
-  "bb33832cc7578819": "esperando un subhilo",
-  "f5b9176757d377e5": "hasta {time}",
   "3de5b3ebd8b5ebde": "Tablero de trabajo",
   "caaafbdfb548b39c": "Ajustes de atención",
   "ad5d0ff0c5b4309a": "Ahora mismo nada te necesita.",
@@ -9281,6 +9279,7 @@
   "516ba3b741c07f77": "Datos de inicio de terminal no válidos",
   "49413c094f376c9d": "Este entorno no pudo informar del uso.",
   "78a3c5c5e2ef4710": "Esta conexión no puede cambiar hilos ni proyectos.",
+  "0788bfe2acc60be3": "Ruta del tablero de trabajo",
   "6299380f954608f7": "No se pudo acceder a este entorno. Vuelve a intentarlo.",
   "697606d455431465": "Este enlace de inicio de sesión está incompleto",
   "f3232d0fa98c4014": "Cierra esta página y vuelve a iniciar sesión desde tu agente.",
@@ -9676,17 +9675,11 @@
   "a1959ad320a84f28": "Comandos",
   "3625049ca3119da9": "Skills",
   "8f8e68974908693e": "App",
-  "1d6a28301430f480": "Skill de la app",
   "5dbdd54325665f31": "Repo",
-  "03932b8b4db32023": "Skill del repositorio",
   "0e40afc9b250553b": "Proyecto",
-  "e77138751ebb3336": "Skill del proyecto",
   "fafab0bfb3ad9d97": "Personal",
-  "d97769037cd3f5c1": "Skill personal",
   "73c7d011dc4a1460": "Sistema",
-  "aa1023c0da042671": "Skill del sistema",
   "6f176bfd1cc995af": "Proveedor",
-  "a0723eefb9a880c7": "Skill del proveedor",
   "cd358c393d027b01": "No se encontraron skills. Prueba con / para explorar los comandos del proveedor.",
   "9b58ae686ab3c847": "No hay archivos ni carpetas que coincidan.",
   "c073826b4a985c97": "Ningún comando coincide.",
@@ -10431,6 +10424,37 @@
   "d636ea8968d17cf4": "Editar mensaje en cola",
   "2dc9aa6d357cd5bd": "Quitar mensaje en cola",
   "c40dd083ef2241c1": "Mostrar menos",
+  "915a467fb8233424": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " more needs you"],
+        "other": [["count"], " more need you"]
+      }
+    ]
+  ],
+  "cf1217c108d975ed": ["Later (", ["count"], ")"],
+  "8e5381cbe95c01df": [["needing"], " of ", ["total"], " subthreads need you"],
+  "d10127a75ccbe1f4": "Ocultar subhilos",
+  "1d3cbe4a7b3614ce": "Mostrar subhilos",
+  "5c4c41badc21dadc": "Responder al agente",
+  "26c904d84f74f65f": "Responder al agente…",
+  "f61468b177b2655c": "Enviar respuesta",
+  "fb14da9f2e8ac1d3": "Por qué se muestra",
+  "e4e071829618784c": ["Score ", ["score"]],
+  "a7a134dc8f88fe27": "Escribe una respuesta",
+  "0c74d1bfbb308dbd": "Respuesta",
+  "e72fde0355deef79": "Enviar respuesta",
+  "f2d7d13cbd6dcf3e": "Pasar al agente",
+  "3d7bbc303ccd2dd1": "Más acciones",
+  "606e79ebce038de7": ["Everything from ", ["value"]],
+  "49c511fd23f4e587": ["Everything in ", ["value"]],
+  "fe3d3c6887a6d752": ["Everything in project ", ["value"]],
+  "74e1fc04510e2ab5": ["All like this: ", ["value"]],
+  "17c5a7ea2edceb15": ["on ", ["pullRequests"]],
+  "88fa54665258efe8": "esperando un subhilo",
+  "c63e0724ea81fa5f": ["until ", ["time"]],
   "a65ef296dab81f1b": [
     [
       "count",
@@ -11707,6 +11731,12 @@
   "5fe5dba1cc9d4f85": "La respuesta cambió mientras se preparaban los adjuntos. Revísala y vuelve a enviarla.",
   "04cc8c241c47c990": "Espera a que terminen de subirse los adjuntos o quita las subidas fallidas.",
   "cf08e690c050c0af": "No se pudo enviar la respuesta del usuario.",
+  "7813512e8197fd6c": "No se pudo iniciar el plan",
+  "233dcfee06c45d4e": "Descartado hasta que cambie",
+  "2c9b3d7aac774d46": "Entendido: menos elementos como este",
+  "31e168198af88025": "Entendido: más elementos como este",
+  "a79dd827d481d5ee": "Guardado como regla en tu archivo de preferencias de atención.",
+  "6e32be61291ce767": "Silenciado: {rule}",
   "23461ee9ffbb6b52": "No se pudo descartar la pregunta.",
   "d048d81935bf7670": "Se apartó el texto que escribiste",
   "ef734a83cd2b189e": "Volverá al cuadro de mensaje cuando se responda a la pregunta.",
@@ -11773,6 +11803,7 @@
   "6f1c7414253a4eeb": "Quitando de resueltos...",
   "728c07da35340d07": "Quitar de resueltos",
   "a94e98bb5f6ae323": "Reactivado tras posponer",
+  "153dca26049e2574": "Terminado",
   "cbf009f1ebed77fd": "Este proveedor no permite revertir el historial de conversación. Inicia un hilo nuevo.",
   "9f12d507f01db6a8": [
     "Vuelve a conectar ",
@@ -13682,7 +13713,17 @@
   "ec4bf0bce12d6b9c": "Vinculando...",
   "3e42814d5a07cf27": "Vincular",
   "2fa87a620c5db1e0": "Vincular pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " quiere fusionar en ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " quiere fusionar en ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "No se pudo guardar el acceso de los mantenedores",
   "0132728080519974": [
     "No se pudo copiar el enlace de la ",
@@ -14604,6 +14645,42 @@
   "2d1a5f9429b12bf0": "Ocultar borradores",
   "76182af1ca82e194": "Aprobada",
   "b2278352631abb42": "Cambios solicitados",
+  "9736d4fc14e5243d": "CI fallando",
+  "74264ddb00031fd7": "Aprobado, listo para fusionar",
+  "a55fefbd12939c76": ["Approve: ", ["detail"]],
+  "5165501830721d2e": ["Answer: ", ["detail"]],
+  "214e697f10fd1e4e": ["Review plan: ", ["detail"]],
+  "6c5663be79d34887": ["Failed: ", ["detail"]],
+  "1a131e3c78944439": [["label"], " (", ["points"], ")"],
+  "5996c967c6c002e3": [
+    "Waiting ",
+    [
+      "hours",
+      "plural",
+      {
+        "one": [["hours"], " hour"],
+        "other": [["hours"], " hours"]
+      }
+    ],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "08fe51021440885d": ["Your rule: more like ", ["rule"], " (", ["points"], ")"],
+  "bd94b1d14aefc173": ["Your rule: less like ", ["rule"], " (", ["points"], ")"],
+  "1cdd0e01aea44aee": [
+    "You acted on ",
+    ["acted"],
+    " of ",
+    ["total"],
+    " like this, ",
+    ["feature"],
+    " (",
+    ["points"],
+    ")"
+  ],
+  "c246004a5d8abe8a": ["Muted by your rule: ", ["rule"]],
+  "bf5181ce71943d7f": "No se pudo enviar la respuesta",
   "b2ba395d5f642f3f": "Revisión necesaria",
   "dc7b9a7105f8a050": "Sin revisiones",
   "7b3f43b0c3409434": "Superadas",
@@ -15339,7 +15416,14 @@
   "90084d8fffa782d8": "Vinculada por ti",
   "d7ed527e069220cf": "Creada desde este hilo",
   "8f6d43742110dd63": "Vinculada por el agente",
-  "a3d03da7c8b9912e": ["vinculada", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "vinculada",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Encontrada en la pila",
   "edd5611a96a67013": "Descartada",
   "3d6039f3e56f6448": "Esperando el estado del host",
@@ -15372,10 +15456,24 @@
   "5f029a6440de2840": "Elementos vinculados no disponibles",
   "f4c3f09d10b451b3": "El entorno del hilo no está disponible.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " vinculada"], "other": [["count"], " vinculadas"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vinculada"],
+        "other": [["count"], " vinculadas"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " abierta"], "other": [["count"], " abiertas"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " abierta"],
+        "other": [["count"], " abiertas"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Siguiendo: el agente se activa cuando terminan las comprobaciones, alguien comenta o la rama tiene conflictos",
   "15a560968264b0ed": "Abrir",
@@ -15888,19 +15986,6 @@
   "b35256ca61016104": "Añadir origen",
   "52814dd6f7d0a15c": "Añadir hub",
   "27b770d3402abfa2": "Avanzado",
-  "aee243d04ef8145f": "Se te pidió una revisión",
-  "c18fa657d4363223": "Tus pull requests con CI fallando",
-  "8fa8241cb8aef7ad": "Cambios solicitados en tus pull requests",
-  "8a20f2ad88bc12b8": "Tus pull requests aprobados y listos para fusionar",
-  "db2a0d73ea4a5d05": "Tablero de trabajo",
-  "0e2767a00b70abd2": "Elementos en Ahora",
-  "3336ecd248c7f69d": "Pull requests en el panel de atención",
-  "9a9405bfe018110c": "Resumir hilos terminados",
-  "f0892643e625ca4a": "Reordenación con IA",
-  "905f83176e9b791b": "Preferencias guardadas",
-  "3da271a01159f215": "¿Olvidar todas las decisiones de las que aprendió el panel de atención en este entorno?",
-  "341c9d5a25bb7c19": "Aprendizaje restablecido",
-  "53865f364360023a": "Archivo de preferencias de atención",
   "90df6ca51e3ba321": "Cuántos elementos muestra Ahora antes de agrupar el resto en «más». Abre el tablero de trabajo desde la parte superior de la barra lateral, su atajo o la paleta de comandos.",
   "4f9c645f4d7cd641": "Vigila las pull requests abiertas en los repositorios de los proyectos de este entorno con su inicio de sesión de GitHub. Se comprueba cada pocos minutos mientras T3 Code está abierto.",
   "f1711a1f2eade94e": "Cuando un hilo termina sin pregunta ni error, el modelo de generación de texto escribe su petición en una línea. Se guarda por ejecución, así que se escribe una sola vez.",
@@ -15984,6 +16069,19 @@
       "v": "v"
     }
   ],
+  "b4f35e6d2c71628a": "Se te pidió una revisión",
+  "a9180cdf69dcc4e4": "Tus pull requests con CI fallando",
+  "fe07144e50bd77b9": "Cambios solicitados en tus pull requests",
+  "fdb31178da05dd84": "Tus pull requests aprobados y listos para fusionar",
+  "cc7c4ae6b9451795": "Tablero de trabajo",
+  "c18abb8d498ec554": "Elementos en Ahora",
+  "8750e094406068c8": "Pull requests en el panel de atención",
+  "d81f4ec614bfa9d8": "Resumir hilos terminados",
+  "6087a52e6842ae17": "Reordenación con IA",
+  "9bf8242dce82cd22": "Preferencias guardadas",
+  "127b9e4e857628a6": "¿Olvidar todas las decisiones de las que aprendió el panel de atención en este entorno?",
+  "7085e6f26d2a89f2": "Aprendizaje restablecido",
+  "52fdc8f581952513": "Archivo de preferencias de atención",
   "71b051cc106b540c": [
     [
       "count",
@@ -16089,7 +16187,16 @@
   "e05df18a60c4310e": "Política compartida",
   "1a242d5421628927": "Controla si el trabajo en segundo plano puede ejecutarse cuando vence un intervalo suscrito.",
   "77fdf9a4e5c0285d": "Actualiza en segundo plano el estado de las ramas remotas.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de estado de los proveedores",
   "bae66b38e31db722": "Actualiza la disponibilidad, las versiones y el estado de autenticación de los proveedores. Las actualizaciones del catálogo de modelos siguen a las comprobaciones de actualización de proveedores.",
   "4105164e21ea3baf": "Monitor de energía del host",
@@ -16330,6 +16437,11 @@
       "v": "v"
     }
   ],
+  "dd7750e7960160c2": "Cómo eligen los agentes proveedor y modelo para los hilos que inician. Déjalo vacío para que elijan libremente.",
+  "3f1aff6a282dc264": "Restablecer la guía de modelos de agentes",
+  "effdbae9116388e2": "Guía de modelos de agentes",
+  "72ade92ef288d7fb": "Mixto. Escribe una guía para aplicarla a todos los destinos seleccionados.",
+  "2b1308250b08bcb9": "Claude para compilaciones grandes. Codex para investigaciones.",
   "e2965944edd98775": "No se pudo instalar t3",
   "53d25c6a8148e181": "No se pudo quitar t3",
   "c5e4d388ae5d901d": "No se pudo añadir t3 al PATH",
@@ -17488,7 +17600,6 @@
   "a2d95d39d3398bda": "Credencial rechazada",
   "9eae463720500113": "Guardado en el servidor.",
   "b6e27ab2537ef874": "Crear uno",
-  "917748a071b9e823": "Tablero de trabajo: Abrir",
   "6d8e4ebc889bace9": "Añadir cuenta",
   "efcff280a5c896b4": "Borrar todas las condiciones",
   "f9acaf4dcbd2ad74": "Quitar condición",
@@ -17507,6 +17618,7 @@
   "2f33fd4ba878579a": "Cola: enviar el primer mensaje en cola",
   "f86dc7ceaa1160a9": "Cola: editar el último mensaje en cola",
   "7becdc6f3255bcdb": "Barra lateral: alternar",
+  "8d5998ef19f6bc51": "Tablero de trabajo: Abrir",
   "a18ad75272919742": "Hilos recientes: siguiente",
   "ce5ca2a15e248983": "Hilos recientes: anterior",
   "1f7a97cb2d7aeefd": "Navegación: atrás",
@@ -21118,18 +21230,6 @@
   ],
   "625f25278bc683ba": "Entorno elegido (no disponible)",
   "e69e34d4f44d4136": "Integrado",
-  "262456a1ed8fd450": "atención panel bandeja me necesita ahora límite cantidad ruido",
-  "32486d7e873f96e1": "atención github pull request revisión solicitada ci fallando fusionar fuente",
-  "42fc58c0734b1895": "atención petición qué necesito resumen generación de texto",
-  "dea7ff3880bc3daf": "atención orden clasificación modelo experimental preferencias",
-  "00900bae0c837f5a": "Preferencias de atención",
-  "ad1a236e9d8c045f": "atención silenciar reglas pesos aprendizaje restablecer decisiones archivo",
-  "bc983a9ae26f3299": "Cómo eligen los agentes proveedor y modelo para los hilos que inician. Déjalo vacío para que elijan libremente.",
-  "1cdee7a343f9c06c": "Restablecer la guía de modelos de agentes",
-  "ac1a222c56a09010": "Guía de modelos de agentes",
-  "afadcffef8cbfb0c": "Mixto. Escribe una guía para aplicarla a todos los destinos seleccionados.",
-  "388f16d6acf21048": "Claude para compilaciones grandes. Codex para investigaciones.",
-  "fcbc193c66c594b5": "subagente hijo delegar proveedor modelo elección claude codex orquestación",
   "cddc988a3dec56bf": "Usa el último commit de la rama remota a la que sigue la rama base, aunque su nombre sea distinto. Si no, usa la rama con el mismo nombre en origin. Usa tu rama local si falta esa rama remota.",
   "16c4d5f3c37666d0": "Restablecer los worktrees nuevos empiezan desde el remoto al valor predeterminado",
   "d013fecdabd3c75f": "Crear los worktrees nuevos desde el remoto por defecto",
@@ -21231,6 +21331,7 @@
   "29b296900c01419b": "Ajustes de webhook no válidos",
   "8e946af2ec660847": "La ventana de agrupación debe ser de segundos enteros entre 10 y 3600.",
   "72dba8a6224b38cf": "Ejecución fallida",
+  "65ecad0da667f33a": "Se alcanzó un límite de uso",
   "a24cfa941c8517d5": "Duplicada",
   "e41c3578557b5093": "Agrupada",
   "f8eddc4f38cb578f": "Filtrada",
@@ -21325,6 +21426,12 @@
   "39194bef4bf64ce3": "ocultar mostrar barra lateral pestañas solicitudes de incorporación incidencias uso",
   "097214df6550b5b2": "ordenar proyectos barra lateral manual creados recientes",
   "f1057208d1899124": "posponer valores predefinidos horas más tarde esta noche mañana la próxima semana recordar",
+  "cc27dd2617368be6": "atención panel bandeja me necesita ahora límite cantidad ruido",
+  "dcd4b606bfdf4d9d": "atención github pull request revisión solicitada ci fallando fusionar fuente",
+  "92ee5a48a0a22034": "atención petición qué necesito resumen generación de texto",
+  "b211147f903ef113": "atención orden clasificación modelo experimental preferencias",
+  "f7b3c5d2d19fcaa9": "Preferencias de atención",
+  "cf048ba4f6e1e72a": "atención silenciar reglas pesos aprendizaje restablecer decisiones archivo",
   "79cc709a153be9b7": "uso cuota límite de uso restablecer reactivar recuperar continuar",
   "97159b8f9c3349a4": "uso cuota límite de uso restablecer recuperar continuar",
   "cac7d70a0cd22347": "ocultar agrupar en ejecución seguimiento hilos bandeja de entrada barra lateral estante en curso",
@@ -21397,6 +21504,7 @@
   "d5a157cc8a5c372f": "confirmación app de escritorio salir directo mantener doble clic pulsar dos veces",
   "2446344cc0192553": "títulos de hilos generados control de versiones contenido proveedor predeterminado",
   "d503b7b5c884e329": "títulos de hilos generados prompt estilo personalizado nombres renombrar regenerar",
+  "fef6b460bfb07a0f": "subagente hijo delegar proveedor modelo elección claude codex orquestación",
   "4a586e2689f2d497": "acerca de buscar actualizaciones descargar instalar actualizar versión",
   "44d8a71d6a8af6ff": "canal de versiones estable latest nightly preliminar",
   "57e546f4a6e5972e": "Comando t3",
@@ -21626,8 +21734,6 @@
   "ed6d7d499e49f776": ", en curso",
   "e2d530b6975f1016": "Descartar aviso de actualización del proveedor",
   "3cef7762c22f5fb1": "Descartar hasta que cambie el estado del proveedor",
-  "4957105e6dee274b": "{count, plural, one {Mostrar {count} hilo anidado} other {Mostrar {count} hilos anidados}}",
-  "b92e589c186e2322": "{count, plural, one {Ocultar {count} hilo anidado} other {Ocultar {count} hilos anidados}}",
   "0d3c18666db35887": ["Acciones del grupo ", ["name"]],
   "e63f39d2dec63ede": "Desfijar grupo",
   "9f574222c0dc9b59": "Fijar grupo",
@@ -21718,30 +21824,9 @@
   "dd46b84dfd8849bd": "Quitar de resueltos",
   "5c3e33c17a1c7cf2": "Reactivar",
   "6c8397d987f7219d": "Dejar de silenciar",
-  "a1382addbf0250be": "Pregunta para ti",
-  "6419087b789d6c33": "Mensaje de invitado en espera",
-  "32332f2f1c3e19e5": "Plan listo para revisar",
-  "15fc77648c79ff7a": "Se alcanzó un límite de uso",
-  "4364e40e7a3081eb": "Terminado",
-  "5747c26202075efc": "CI fallando",
-  "a29706b827048c6a": "Aprobado, listo para fusionar",
-  "d25661576338fcf0": "Te necesita",
-  "1e420fb958cd48f9": "Aprobar: {detail}",
-  "b6c8accf9e72f816": "Responder: {detail}",
-  "3b9a88e85777117c": "Revisar plan: {detail}",
-  "3e60427dcb9e04e8": "Falló: {detail}",
-  "3b257c56822c4f66": "{label} ({points})",
-  "9a4009a7cdc10813": "Esperando {hours, plural, one {# hora} other {# horas}} ({points})",
-  "823529ee88c588a7": "{direction, select, more {Tu regla: más como} other {Tu regla: menos como}} {rule} ({points})",
-  "cefeac762f254af3": "Actuaste en {acted} de {total} similares, {feature} ({points})",
-  "98a6abb22286e4e3": "Silenciado por tu regla: {rule}",
-  "464a49aad5d86598": "No se pudo enviar la respuesta",
-  "dd6bc1dcdf58a80b": "No se pudo iniciar el plan",
-  "9520a53b2e5aac8a": "Descartado hasta que cambie",
-  "611c896dd01578e8": "Entendido: menos elementos como este",
-  "a57f1ff18ec68592": "Entendido: más elementos como este",
-  "8dc538136d39c7c6": "Guardado como regla en tu archivo de preferencias de atención.",
-  "1176d29651434110": "Silenciado: {rule}",
+  "2fdd5ce45936fe75": "Pregunta para ti",
+  "82ac10d9f24b6361": "Mensaje de invitado en espera",
+  "6d9cc5dc17ec1e4c": "Plan listo para revisar",
   "f8fec76a8dea38d4": "Borrador sin enviar",
   "b0b811c800c8af57": "Desfijar hilo",
   "4851fe12e61ec84b": "Descartar notificación de reactivación",
@@ -22763,6 +22848,7 @@
   "e5f0a740f34abf81": "abrir ejecución",
   "b64bad46b0393fcc": "leer la ejecución",
   "8779da9f65deb1b4": "filtrar",
+  "115c69de3202f664": "Open",
   "53aa084ed5fa90bb": "Abrir en un hilo",
   "787a617a873f9c88": "Marcar como no leído",
   "dfd82410bb9b776e": "No es importante",
@@ -22812,6 +22898,7 @@
   "7ac83c5d3de4625e": [["names"], " y ", ["count"], " más"],
   "2b2b26d531b9208f": [["count"], " en paralelo"],
   "fcec2af28d2309e2": [["count"], " en curso"],
+  "4efce7791048dd9d": "Ajustes de atención",
   "d705a8ecb8581a52": "Te pregunta",
   "59242bf7656eda70": "En pausa",
   "8abb35a2b7c99f0a": "Pasos hasta ahora",
@@ -23848,8 +23935,21 @@
   "a0a40e4f3b7652dd": ["Entradas del ", ["label"]],
   "6bfbb7478e35f0f6": "diccionario",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" a través de ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " a través de ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "No se pudieron insertar las instrucciones de la habilidad. Elige un archivo de habilidad local completo y legible.",
   "c626556267b04869": "No se envió el dictado. Guarda de forma segura o elimina las claves del borrador original y vuelve a enviarlo.",
@@ -23873,11 +23973,21 @@
     " en la configuración de Control de versiones."
   ],
   "a21254b9f28477f8": ["Cuenta de ", ["label"], " para ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Predeterminada (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Predeterminada (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Predeterminada",
   "9074ac3bf0bf490a": [
     "Este inicio de sesión ya no está activo, así que ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " usa la cuenta predeterminada."
   ],
   "4e1b110c75783939": "Quitar anulación",

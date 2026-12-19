@@ -1053,7 +1053,9 @@ export function useThreadActions() {
       environmentId: target.environmentId,
       input: { cwd: thread.worktreePath },
     });
-    const count = status._tag === "Success" ? status.value.workingTree.files.length : 0;
+    const workingTree =
+      status._tag === "Success" && "workingTree" in status.value ? status.value.workingTree : null;
+    const count = workingTree === null ? 0 : (workingTree.fileCount ?? workingTree.files.length);
     if (count === 0) return false;
     const confirmed = await localApi.dialogs.confirm(
       [

@@ -2,7 +2,6 @@ import { closestCenter, type CollisionDetection, type Modifier } from "@dnd-kit/
 import type { SortingStrategy } from "@dnd-kit/sortable";
 import {
   resolveSidebarDropTarget,
-  resolveSidebarNestTarget,
   sidebarListItemId,
   sidebarMarkerId,
   type SidebarListItem,
@@ -188,8 +187,6 @@ export function createSidebarSortingStrategy(input: {
   snoozedThreadCount?: number;
   cardHeight?: number;
   slimHeight?: number;
-  /** Nesting levels the pointer has moved sideways; a nested landing shifts rows in place. */
-  depthOffset?: number;
 }): SortingStrategy {
   if (input.enabled === false) return () => stationary;
   const { items } = input;
@@ -201,15 +198,6 @@ export function createSidebarSortingStrategy(input: {
     const active = items[activeIndex];
     const over = items[overIndex] ?? active;
     if (!active || active.kind === "marker" || !over || !rects[0]) return [];
-    if (active.kind === "thread") {
-      const nest = resolveSidebarNestTarget(
-        items,
-        active.key,
-        sidebarListItemId(over),
-        input.depthOffset ?? 0,
-      );
-      if (nest !== null && nest.depth > 0) return null;
-    }
     const target = resolveSidebarDropTarget(items, active.key, sidebarListItemId(over));
     if (!target) return [];
     // A heading drags its members with it.
@@ -311,7 +299,12 @@ export function createSidebarSortingStrategy(input: {
     }
     // The settled order names threads only, so a shelf with group headings keeps its rows as listed.
     if (!groups.settled.some((item) => item.kind === "group")) {
-      groups.settled = visible.map((key) => ({ kind: "thread", key, section: "settled", depth: 0 }));
+      groups.settled = visible.map((key) => ({
+        kind: "thread",
+        key,
+        section: "settled",
+        depth: 0,
+      }));
     }
     const projected: SidebarListItem[] = [];
     const marker = (name: SidebarListMarker) => projected.push({ kind: "marker", marker: name });

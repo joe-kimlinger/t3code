@@ -444,8 +444,6 @@ export const useUiStateStore = create<UiStateStore>((set) => ({
       else delete threadChildrenCollapsedByKey[threadKey];
       return { ...state, threadChildrenCollapsedByKey };
     }),
-    set((state) =>
-    ),
   reorderProjects: (groups, from, to) => set((state) => reorderProjects(state, groups, from, to)),
 }));
 

@@ -1658,7 +1658,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
             } satisfies MenuAction,
             {
               id: "move-under",
-              title: gt("Move under…", { $context: "nest this thread under another" }),
+              title: gt({ context: "nest this thread under another" })`Move under…`,
               image: "list.bullet.indent",
             },
           ]
@@ -2671,7 +2671,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     </Menu>
   );
   return (
-    <View collapsable={false} style={nestIndent}>
+    <View collapsable={false}>
       {customSnoozeOpen && (
         <CustomSnoozeSheet onClose={() => setCustomSnoozeOpen(false)} onSnooze={handleSnooze} />
       )}

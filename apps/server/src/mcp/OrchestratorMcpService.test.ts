@@ -2250,6 +2250,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
                 projectSettingsOverrides: {
                   [projectId]: {
                     providerInstances: { [projectDisabledInstanceId]: { enabled: false } },
+                    childAgentModelGuidance: "Codex for everything.",
                   },
                 },
               },

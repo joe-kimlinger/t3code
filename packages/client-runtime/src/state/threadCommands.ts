@@ -451,11 +451,7 @@ export function createThreadEnvironmentAtoms<R, E>(
     unpin: optimistic.wrap(commands.unpin, () => ThreadShellUpdates.unpin),
     reorderPin: optimistic.wrap(commands.reorderPin, ThreadShellUpdates.reorderPin),
     reorderActive: optimistic.wrap(commands.reorderActive, ThreadShellUpdates.reorderActive),
-    arrange: optimistic.wrap(commands.arrange, (thread, input) => ({
-      ...thread,
-      arrangedParentThreadId: input.parentThreadId,
-      arrangedOrderKey: input.parentThreadId === null ? null : (input.orderKey ?? null),
-    })),
+    arrange: optimistic.wrap(commands.arrange, ThreadShellUpdates.arrange),
     setModelSelection: optimistic.wrap(
       commands.setModelSelection,
       ThreadShellUpdates.setModelSelection,

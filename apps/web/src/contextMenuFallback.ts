@@ -172,13 +172,6 @@ const ICON_PATHS: Record<string, ReadonlyArray<{ tag: string; attrs: Record<stri
     { tag: "path", attrs: { d: "M3 5a2 2 0 0 0 2 2h3" } },
     { tag: "path", attrs: { d: "M3 3v13a2 2 0 0 0 2 2h3" } },
   ],
-  "list-tree": [
-    { tag: "path", attrs: { d: "M21 12h-8" } },
-    { tag: "path", attrs: { d: "M21 6H8" } },
-    { tag: "path", attrs: { d: "M21 18h-8" } },
-    { tag: "path", attrs: { d: "M3 6v4c0 1.1.9 2 2 2h3" } },
-    { tag: "path", attrs: { d: "M3 10v6c0 1.1.9 2 2 2h3" } },
-  ],
   "list-start": [
     { tag: "path", attrs: { d: "M16 12H3" } },
     { tag: "path", attrs: { d: "M16 18H3" } },

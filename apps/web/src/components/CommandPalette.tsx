@@ -2122,7 +2122,7 @@ function OpenCommandPaletteDialog(props: {
     kind: "action",
     value: "action:attention",
     searchTerms: ["attention", "inbox", "needs me", "notifications", "triage"],
-    title: gt("Open working board"),
+    title: gt`Open working board`,
     icon: <BellIcon className={ITEM_ICON_CLASS} />,
     shortcutCommand: "attention.toggle",
     run: async () => {

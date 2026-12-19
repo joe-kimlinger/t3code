@@ -644,7 +644,7 @@ export function buildThreadActionMenuItems(
       ? [
           {
             id: "move-under" as const,
-            label: resolve(msg("Move under…", { $context: "nest this thread under another" })),
+            label: resolve(msg({ context: "nest this thread under another" })`Move under…`),
             icon: "list-tree",
             disabled: state.arrangement.parentCandidates.length === 0,
             children: state.arrangement.parentCandidates.map((candidate) => ({

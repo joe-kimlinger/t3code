@@ -992,7 +992,8 @@ export function useThreadListActions(): {
 
   const arrangeMutation = useAtomCommand(threadEnvironment.arrange, { reportFailure: false });
   const arrangeThread = async (thread: EnvironmentThreadShell, parentThreadId: ThreadId | null) => {
-    if (!checkThreadOperationPermission(thread, m(msg("Could not move thread")))) return false;
+    if (!checkThreadOperationPermission(m, thread, m(msg("Could not move thread")), true))
+      return false;
     selectionHaptic();
     const result = await arrangeMutation({
       environmentId: thread.environmentId,
