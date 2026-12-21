@@ -23388,6 +23388,30 @@
   ],
   "5b43574dce682f85": "Wystąpił błąd",
   "f923e3ed6cf7fd31": "Uśpij wątek",
+  "ec71394f155ad90b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Pokaż ", 0, " zagnieżdżony wątek"],
+        "few": ["Pokaż ", 0, " zagnieżdżone wątki"],
+        "many": ["Pokaż ", 0, " zagnieżdżonych wątków"],
+        "other": ["Pokaż ", 0, " zagnieżdżonego wątku"]
+      }
+    ]
+  ],
+  "9c2d6379f1832f48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Ukryj ", 0, " zagnieżdżony wątek"],
+        "few": ["Ukryj ", 0, " zagnieżdżone wątki"],
+        "many": ["Ukryj ", 0, " zagnieżdżonych wątków"],
+        "other": ["Ukryj ", 0, " zagnieżdżonego wątku"]
+      }
+    ]
+  ],
   "9440a93941cd8f94": "Konfigurowanie",
   "9d97a7f9e1151ede": "Cel",
   "a64bf8a49e0b84ca": "Pracuje",

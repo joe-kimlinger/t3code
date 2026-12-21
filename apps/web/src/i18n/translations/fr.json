@@ -21893,6 +21893,26 @@
   ],
   "5b43574dce682f85": "Une erreur s’est produite",
   "f923e3ed6cf7fd31": "Reporter le fil",
+  "ec71394f155ad90b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Afficher ", 0, " fil imbriqué"],
+        "other": ["Afficher ", 0, " fils imbriqués"]
+      }
+    ]
+  ],
+  "9c2d6379f1832f48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Masquer ", 0, " fil imbriqué"],
+        "other": ["Masquer ", 0, " fils imbriqués"]
+      }
+    ]
+  ],
   "9440a93941cd8f94": "Configuration",
   "9d97a7f9e1151ede": "Objectif",
   "a64bf8a49e0b84ca": "En cours",

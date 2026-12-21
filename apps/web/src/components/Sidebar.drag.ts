@@ -2,8 +2,10 @@ import { closestCenter, type CollisionDetection, type Modifier } from "@dnd-kit/
 import type { SortingStrategy } from "@dnd-kit/sortable";
 import {
   resolveSidebarDropTarget,
+  resolveSidebarNestTarget,
   sidebarListItemId,
   sidebarMarkerId,
+  type SidebarDropTarget,
   type SidebarListItem,
   type SidebarListMarker,
   type SidebarSection,
@@ -187,6 +189,8 @@ export function createSidebarSortingStrategy(input: {
   snoozedThreadCount?: number;
   cardHeight?: number;
   slimHeight?: number;
+  /** Nesting levels the pointer has moved sideways; a nested landing shifts rows in place. */
+  depthOffset?: number;
 }): SortingStrategy {
   if (input.enabled === false) return () => stationary;
   const { items } = input;
@@ -198,8 +202,20 @@ export function createSidebarSortingStrategy(input: {
     const active = items[activeIndex];
     const over = items[overIndex] ?? active;
     if (!active || active.kind === "marker" || !over || !rects[0]) return [];
-    const target = resolveSidebarDropTarget(items, active.key, sidebarListItemId(over));
-    if (!target) return [];
+    const nest =
+      active.kind === "thread"
+        ? resolveSidebarNestTarget(
+            items,
+            active.key,
+            sidebarListItemId(over),
+            input.depthOffset ?? 0,
+          )
+        : null;
+    const nestedLanding = nest !== null && nest.depth > 0;
+    const target = nestedLanding
+      ? null
+      : resolveSidebarDropTarget(items, active.key, sidebarListItemId(over));
+    if (!nestedLanding && !target) return [];
     // A heading drags its members with it.
     const block: Row[] = [active];
     if (active.kind === "group") {
@@ -243,6 +259,7 @@ export function createSidebarSortingStrategy(input: {
         active.kind === "thread" &&
         active.group === item.group &&
         active.section === item.section &&
+        target !== null &&
         target.group !== item.group &&
         !items.some(
           (other) =>
@@ -266,70 +283,100 @@ export function createSidebarSortingStrategy(input: {
       slimHeight !== undefined ? slimHeight / 36 : (headerScale ?? (cardHeight ?? 82) / 82);
     cardHeight ??= 82 * scale;
     slimHeight ??= 36 * scale;
-    const group = groups[target.section];
-    const order = target.section === "settled" ? input.settledOrder : target.rows;
-    const ranks = new Map(order.map((key, index) => [key, index]));
-    const rank = ranks.get(active.key) ?? Number.POSITIVE_INFINITY;
-    // The settled order has no headings. There, a thread that sorts first in a group goes above it.
-    let index = group.findIndex(
-      (item) =>
-        (ranks.get(item.key) ?? (item.kind === "group" ? -1 : Number.POSITIVE_INFINITY)) > rank,
-    );
-    const heading = group[index - 1];
-    if (target.section === "settled" && heading?.kind === "group" && heading.group !== target.group)
-      index -= 1;
-    group.splice(
-      index < 0 ? group.length : index,
-      0,
-      ...block.flatMap((item) =>
-        item.kind === "thread" && item.hidden
-          ? []
-          : [{ ...item, section: target.section, ...(item.kind === "thread" ? { depth: 0 } : {}) }],
-      ),
-    );
-    const settledOrder = (
-      input.settledOrder.length > 0 ? input.settledOrder : groups.settled.map((item) => item.key)
-    ).filter((key) => key !== active.key || target.section === "settled");
-    const visible = input.settledExpanded
-      ? settledOrder.slice(0, input.settledVisibleCount ?? settledOrder.length)
-      : [];
-    const routeKey = input.routeThreadKey;
-    if (routeKey && settledOrder.includes(routeKey) && !visible.includes(routeKey)) {
-      visible.push(routeKey);
-    }
-    // The settled order names threads only, so a shelf with group headings keeps its rows as listed.
-    if (!groups.settled.some((item) => item.kind === "group")) {
-      groups.settled = visible.map((key) => ({
-        kind: "thread",
-        key,
-        section: "settled",
-        depth: 0,
-      }));
-    }
-    const projected: SidebarListItem[] = [];
-    const marker = (name: SidebarListMarker) => projected.push({ kind: "marker", marker: name });
-    const section = (name: "active" | "settled") => {
-      if (groups[name].length > 0) projected.push(...withNested(groups[name]));
-      else marker(`${name}-placeholder`);
+    // A nested landing keeps every row in place but still needs the boundary labels' room.
+    const landNested = () => {
+      const moved = items.filter((_, index) => index !== activeIndex);
+      moved.splice(overIndex, 0, active);
+      const filled = new Set(
+        moved.flatMap((item) => (item.kind === "thread" ? [item.section] : [])),
+      );
+      return moved.filter(
+        (item) =>
+          !(
+            item.kind === "marker" &&
+            ((item.marker === "active-placeholder" && filled.has("active")) ||
+              (item.marker === "settled-placeholder" && filled.has("settled")))
+          ),
+      );
     };
-    marker("pinned-header");
-    projected.push(...withNested(groups.pinned));
-    marker("pinned-divider");
-    section("active");
-    if (items.some((item) => item.kind === "marker" && item.marker === "working-header")) {
-      marker("working-header");
-      projected.push(...withNested(groups.working));
-    }
-    if (
-      groups.snoozed.length > 0 ||
-      ((active.section !== "snoozed" || (input.snoozedThreadCount ?? 0) > 1) &&
-        items.some((item) => item.kind === "marker" && item.marker === "snoozed-header"))
-    ) {
-      marker("snoozed-header");
-      projected.push(...withNested(groups.snoozed));
-    }
-    marker("settled-header");
-    section("settled");
+    const landInSection = (target: SidebarDropTarget) => {
+      const group = groups[target.section];
+      const order = target.section === "settled" ? input.settledOrder : target.rows;
+      const ranks = new Map(order.map((key, index) => [key, index]));
+      const rank = ranks.get(active.key) ?? Number.POSITIVE_INFINITY;
+      // The settled order has no headings. There, a thread that sorts first in a group goes above it.
+      let index = group.findIndex(
+        (item) =>
+          (ranks.get(item.key) ?? (item.kind === "group" ? -1 : Number.POSITIVE_INFINITY)) > rank,
+      );
+      const heading = group[index - 1];
+      if (
+        target.section === "settled" &&
+        heading?.kind === "group" &&
+        heading.group !== target.group
+      )
+        index -= 1;
+      group.splice(
+        index < 0 ? group.length : index,
+        0,
+        ...block.flatMap((item) =>
+          item.kind === "thread" && item.hidden
+            ? []
+            : [
+                {
+                  ...item,
+                  section: target.section,
+                  ...(item.kind === "thread" ? { depth: 0 } : {}),
+                },
+              ],
+        ),
+      );
+      const settledOrder = (
+        input.settledOrder.length > 0 ? input.settledOrder : groups.settled.map((item) => item.key)
+      ).filter((key) => key !== active.key || target.section === "settled");
+      const visible = input.settledExpanded
+        ? settledOrder.slice(0, input.settledVisibleCount ?? settledOrder.length)
+        : [];
+      const routeKey = input.routeThreadKey;
+      if (routeKey && settledOrder.includes(routeKey) && !visible.includes(routeKey)) {
+        visible.push(routeKey);
+      }
+      // The settled order names threads only, so a shelf with group headings keeps its rows as listed.
+      if (!groups.settled.some((item) => item.kind === "group")) {
+        groups.settled = visible.map((key) => ({
+          kind: "thread",
+          key,
+          section: "settled",
+          depth: 0,
+        }));
+      }
+      const projected: SidebarListItem[] = [];
+      const marker = (name: SidebarListMarker) => projected.push({ kind: "marker", marker: name });
+      const section = (name: "active" | "settled") => {
+        if (groups[name].length > 0) projected.push(...withNested(groups[name]));
+        else marker(`${name}-placeholder`);
+      };
+      marker("pinned-header");
+      projected.push(...withNested(groups.pinned));
+      marker("pinned-divider");
+      section("active");
+      if (items.some((item) => item.kind === "marker" && item.marker === "working-header")) {
+        marker("working-header");
+        projected.push(...withNested(groups.working));
+      }
+      if (
+        groups.snoozed.length > 0 ||
+        ((active.section !== "snoozed" || (input.snoozedThreadCount ?? 0) > 1) &&
+          items.some((item) => item.kind === "marker" && item.marker === "snoozed-header"))
+      ) {
+        marker("snoozed-header");
+        projected.push(...withNested(groups.snoozed));
+      }
+      marker("settled-header");
+      section("settled");
+      return projected;
+    };
+    const projected = target === null ? landNested() : landInSection(target);
     const heights = projected.map((item) => {
       const index = indices.get(sidebarListItemId(item));
       const rect = index === undefined ? undefined : rects[index];

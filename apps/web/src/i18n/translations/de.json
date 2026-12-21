@@ -21857,6 +21857,26 @@
   ],
   "5b43574dce682f85": "Fehler aufgetreten",
   "f923e3ed6cf7fd31": "Thread zurückstellen",
+  "ec71394f155ad90b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [0, " verschachtelten Thread anzeigen"],
+        "other": [0, " verschachtelte Threads anzeigen"]
+      }
+    ]
+  ],
+  "9c2d6379f1832f48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [0, " verschachtelten Thread ausblenden"],
+        "other": [0, " verschachtelte Threads ausblenden"]
+      }
+    ]
+  ],
   "9440a93941cd8f94": "Wird eingerichtet",
   "9d97a7f9e1151ede": "Ziel",
   "a64bf8a49e0b84ca": "Arbeitet",

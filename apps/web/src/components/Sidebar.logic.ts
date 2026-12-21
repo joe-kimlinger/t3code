@@ -264,7 +264,7 @@ function sectionAtSidebarSlot(items: readonly SidebarListItem[], index: number):
   return section;
 }
 
-type SidebarDropTarget = {
+export type SidebarDropTarget = {
   readonly section: "pinned" | "active" | "settled";
   readonly pinnedOrder: readonly string[];
   readonly activeOrder: readonly string[];
@@ -443,6 +443,11 @@ export function resolveSidebarDropTarget(
       : {}),
   };
 }
+
+/** Horizontal drag distance that moves a dragged row one nesting level, and one level's indent. */
+export const SIDEBAR_NEST_DRAG_STEP_PX = 24;
+/** Nesting deeper than this still nests, but draws at this indent. */
+export const SIDEBAR_MAX_INDENT_DEPTH = 4;
 
 export type SidebarNestTarget = {
   readonly depth: number;

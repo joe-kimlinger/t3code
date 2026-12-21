@@ -21664,6 +21664,26 @@
   ],
   "5b43574dce682f85": "Ett fel uppstod",
   "f923e3ed6cf7fd31": "Snooza tråd",
+  "ec71394f155ad90b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Visa ", 0, " inkapslad tråd"],
+        "other": ["Visa ", 0, " inkapslade trådar"]
+      }
+    ]
+  ],
+  "9c2d6379f1832f48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Dölj ", 0, " inkapslad tråd"],
+        "other": ["Dölj ", 0, " inkapslade trådar"]
+      }
+    ]
+  ],
   "9440a93941cd8f94": "Konfigurerar",
   "9d97a7f9e1151ede": "Mål",
   "a64bf8a49e0b84ca": "Arbetar",

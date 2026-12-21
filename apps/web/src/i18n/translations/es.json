@@ -21772,6 +21772,26 @@
   ],
   "5b43574dce682f85": "Se produjo un error",
   "f923e3ed6cf7fd31": "Posponer hilo",
+  "ec71394f155ad90b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Mostrar ", 0, " hilo anidado"],
+        "other": ["Mostrar ", 0, " hilos anidados"]
+      }
+    ]
+  ],
+  "9c2d6379f1832f48": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Ocultar ", 0, " hilo anidado"],
+        "other": ["Ocultar ", 0, " hilos anidados"]
+      }
+    ]
+  ],
   "9440a93941cd8f94": "Preparando",
   "9d97a7f9e1151ede": "Objetivo",
   "a64bf8a49e0b84ca": "Trabajando",

@@ -401,6 +401,34 @@ function lockForReadOnly(
   });
 }
 
+function arrangementMenuItems(
+  arrangement: ThreadActionMenuState["arrangement"],
+  resolve: MessageResolver,
+): ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> {
+  if (!arrangement) return [];
+  return [
+    {
+      id: "move-under",
+      label: resolve(msg({ context: "nest this thread under another" })`Move under…`),
+      icon: "list-tree",
+      disabled: arrangement.parentCandidates.length === 0,
+      children: arrangement.parentCandidates.map((candidate) => ({
+        id: `move-under:${candidate.key}` as const,
+        label: candidate.title,
+      })),
+    },
+    ...(arrangement.nested
+      ? [
+          {
+            id: "move-to-top-level" as const,
+            label: resolve(msg("Move to top level")),
+            icon: "list-start",
+          },
+        ]
+      : []),
+  ];
+}
+
 /**
  * The sidebar row menu: text only, in four groups (status, edit and organize, transfer and copy,
  * remove). Header-only actions such as New thread on branch and Auto-settle stay in the thread
@@ -483,6 +511,7 @@ export function buildSidebarThreadMenuItems(
           },
         ]
       : []),
+    ...arrangementMenuItems(state.arrangement, resolve).map(({ icon: _icon, ...item }) => item),
   ];
   const handOff: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = [
     ...(state.canContinueElsewhere
@@ -640,29 +669,7 @@ export function buildThreadActionMenuItems(
     ...(state.grouped !== undefined
       ? buildGroupMenuItems({ grouped: state.grouped, groups: state.groups ?? [] }, resolve)
       : []),
-    ...(state.arrangement
-      ? [
-          {
-            id: "move-under" as const,
-            label: resolve(msg({ context: "nest this thread under another" })`Move under…`),
-            icon: "list-tree",
-            disabled: state.arrangement.parentCandidates.length === 0,
-            children: state.arrangement.parentCandidates.map((candidate) => ({
-              id: `move-under:${candidate.key}` as const,
-              label: candidate.title,
-            })),
-          },
-          ...(state.arrangement.nested
-            ? [
-                {
-                  id: "move-to-top-level" as const,
-                  label: resolve(msg("Move to top level")),
-                  icon: "list-start",
-                },
-              ]
-            : []),
-        ]
-      : []),
+    ...arrangementMenuItems(state.arrangement, resolve),
     {
       id: "rename",
       label: resolve(msg("Rename thread")),

@@ -25,6 +25,7 @@ import {
   resolveThreadActivityTimestamp,
 } from "@t3tools/client-runtime/state/thread-sort";
 import { type EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
+import type { ProjectFolderDot } from "@t3tools/client-runtime/state/thread-list";
 import {
   formatWorkingDurationLabel,
   resolveThreadProviderStack,
@@ -48,6 +49,7 @@ import {
   ArrowRightLeftIcon,
   BotIcon,
   CheckIcon,
+  ChevronRightIcon,
   CircleAlertIcon,
   CircleCheckIcon,
   CircleDashedIcon,
@@ -124,6 +126,8 @@ import {
   withoutRemovedCheckout,
   useSidebarRowSubscriptionLease,
   setFileDragActive,
+  SIDEBAR_MAX_INDENT_DEPTH,
+  SIDEBAR_NEST_DRAG_STEP_PX,
 } from "../Sidebar.logic";
 import { resolveLocalCheckoutBranchMismatch } from "../BranchToolbar.logic";
 import {
@@ -707,6 +711,13 @@ const dropVerbBadge: Record<SidebarDropVerb, ReactNode> = {
   ),
 };
 
+const NESTED_DOT_CLASS_NAME = {
+  attention: "bg-warning",
+  failed: "bg-error",
+  unread: "bg-success",
+  working: "bg-info",
+} as const;
+
 const TOP_STATUS_ICONS = {
   connection: UnplugIcon,
   working: CircleDashedIcon,
@@ -853,8 +864,13 @@ export function ThreadTopStatusLabel(props: {
   topStatus: NonNullable<ReturnType<typeof resolveSidebarThreadStatus>["topStatus"]>;
   status: ThreadListStatus;
   thread: Pick<SidebarThreadSummary, "environmentId" | "latestRun" | "runtime">;
+  /** Done, Working and Waiting show their icon alone; states that need the user keep the word. */
+  calmIconOnly?: boolean;
 }) {
   const { topStatus, status, thread } = props;
+  const iconOnly =
+    props.calmIconOnly === true &&
+    (topStatus.icon === "done" || topStatus.icon === "working" || topStatus.icon === "waiting");
   const durationStart =
     status === "preparing" || status === "working"
       ? resolveWorkingStartedAt(thread)
@@ -867,7 +883,7 @@ export function ThreadTopStatusLabel(props: {
       {/* Not a live region: a collapsed sidebar is inert, so
           BackgroundThreadAnnouncer and the open thread's
           timeline speak status changes instead. */}
-      {topStatus.label}
+      {iconOnly ? <span className="sr-only">{topStatus.label}</span> : topStatus.label}
       {durationStart !== null ? (
         <span aria-hidden>
           <WorkingDuration environmentId={thread.environmentId} startedAt={durationStart} />
@@ -906,6 +922,17 @@ type SidebarThreadRowProps = {
   sortable?: SortableThreadRowBag | undefined;
   dropVerb: SidebarDropVerb | null;
   dragOverPinned: boolean;
+  /** 0 for a top-level row. */
+  nestingDepth?: number | undefined;
+  /** False when the row sits under a parent in the same project, which already names it. */
+  showProject?: boolean | undefined;
+  nestedChildCount?: number | undefined;
+  nestedChildrenCollapsed?: boolean | undefined;
+  /** The most urgent state among nested threads a collapsed row hides. */
+  nestedChildrenDot?: ProjectFolderDot | null | undefined;
+  /** A drag in progress would nest the dragged thread under this row. */
+  isNestDropTarget?: boolean | undefined;
+  onToggleNestedChildren?: ((threadKey: string) => void) | undefined;
   sweepAction: SidebarSweepAction | null;
   snoozedUntil: string | null;
   wokeAt: string | null;
@@ -1287,8 +1314,12 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   if (snoozeGateOpened && snoozeGateOpensAt !== null) {
     setSnoozeGateClock({ key: snoozeGateKey, now: new Date(snoozeGateOpensAt).toISOString() });
   }
+  // Snooze lives in the context menu; the row keeps the button only as the Woke alarm.
   const showSnoozeButton =
-    canTriageThread && props.snoozeSupported && canSnooze(thread, { now: snoozeGateNow });
+    handleDismissWoke !== null &&
+    canTriageThread &&
+    props.snoozeSupported &&
+    canSnooze(thread, { now: snoozeGateNow });
   // Closing here, not just masking, keeps the menu from reopening when the button returns.
   if (snoozeMenuOpenRaw && !showSnoozeButton) setSnoozeMenuOpen(false);
   const snoozeMenuOpen = snoozeMenuOpenRaw && showSnoozeButton;
@@ -1306,6 +1337,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
 
   const rowSurfaceClassName = cn(
     "group/sidebar-row relative w-full cursor-pointer overflow-hidden rounded-md text-left outline-none select-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+    props.isNestDropTarget && "ring-2 ring-inset ring-primary/60",
     variantAction === "unsettle" &&
       !props.isActive &&
       "[&:not(:hover):not(:focus-within)_*:not(.live-activity-focus_*)]:text-secondary-label",
@@ -1327,10 +1359,66 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       "bg-sidebar bg-linear-to-b from-sidebar-row-active to-sidebar-row-active text-sidebar-foreground opacity-100 shadow-lg",
   );
   const sortable = props.sortable;
+  const nestingDepth = props.nestingDepth ?? 0;
+  const showProject = props.showProject ?? true;
+  const nestingIndent =
+    nestingDepth > 0
+      ? {
+          paddingInlineStart: `${(Math.min(nestingDepth, SIDEBAR_MAX_INDENT_DEPTH) * SIDEBAR_NEST_DRAG_STEP_PX) / 16}rem`,
+        }
+      : undefined;
+  const nestedChildCount = props.nestedChildCount ?? 0;
+  const { onToggleNestedChildren } = props;
+  const nestedToggleLabel = props.nestedChildrenCollapsed
+    ? gt`${plural(
+        { count: nestedChildCount },
+        {
+          one: part`Show ${n} nested thread`,
+          other: part`Show ${n} nested threads`,
+        },
+      )}`
+    : gt`${plural(
+        { count: nestedChildCount },
+        {
+          one: part`Hide ${n} nested thread`,
+          other: part`Hide ${n} nested threads`,
+        },
+      )}`;
+  const nestedToggle =
+    nestedChildCount > 0 && onToggleNestedChildren ? (
+      <button
+        type="button"
+        aria-expanded={!props.nestedChildrenCollapsed}
+        aria-label={nestedToggleLabel}
+        onPointerDown={(event) => event.stopPropagation()}
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          onToggleNestedChildren(threadKey);
+        }}
+        className="inline-flex h-4 shrink-0 cursor-pointer items-center gap-0.5 rounded-sm px-0.5 text-2xs tabular-nums text-muted-foreground outline-none hover:bg-sidebar-row-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      >
+        <ChevronRightIcon
+          aria-hidden
+          className={cn("size-3 shrink-0", !props.nestedChildrenCollapsed && "rotate-90")}
+        />
+        {props.nestedChildrenCollapsed ? nestedChildCount : null}
+        {props.nestedChildrenCollapsed && props.nestedChildrenDot ? (
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full",
+              NESTED_DOT_CLASS_NAME[props.nestedChildrenDot],
+            )}
+          />
+        ) : null}
+      </button>
+    ) : null;
   const sortableRootProps = sortable
     ? {
         ref: sortable.setNodeRef,
         style: {
+          ...nestingIndent,
           transform: props.followsGroupDrag
             ? `translate3d(0, var(${SIDEBAR_GROUP_DRAG_OFFSET}, 0px), 0)`
             : CSS.Translate.toString(sortable.transform),
@@ -1344,7 +1432,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         },
         ...sortable.listeners,
       }
-    : { style: undefined };
+    : { style: nestingIndent };
   const destinationVerb = sortable?.isDragging
     ? props.dropVerb
     : props.sweepAction === "unsnooze"
@@ -1435,6 +1523,21 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       ) : null}
     </span>
   );
+  // The chevron follows the title, so the title gives up its stretch to the pair.
+  const titleWithToggle =
+    nestedToggle === null ? (
+      title
+    ) : (
+      <span
+        className={cn(
+          "flex items-center gap-1 [&>:first-child]:flex-initial",
+          sidebarRowItemFlexClassName({ id: "title", form: null, key: "title" }, titleStretches),
+        )}
+      >
+        {title}
+        {nestedToggle}
+      </span>
+    );
 
   const prBadgeShape = useSharedThreadPullRequestBadge(
     thread.environmentId,
@@ -1646,14 +1749,14 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const statusNode = pendingSync ? (
     <PendingSyncLabel />
   ) : topStatus ? (
-    <ThreadTopStatusLabel topStatus={topStatus} status={status} thread={thread} />
+    <ThreadTopStatusLabel topStatus={topStatus} status={status} thread={thread} calmIconOnly />
   ) : null;
   const itemNode = (token: SidebarRowToken): ReactNode => {
     switch (token.id) {
       case "projectIcon":
-        return projectFavicon;
+        return showProject ? projectFavicon : null;
       case "projectName":
-        return props.projectDisplayName ? (
+        return props.projectDisplayName && showProject ? (
           <span
             className={cn(
               "truncate font-normal text-secondary-label text-xs",
@@ -1730,7 +1833,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       case "title":
         return (
           <>
-            {title}
+            {titleWithToggle}
             {isRegeneratingTitle ? (
               <span role="status" className="sr-only">
                 <T>Regenerating title</T>
@@ -1991,7 +2094,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                     DIMMED_PROJECT_ICON_CLASS_NAME,
                 )}
               >
-                {props.project ? (
+                {props.project && showProject ? (
                   <ProjectFavicon
                     project={props.project}
                     fallbackProjects={projectIconFallbacks}
@@ -2002,7 +2105,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             )}
             {outline ? projectFavicon : null}
             {draftIndicator}
-            {title}
+            {titleWithToggle}
             {outline ? (
               // The title keeps most of the line: a long machine name truncates first.
               <span className="flex max-w-[40%] min-w-0 items-center gap-1.5">
@@ -2326,7 +2429,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                         }
                       >
                         <CheckIcon className="size-3.5" />
-                        <T>Settle</T>
                       </SharedTooltipTrigger>
                     ) : null}
                   </span>
