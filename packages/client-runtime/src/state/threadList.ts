@@ -17,6 +17,7 @@ import {
 } from "./threadSearch.ts";
 import { adjacentGroupMembers, placePinnedGroups } from "./threadGroups.ts";
 import { effectiveSnoozed } from "./threadSettled.ts";
+import { arrangeThreadsKeepingUnparked, type ThreadArrangement } from "./threadArrangement.ts";
 import { isShownUnderParent, movedThreadCopyKeys } from "./threadShell.ts";
 import {
   sortActiveThreadsByOrderKey,
@@ -160,9 +161,10 @@ export type PartitionableThread = Pick<
   | "unsettledAt"
   | "updatedAt"
   | "activeOrderKey"
-> & {
-  readonly source?: Pick<EnvironmentThreadShell["source"], "pendingRuntimeRequest">;
-};
+> &
+  Partial<Pick<EnvironmentThreadShell, "arrangedParentThreadId" | "arrangedOrderKey">> & {
+    readonly source?: Pick<EnvironmentThreadShell["source"], "pendingRuntimeRequest">;
+  };
 
 export interface PartitionThreadListInput<T extends PartitionableThread> {
   readonly threads: readonly T[];
@@ -178,6 +180,8 @@ export interface PartitionThreadListInput<T extends PartitionableThread> {
   readonly isWorking?: ((thread: T) => boolean) | undefined;
   readonly inboxReturnAt?: ((thread: T) => number | undefined) | undefined;
   readonly sortSettled?: ((threads: readonly T[]) => readonly T[]) | undefined;
+  /** Lists threads under their arranged parent, so only top-level threads take a section. */
+  readonly arrange?: boolean | undefined;
   readonly overrideThread?:
     | ((
         thread: T,
@@ -186,7 +190,7 @@ export interface PartitionThreadListInput<T extends PartitionableThread> {
     | undefined;
 }
 
-export interface ThreadListPartition<T> {
+export interface ThreadListPartition<T extends PartitionableThread> {
   readonly visibleThreads: readonly T[];
   readonly pinnedThreads: readonly T[];
   readonly activeThreads: readonly T[];
@@ -195,6 +199,37 @@ export interface ThreadListPartition<T> {
   readonly settledThreads: readonly T[];
   readonly searchableThreads: readonly T[];
   readonly nextSnoozeWakeAt: string | null;
+  /** Set when `arrange` is: the sections list its top-level threads. */
+  readonly arrangement: ThreadArrangement<T> | null;
+}
+
+function settlesInList(
+  thread: Pick<PartitionableThread, "settledOverride">,
+  key: string,
+  queuedThreadKeys: ReadonlySet<string> | undefined,
+) {
+  return thread.settledOverride === "settled" && queuedThreadKeys?.has(key) !== true;
+}
+
+/**
+ * The thread tree a list shows. A parked thread under a live parent, or the reverse, lists in its
+ * own section. Groups list flat, so a grouped thread and the threads under one stay top level.
+ */
+export function arrangeThreadList<T extends PartitionableThread>(
+  threads: readonly T[],
+  input: { readonly now: string; readonly queuedThreadKeys?: ReadonlySet<string> | undefined },
+): ThreadArrangement<T> {
+  return arrangeThreadsKeepingUnparked(
+    threads,
+    (thread) =>
+      effectiveSnoozed(thread, { now: input.now }) ||
+      settlesInList(
+        thread,
+        scopedThreadKey(scopeThreadRef(thread.environmentId, thread.id)),
+        input.queuedThreadKeys,
+      ),
+    (thread) => thread.group != null,
+  );
 }
 
 export function partitionThreadList<T extends PartitionableThread>(
@@ -213,9 +248,17 @@ export function partitionThreadList<T extends PartitionableThread>(
   const working: T[] = [];
   const snoozed: T[] = [];
   const settled: T[] = [];
+  const nested: T[] = [];
+  const arrangement = input.arrange
+    ? arrangeThreadList(visibleThreads, { now: input.now, queuedThreadKeys })
+    : null;
 
   for (const thread of visibleThreads) {
     const key = scopedThreadKey(scopeThreadRef(thread.environmentId, thread.id));
+    if (arrangement?.parentKeyOf(key) != null) {
+      nested.push(thread);
+      continue;
+    }
     const overridden = input.overrideThread?.(thread, key) ?? null;
     if (overridden !== null) {
       pushToSection(
@@ -230,7 +273,7 @@ export function partitionThreadList<T extends PartitionableThread>(
       continue;
     }
     const isSnoozed = effectiveSnoozed(thread, { now: input.now });
-    const isSettled = thread.settledOverride === "settled" && queuedThreadKeys?.has(key) !== true;
+    const isSettled = settlesInList(thread, key, queuedThreadKeys);
     const isPinned = thread.pinnedAt != null;
     const section = resolveThreadListSection({
       snoozed: isSnoozed,
@@ -281,8 +324,10 @@ export function partitionThreadList<T extends PartitionableThread>(
       ...workingThreads,
       ...snoozedThreads,
       ...settledThreads,
+      ...nested,
     ],
     nextSnoozeWakeAt,
+    arrangement,
   };
 }
 

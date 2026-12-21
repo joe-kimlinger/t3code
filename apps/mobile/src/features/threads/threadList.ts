@@ -25,6 +25,12 @@ import {
 import { foldSearchQuery } from "@t3tools/shared/paletteSearch";
 import { createInboxReturnTracker } from "@t3tools/client-runtime/state/thread-inbox";
 import {
+  arrangedThreadKey,
+  flattenArrangedThreads,
+  type ThreadArrangement,
+} from "@t3tools/client-runtime/state/thread-arrangement";
+import {
+  arrangeThreadList,
   buildProjectFolderSections,
   createMemoizedSettledThreadSorter,
   deriveThreadListShelves,
@@ -302,7 +308,10 @@ export function getThreadListOrderedSection(input: {
   const visible = filterVisibleThreadListThreads(input.threads, {
     delegatedUnderParent: input.delegatedUnderParent,
   });
+  // Nested threads follow their parent, so they hold no place in a section's order.
+  const arrangement = arrangeThreadList(visible, { now: input.now, queuedThreadKeys });
   const threads = visible.filter((thread) => {
+    if (arrangement.parentKeyOf(arrangedThreadKey(thread)) !== null) return false;
     const snoozed = effectiveSnoozed(thread, { now: input.now });
     const settled =
       thread.settledOverride === "settled" &&
@@ -327,6 +336,21 @@ export function getThreadListOrderedSection(input: {
       input.section !== "pinned",
     ),
   ];
+}
+
+function rootKeyOf<T extends EnvironmentThreadShell>(
+  key: string,
+  arrangement: ThreadArrangement<T> | null,
+): string {
+  if (arrangement === null) return key;
+  const seen = new Set([key]);
+  let root = key;
+  for (let parent = arrangement.parentKeyOf(root); parent !== null && !seen.has(parent);) {
+    seen.add(parent);
+    root = parent;
+    parent = arrangement.parentKeyOf(root);
+  }
+  return root;
 }
 
 export interface ThreadListItem {
@@ -447,6 +471,7 @@ export function threadListRowsAreEqual(
         previous.type === "list-thread" &&
         previous.key === item.key &&
         previous.item.thread === item.item.thread &&
+        previous.item.depth === item.item.depth &&
         groupRowsEqual(previous.item.outline, item.item.outline) &&
         previous.item.groupEnd === item.item.groupEnd &&
         previous.item.groupActive === item.item.groupActive &&
@@ -744,6 +769,8 @@ export function buildThreadListItems(input: {
     isWorking: input.isWorking,
     inboxReturnAt: input.inboxReturnAt,
     sortSettled: sortSettledThreadsReusingLast,
+    // Folder rows count their threads, so folders list flat.
+    arrange: projectFolders === null,
   });
 
   if (foldSearchQuery(input.searchQuery).length > 0) {
@@ -813,6 +840,10 @@ export function buildThreadListItems(input: {
           true,
         );
   const selectedThreadKey = input.selectedThreadKey ?? null;
+  const arrangement = partition.arrangement;
+  // A closed shelf shows the open thread through its top-level row.
+  const selectedRootKey =
+    selectedThreadKey === null ? null : rootKeyOf(selectedThreadKey, arrangement);
   const shelves = deriveThreadListShelves({
     workingThreads: partition.workingThreads,
     snoozedThreads: partition.snoozedThreads,
@@ -820,8 +851,8 @@ export function buildThreadListItems(input: {
     workingShelfExpanded: input.workingShelfExpanded === true,
     snoozedShelfExpanded: input.snoozedShelfExpanded === true,
     settledShelfExpanded: input.settledShelfExpanded !== false,
-    workingRouteThreadKey: selectedThreadKey,
-    parkedRouteThreadKey: selectedThreadKey,
+    workingRouteThreadKey: selectedRootKey,
+    parkedRouteThreadKey: selectedRootKey,
     settledLimit: input.settledLimit ?? Number.POSITIVE_INFINITY,
     isListedSettled: input.isListedSettled,
     unloadedSettledCount: input.unloadedSettledCount,
@@ -849,20 +880,39 @@ export function buildThreadListItems(input: {
             toggledGroupKeys: input.toggledGroupKeys,
             selectedThreadKey,
           });
-    groupHeadings.push(...grouped.headings);
+    // Nested rows follow their parent, so headings after them move down by as many rows.
+    const startIndex = items.length;
+    const indexOfShown: number[] = [];
     for (const thread of grouped.threads) {
-      items.push({
-        thread,
-        outline: grouped.outlines?.get(thread),
-        ...(grouped.ends?.has(thread) ? { groupEnd: true } : {}),
-        ...(thread.group && grouped.activeIds?.has(thread.group.id) ? { groupActive: true } : {}),
-        ...shape,
-        // A pinned group brings its unpinned members into Pinned.
-        pinned: shape.pinned && thread.pinnedAt != null,
-        wokeAt: shape.variant !== "slim" ? resolveThreadListWokeAt(thread, { now }) : null,
-        isLast: false,
-      });
+      indexOfShown.push(items.length);
+      const rows =
+        arrangement === null
+          ? [{ thread, depth: 0 }]
+          : flattenArrangedThreads([thread], arrangement, () => false);
+      for (const row of rows) {
+        items.push({
+          thread: row.thread,
+          ...(row.depth > 0 ? { depth: row.depth } : {}),
+          outline: grouped.outlines?.get(row.thread),
+          ...(grouped.ends?.has(row.thread) ? { groupEnd: true } : {}),
+          ...(row.thread.group && grouped.activeIds?.has(row.thread.group.id)
+            ? { groupActive: true }
+            : {}),
+          ...shape,
+          // A pinned group brings its unpinned members into Pinned.
+          pinned: shape.pinned && row.thread.pinnedAt != null,
+          snoozed: shape.snoozed && effectiveSnoozed(row.thread, { now }),
+          wokeAt: shape.variant !== "slim" ? resolveThreadListWokeAt(row.thread, { now }) : null,
+          isLast: false,
+        });
+      }
     }
+    groupHeadings.push(
+      ...grouped.headings.map((placement) => ({
+        ...placement,
+        index: indexOfShown[placement.index - startIndex] ?? items.length,
+      })),
+    );
   };
   push("pinned", orderedPinned, { variant: "card", snoozed: false, pinned: true });
   const builtFolders =

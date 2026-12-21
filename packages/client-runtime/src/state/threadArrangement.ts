@@ -93,11 +93,13 @@ export function arrangeThreads<T extends ArrangeableThread>(
 /**
  * Nests `threads` like `arrangeThreads`, but a thread that is parked (settled or snoozed) while
  * the thread it would sit under is not, or the reverse, goes to the top level, so each thread
- * shows in the section its own state picks.
+ * shows in the section its own state picks. So does a thread that `staysTopLevel`, or sits under
+ * one that does.
  */
 export function arrangeThreadsKeepingUnparked<T extends ArrangeableThread>(
   threads: readonly T[],
   isParked: (thread: T) => boolean,
+  staysTopLevel?: (thread: T) => boolean,
 ): ThreadArrangement<T> {
   const arrangement = arrangeThreads(threads);
   const byKey = new Map(threads.map((thread) => [arrangedThreadKey(thread), thread] as const));
@@ -107,9 +109,16 @@ export function arrangeThreadsKeepingUnparked<T extends ArrangeableThread>(
   const landsParked = (key: string): boolean => {
     const cached = parkedCache.get(key);
     if (cached !== undefined) return cached;
-    const parked = isParked(byKey.get(key)!);
+    const thread = byKey.get(key)!;
+    const parked = isParked(thread);
     const parentKey = arrangement.parentKeyOf(key);
-    if (parentKey !== null && landsParked(parentKey) !== parked) detached.add(key);
+    if (
+      parentKey !== null &&
+      (landsParked(parentKey) !== parked ||
+        staysTopLevel?.(thread) === true ||
+        staysTopLevel?.(byKey.get(parentKey)!) === true)
+    )
+      detached.add(key);
     parkedCache.set(key, parked);
     return parked;
   };

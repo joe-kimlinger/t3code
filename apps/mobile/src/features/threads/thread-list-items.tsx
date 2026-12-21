@@ -1294,6 +1294,8 @@ export const ThreadListPendingRow = memo(function ThreadListPendingRow(props: {
 });
 
 export const ThreadListRow = memo(function ThreadListRow(props: {
+  /** 0 for a top-level row. */
+  readonly depth?: number | undefined;
   readonly outline?: ThreadGroupRow | undefined;
   /** The last row under its group's heading: the connector ends here. */
   readonly groupEnd?: boolean;
@@ -2653,8 +2655,15 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
       </RowPressable>
     );
 
+  // Deep trees keep a readable title width by capping the indent.
+  const nestIndent =
+    (props.depth ?? 0) > 0 ? { paddingLeft: Math.min(props.depth ?? 0, 4) * 14 } : undefined;
   if (props.preview || selectionMode || !canUseMenu)
-    return <View style={swipeContainerStyle}>{rowContent(() => {})}</View>;
+    return (
+      <View style={nestIndent}>
+        <View style={swipeContainerStyle}>{rowContent(() => {})}</View>
+      </View>
+    );
 
   const withMenu = (close: () => void) => (
     <Menu
@@ -2671,7 +2680,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     </Menu>
   );
   return (
-    <View collapsable={false}>
+    <View collapsable={false} style={nestIndent}>
       {customSnoozeOpen && (
         <CustomSnoozeSheet onClose={() => setCustomSnoozeOpen(false)} onSnooze={handleSnooze} />
       )}
