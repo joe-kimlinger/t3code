@@ -620,7 +620,7 @@ describe("sidebar render isolation", () => {
     await userEvent.click(row(1).getByRole("button", { name: "Settle thread", exact: true }));
     expect(settle).toHaveBeenCalledExactlyOnceWith({
       environmentId: settledThread.environmentId,
-      input: { threadId: settledThread.id },
+      input: { threadId: settledThread.id, discardWorktreeChanges: false },
     });
     await expect.element(row(2)).toHaveAttribute("aria-current", "page");
   });
