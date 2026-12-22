@@ -25,11 +25,16 @@ export const t3CodeOrchestrationSections = (
 
 Ordinary coding tasks need no T3 tools.
 
-- Handing work to another agent (a subagent, delegate, helper, subsession, subthread, reviewer or parallel work, on any provider or model): start a thread with \`t3_thread_launch\`, or \`create_threads\` for several. It nests under this thread, so the user can follow it. Only when the user says background agent, background worker or "in the background", or names \`delegate_task\`, use \`delegate_task\` (\`isolation:"worktree"\` for a separate checkout)${
+- Handing work to another agent (a subagent, delegate, helper, subsession, subthread, reviewer or parallel work, on any provider or model): choose by whether the user will talk to that agent after it reports.
+  - Work the user would steer or come back to (a build, a long run, a deliverable to iterate on): a thread with \`t3_thread_launch\`, or \`create_threads\` for several. It nests under this thread.
+  - A one-shot question whose answer you fold into your reply: \`delegate_task\` (\`isolation:"worktree"\` for a separate checkout).
+  - Unsure: \`delegate_task\`. If the user then wants to follow up, start a thread seeded with its result.
+  - The user saying background agent or "in the background", or naming \`delegate_task\`, always means \`delegate_task\`.
+  A child that investigates, validates, reviews, audits or builds is a T3 child (thread or delegate), even when you chose to split the work.${
     nativeSubagents
-      ? `, never a background \`Agent\`. Your native subagent tool (Claude \`Agent\`, Codex \`spawn_agent\`) is only for quick lookups whose answer you need yourself. A child that investigates, validates, reviews, audits or builds is a T3 child, even when you chose to split the work.`
-      : "."
-  } Workflow only when asked.
+      ? ` Never a background \`Agent\`. Your native subagent tool (Claude \`Agent\`, Codex \`spawn_agent\`) is only for quick lookups whose answer you need yourself.`
+      : ""
+  } Workflow only when asked. Don't explain to the user which kind of child you chose or why.
 - Call \`orchestrator_capabilities\` once per thread, before your first child. Again only after an error or a user-named provider change. Settings go in \`target.options\`. Provider or model unavailable: say so. Never switch unasked or fall back to native tools, Workflow or CLIs. Never make a child's checkout in the shell or in \`task\`.
 - Every child gets a provider and model you pick (\`modelSelection\` on \`t3_thread_launch\`, \`target\` on \`delegate_task\` and \`create_threads\`): the one the user named, else the one \`modelGuidance\` from \`orchestrator_capabilities\` fits, not yours by default.
 - Start a new child by default for reviews and re-checks. Include the original brief, prior findings and objections.
